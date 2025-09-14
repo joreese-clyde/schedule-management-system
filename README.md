@@ -5,10 +5,10 @@
 -Maghimo pa
 
 ## Installation
-```
+
 Linux: use pip3, python3
 Windows: use pip, py 
-```
+
 
 **Clone the repository:**
 
