@@ -5,6 +5,10 @@
 -Maghimo pa
 
 ## Installation
+```
+Linux: use pip3, python3
+Windows: use pip, py 
+```
 
 **Clone the repository:**
 
@@ -14,8 +18,8 @@ cd Schedule-Management-System
 ```
 Create a virtual environment:
 ```
-py -m venv vir-e (windows)
-python3 -m venv vir-e (linux)
+py -m venv vir-e         (windows)
+python3 -m venv vir-e    (linux)
 ```
 
 # Linux / macOS
@@ -29,12 +33,13 @@ source vir-e/bin/activate
 
 Install required packages (if any, e.g., PIL for images):
 ```
-pip install -r requirements.txt
+pip install -r requirements.txt     (windows)
+pip3 install -r requirements.txt    (linux)
 ```
 Run the app:
 ```
-py run.py (windows)
-python3 run.py(linux)
+py run.py         (windows)
+python3 run.py    (linux)
 ```
 
 Creating an Executable (.exe)
