@@ -7,7 +7,9 @@
 ## Installation
 ```bash
 Linux: use pip3, python3
-Windows: use pip, py 
+Windows: use pip, py
+
+Note: check "Source-Code" folder. E run lang to (F5). No need na ang run.py. Naa didto akoang gi buhat nga experiment ug testing
 ```
 
 **Clone the repository:**
