@@ -1,35 +1,30 @@
-# Tkinter-widgets
+# Schedule-Management-System
 
-Demonstrates various Tkinter widgets (Labels, Inputs, Buttons, Text, Images, Frames, and a Text Grid)
 
 ## Features
-
-- Label demos (fonts, colors, wrap, reliefs, anchored text)
-- Input fields and buttons
-- Text widgets and grids
-- Image widgets
-- Frames
+-Maghimo pa
 
 ## Installation
 
 **Clone the repository:**
 
 ```bash
-git clone https://github.com/justinecua/tkinter-widgets.git
-cd tkinter-widgets
+git clone https://github.com/DanielCSjs/Schedule-Management-System.git
+cd Schedule-Management-System
 ```
 Create a virtual environment:
 ```
-py -m venv env
+py -m venv vir-e (windows)
+python3 -m venv vir-e (linux)
 ```
 
 # Linux / macOS
 ```
-source venv/bin/activate
+source vir-e/bin/activate
 ```
 # Windows
 ```
-.\venv\Scripts\activate
+.\vir-e\Scripts\activate
 ```
 
 Install required packages (if any, e.g., PIL for images):
@@ -38,7 +33,8 @@ pip install -r requirements.txt
 ```
 Run the app:
 ```
-py run.py
+py run.py (windows)
+python3 run.py(linux)
 ```
 
 Creating an Executable (.exe)
