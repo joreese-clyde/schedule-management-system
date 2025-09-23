@@ -77,39 +77,49 @@ class Auth(tk.Frame):
         
     def show_login(self):
         self.clear_frame()
-        mainFrame = tk.Frame(self, bg="#ffffff", width=420, padx=40, pady=0, height=480)
-        mainFrame.place(relx=0.5, rely=0.5, anchor="center")
-        mainFrame.pack_propagate(False)
+        backFrame = tk.Frame(self, bg="#ffffff", width=670, height=500, borderwidth=1, relief="raised")
+        backFrame.place(relx=0.5, rely=0.5, anchor="center")
+        backFrame.pack_propagate(False)
+        
+        
+        leftFrame = tk.Frame(backFrame, bg="#333333", padx=42, pady=0, height=500) #, borderwidth=1, relief="solid"
+        leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, anchor="w") # relwidth=0.8
+        
+        tk.Label(leftFrame, text="mag-design ta", bg="#ffffff",
+                 font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0)
+        
+        rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0, height=500) #, borderwidth=1, relief="solid"
+        rightFrame.place(relx=1.0, rely=0.5, relheight=1.0, anchor="e") # relwidth=0.8
 
-        tk.Label(mainFrame, text="Welcome!", bg="#ffffff",
-                 font=("Arial", 22, "bold"), fg="#2d3748").pack(pady=(35,2))
-        tk.Label(mainFrame, text="Sign in to continue", bg="#ffffff",
-                 font=("Arial", 10), fg="#718096").pack(pady=(0,20))
+        tk.Label(rightFrame, text="Welcome!", bg="#ffffff",
+                 font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0, pady=(40, 0))
+        tk.Label(rightFrame, text="Sign in to continue", bg="#ffffff",
+                 font=("Arial", 10), fg="#718096").grid(row=1, column=0, pady=0)
 
         #username
-        tk.Label(mainFrame, text="Username", bg="#ffffff",
-                 font=("Arial", 10), fg="#4a5568", anchor="w").pack(fill="x")
+        tk.Label(rightFrame, text="Username", bg="#ffffff",
+                 font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=2, column=0, pady=(20, 0), sticky="w")
         self.username_entry = customtkinter.CTkEntry(
-            mainFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
+            rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Enter Username", placeholder_text_color="#a8a8a8",
-            text_color="black", fg_color="#ffffff"
+            text_color="black", fg_color="#ffffff", width=300, height=45
         )
-        self.username_entry.pack(fill="x", pady=(0,15), ipady=8)
+        self.username_entry.grid(row=3, column=0, pady=0, sticky="w")
 
         #password
-        tk.Label(mainFrame, text="Password", bg="#ffffff",
-                 font=("Arial", 10), fg="#4a5568", anchor="w").pack(fill="x")
+        tk.Label(rightFrame, text="Password", bg="#ffffff",
+                 font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=4, column=0, pady=(20, 0), sticky="w")
         self.password_entry = customtkinter.CTkEntry(
-            mainFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
+            rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Enter Password", placeholder_text_color="#a8a8a8",
-            text_color="black", fg_color="#ffffff", show="*"
+            text_color="black", fg_color="#ffffff", show="*", width=300, height=45
         )
-        self.password_entry.pack(fill="x", pady=(4,20), ipady=8)
+        self.password_entry.grid(row=5, column=0, pady=0, sticky="w")
 
-                #forgot password
-        forgot_label = tk.Label(mainFrame, text="Forgot Password?", bg="#ffffff",
+        #forgot password
+        forgot_label = tk.Label(rightFrame, text="Forgot Password?", bg="#ffffff",
                                 fg="#4c40f7", font=("Arial", 9, "bold"), cursor="hand2")
-        forgot_label.pack(anchor="e", pady=(0, 10))
+        forgot_label.grid(row=6, column=0, pady=(25, 0), sticky="e")
 
         #hover underline
         forgot_label.bind("<Enter>", lambda e: forgot_label.config(font=("Arial", 9, "bold", "underline")))
@@ -118,18 +128,18 @@ class Auth(tk.Frame):
         forgot_label.bind("<Button-1>", lambda e: self.show_forgot_password())  
 
         #login button
-        customtkinter.CTkButton(mainFrame, command=self.handle_login,
-                                text="Login", hover_color="#003a92",
-                                fg_color="#4c40f7", cursor="hand2").pack(fill="x", pady=(0,15), ipady=8)
+        customtkinter.CTkButton(rightFrame, command=self.handle_login,
+                                text="Login", hover_color="#003a92", width=300, height=45,
+                                fg_color="#4c40f7", cursor="hand2").grid(row=7, column=0, pady=(10, 0))
 
 
         #register link
-        tk.Label(mainFrame, text="Don't have an account?", bg="#ffffff",
-                fg="#718096", font=("Arial", 9), anchor="c").pack(side="left", padx=(74,0))
+        tk.Label(rightFrame, text="Don't have an account?", bg="#ffffff",
+                fg="#718096", font=("Arial", 9), anchor="c").grid(row=8, column=0, pady=(40, 0))
 
-        signuplabel = tk.Label(mainFrame, text="Sign up", bg="#ffffff",
+        signuplabel = tk.Label(rightFrame, text="Sign up", bg="#ffffff",
                             fg="#4c40f7", font=("Arial", 9, "bold"), cursor="hand2")
-        signuplabel.pack(side="left")
+        signuplabel.grid(row=8, column=0, padx=(0, 38), pady=(40, 0), sticky="e")
 
         #hover underline
         signuplabel.bind("<Enter>", lambda e: signuplabel.config(font=("Arial", 9, "bold", "underline")))
@@ -140,106 +150,126 @@ class Auth(tk.Frame):
         self.username_entry.bind("<Return>", self.handle_login)
         self.password_entry.bind("<Return>", self.handle_login)
 
-        self.current_frame = mainFrame
+        self.current_frame = backFrame
 
     def show_forgot_password(self):
         self.clear_frame()
-        mainFrame = tk.Frame(self, bg="#ffffff", width=420, padx=40, pady=30, height=480)
-        mainFrame.place(relx=0.5, rely=0.5, anchor="center")
-        mainFrame.pack_propagate(False)
+        backFrame = tk.Frame(self, bg="#ffffff", width=670, height=500, borderwidth=1, relief="raised")
+        backFrame.place(relx=0.5, rely=0.5, anchor="center")
+        backFrame.pack_propagate(False)
+        
+        
+        leftFrame = tk.Frame(backFrame, bg="#333333", padx=42, pady=0, height=500) #, borderwidth=1, relief="solid"
+        leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, anchor="w") # relwidth=0.8
+        
+        tk.Label(leftFrame, text="mag-design ta", bg="#ffffff",
+                 font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0)
+        
+        rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0, height=500) #, borderwidth=1, relief="solid"
+        rightFrame.place(relx=1.0, rely=0.5, relheight=1.0, anchor="e") # relwidth=0.8
 
-        tk.Label(mainFrame, text="Forgot Password", bg="#ffffff",
-                font=("Arial", 22, "bold"), fg="#2d3748").pack(pady=(0, 2))
-        tk.Label(mainFrame, text="Reset your password below", bg="#ffffff",
-                font=("Arial", 10), fg="#718096").pack(pady=(0, 20))
+        tk.Label(rightFrame, text="Forgot Password", bg="#ffffff",
+                font=("Arial", 22, "bold"), fg="#2d3748").grid(row=1, column=0, pady=(40, 0))
+        tk.Label(rightFrame, text="Reset your password below", bg="#ffffff",
+                font=("Arial", 10), fg="#718096").grid(row=2, column=0, pady=(0, 0))
 
         #username
-        tk.Label(mainFrame, text="Username", bg="#ffffff",
-                font=("Arial", 10), fg="#4a5568", anchor="w").pack(fill="x")
+        tk.Label(rightFrame, text="Username", bg="#ffffff",
+                font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=3, column=0, pady=(20, 0), sticky="w")
         self.forgot_username_entry = customtkinter.CTkEntry(
-            mainFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
+            rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Enter Username", placeholder_text_color="#a8a8a8",
-            text_color="black", fg_color="#ffffff"
+            text_color="black", fg_color="#ffffff", width=300, height=45
         )
-        self.forgot_username_entry.pack(fill="x", pady=(0, 15), ipady=8)
+        self.forgot_username_entry.grid(row=4, column=0, pady=(0, 0), sticky="w")
 
         #new password
-        tk.Label(mainFrame, text="New Password", bg="#ffffff",
-                font=("Arial", 10), fg="#4a5568", anchor="w").pack(fill="x")
+        tk.Label(rightFrame, text="New Password", bg="#ffffff",
+                font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=5, column=0, pady=(20, 0), sticky="w")
         self.new_password_entry = customtkinter.CTkEntry(
-            mainFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
+            rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="New Password", placeholder_text_color="#a8a8a8",
-            text_color="black", fg_color="#ffffff", show="*"
+            text_color="black", fg_color="#ffffff", show="*", width=300, height=45
         )
-        self.new_password_entry.pack(fill="x", pady=(0, 15), ipady=8)
+        self.new_password_entry.grid(row=6, column=0, pady=(0, 0), sticky="w")
 
         #confirm password
-        tk.Label(mainFrame, text="Confirm Password", bg="#ffffff",
-                font=("Arial", 10), fg="#4a5568", anchor="w").pack(fill="x")
+        tk.Label(rightFrame, text="Confirm Password", bg="#ffffff",
+                font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=7, column=0, pady=(20, 0), sticky="w")
         self.confirm_password_entry = customtkinter.CTkEntry(
-            mainFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
+            rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Confirm Password", placeholder_text_color="#a8a8a8",
-            text_color="black", fg_color="#ffffff", show="*"
+            text_color="black", fg_color="#ffffff", show="*", width=300, height=45
         )
-        self.confirm_password_entry.pack(fill="x", pady=(0, 20), ipady=8)
+        self.confirm_password_entry.grid(row=8, column=0, pady=(0, 0), sticky="w")
 
         #change button
-        customtkinter.CTkButton(mainFrame, text="Change Password",
-                                fg_color="#4c40f7", hover_color="#003a92",
-                                command=self.handle_forgot_password).pack(fill="x", pady=(0, 15), ipady=8)
+        customtkinter.CTkButton(rightFrame, text="Change Password",
+                                fg_color="#4c40f7", hover_color="#003a92", width=300, height=45,
+                                command=self.handle_forgot_password).grid(row=9, column=0, pady=(25, 0))
 
         #back to login
-        back_to_login = tk.Label(mainFrame, text="Back to Login", bg="#ffffff",
+        back_to_login = tk.Label(rightFrame, text="Back to Login", bg="#ffffff",
                                 fg="#4c40f7", font=("Arial", 9, "bold"), cursor="hand2")
-        back_to_login.pack()
+        back_to_login.grid(row=10, column=0, pady=(10, 0))
         back_to_login.bind("<Button-1>", self.switch_to_login)
 
         self.confirm_password_entry.bind("<Return>", self.handle_forgot_password)
-        mainFrame.bind_all("<Escape>", self.switch_to_login)
+        backFrame.bind_all("<Escape>", self.switch_to_login)
 
-        self.current_frame = mainFrame
+        self.current_frame = backFrame
 
     def show_register(self):
         self.clear_frame()
+        
+        backFrame = tk.Frame(self, bg="#ffffff", width=670, height=500, borderwidth=1, relief="raised")
+        backFrame.place(relx=0.5, rely=0.5, anchor="center")
+        backFrame.pack_propagate(False)
+        
+        
+        leftFrame = tk.Frame(backFrame, bg="#333333", padx=42, pady=0, height=500) #, borderwidth=1, relief="solid"
+        leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, anchor="w") # relwidth=0.8
+        
+        tk.Label(leftFrame, text="mag-design ta", bg="#ffffff",
+                 font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0)
+        
+        rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0, height=500) #, borderwidth=1, relief="solid"
+        rightFrame.place(relx=1.0, rely=0.5, relheight=1.0, anchor="e") # relwidth=0.8
 
-        mainFrame = tk.Frame(self, bg="#ffffff", width=420, padx=40, pady=0, height=480)
-        mainFrame.place(relx=0.5, rely=0.5, anchor="center")
-        mainFrame.pack_propagate(False)
+        tk.Label(rightFrame, text="Create Account", bg="#ffffff",
+                 font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0, pady=(40, 0))
+        tk.Label(rightFrame, text="Sign in to continue", bg="#ffffff",
+                 font=("Arial", 10), fg="#718096").grid(row=1, column=0, pady=0)
 
-        tk.Label(mainFrame, text="Create Account", bg="#ffffff",
-                 font=("Arial", 22, "bold"), fg="#2d3748").pack(pady=(34,2))
-        tk.Label(mainFrame, text="Sign in to continue", bg="#ffffff",
-                 font=("Arial", 10), fg="#718096").pack(pady=(0,20))
-
-        tk.Label(mainFrame, text="Username", bg="#ffffff",
-                 font=("Arial", 10), fg="#4a5568", anchor="w").pack(fill="x")
+        tk.Label(rightFrame, text="Username", bg="#ffffff",
+                 font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=2, column=0, pady=(20, 0), sticky="w")
         self.username_entry = customtkinter.CTkEntry(
-            mainFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
+            rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Enter Username", placeholder_text_color="#a8a8a8",
-            text_color="black", fg_color="#ffffff"
+            text_color="black", fg_color="#ffffff", width=300, height=45
         )
-        self.username_entry.pack(fill="x", pady=(0,15), ipady=8)
+        self.username_entry.grid(row=3, column=0, pady=0, sticky="w")
 
-        tk.Label(mainFrame, text="Password", bg="#ffffff",
-                 font=("Arial", 10), fg="#4a5568", anchor="w").pack(fill="x")
+        tk.Label(rightFrame, text="Password", bg="#ffffff",
+                 font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=4, column=0, pady=(20, 0), sticky="w")
         self.password_entry = customtkinter.CTkEntry(
-            mainFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
+            rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Enter Password", placeholder_text_color="#a8a8a8",
-            text_color="black", fg_color="#ffffff", show="*", 
+            text_color="black", fg_color="#ffffff", show="*", width=300, height=45
         )
-        self.password_entry.pack(fill="x", pady=(4,20), ipady=8)
+        self.password_entry.grid(row=5, column=0, pady=0, sticky="w")
         
 
-        customtkinter.CTkButton(mainFrame, command=self.handle_register,
-                                text="Register", hover_color="#003a92",
-                                fg_color="#4c40f7", cursor="hand2").pack(fill="x", pady=(30,15), ipady=8)
+        customtkinter.CTkButton(rightFrame, command=self.handle_register,
+                                text="Register", hover_color="#003a92", width=300, height=45,
+                                fg_color="#4c40f7", cursor="hand2").grid(row=6, column=0, pady=(45, 0))
 
-        tk.Label(mainFrame, text="Already have an account?", bg="#ffffff",
-                fg="#718096", font=("Arial", 9), anchor="c").pack(side="left", padx=(74,0))
+        tk.Label(rightFrame, text="Already have an account?", bg="#ffffff",
+                fg="#718096", font=("Arial", 9), anchor="c").grid(row=8, column=0, pady=(40, 0))
 
-        signuplabel = tk.Label(mainFrame, text="Login", bg="#ffffff",
+        signuplabel = tk.Label(rightFrame, text="Login", bg="#ffffff",
                             fg="#4c40f7", font=("Arial", 9, "bold"), cursor="hand2")
-        signuplabel.pack(side="left")
+        signuplabel.grid(row=8, column=0, padx=(0, 43), pady=(40, 0), sticky="e")
 
         #Hover underline
         signuplabel.bind("<Enter>", lambda e: signuplabel.config(font=("Arial", 9, "bold", "underline")))
@@ -249,52 +279,20 @@ class Auth(tk.Frame):
 
         self.username_entry.bind("<Return>", self.handle_register)
         self.password_entry.bind("<Return>", self.handle_register)
-        mainFrame.bind_all("<Escape>", self.switch_to_login)
+        backFrame.bind_all("<Escape>", self.switch_to_login)
 
-        self.current_frame = mainFrame
+        self.current_frame = backFrame
         
     def show_dashboard(self):
         self.clear_frame()
 
-        dashFrame = tk.Frame(self, bg="#ffffff", width=420, padx=40, pady=30, height=480)
+        dashFrame = tk.Frame(self, bg="#ffffff", width=420, padx=40, pady=30, height=500)
         dashFrame.place(relx=0.5, rely=0.5, anchor="center")
         dashFrame.pack_propagate(False)
 
         customtkinter.CTkButton(dashFrame, text="Logout", fg_color="#4c40f7",
             hover_color="#003a92", command=self.show_login).grid(row=0,column=2, padx=(20, 50), pady=(20, 43), sticky="e", columnspan=6)
 
-        pfp = Image.open("assets/images/profile-picture.png").resize((150, 150))
-        photo1 = ImageTk.PhotoImage(pfp)
-        profile = tk.Label(dashFrame, image=photo1, bg="#ffffff")
-        profile.image = photo1  
-        profile.grid(row=1,column=0, rowspan=3, padx=(50, 10))
-
         
-        tk.Label(dashFrame, text=f"Hi, {self.user.current_user}!",
-            bg="#ffffff", font=("Arial", 20, "bold"), fg="#2d3748").grid(row=1, column=1, sticky="w", padx=10)
-        
-        #count likes and posts
-        user_posts = self.user.accounts[self.user.current_user]["post"]
-        count_post = len(user_posts)
-        count_likes = sum(post["likes"] for post in user_posts)
-        
-        tk.Label(dashFrame, text=f"{count_post}",
-            bg="#ffffff", font=("Arial", 15), fg="#2d3748").grid(row=2, column=1, padx=(30,10), pady=(10, 0))
-        
-        tk.Label(dashFrame, text=f"{count_likes}",
-            bg="#ffffff", font=("Arial", 15), fg="#2d3748").grid(row=2, column=2, padx=0, pady=(10, 0))
-
-        tk.Label(dashFrame, text=f"posts",
-            bg="#ffffff", font=("Arial", 15), fg="#2d3748").grid(row=3, column=1, padx=(30,10))
-        tk.Label(dashFrame, text=f"likes",
-            bg="#ffffff", font=("Arial", 15), fg="#2d3748").grid(row=3, column=2)
-
-        customtkinter.CTkButton(dashFrame, text="Create a post", fg_color="#e6e6e6",
-            hover_color="#CCCCCC", text_color="#000000", 
-                command=self.show_create_post).grid(row=4, column=0, pady=(40,50), columnspan=3)
-        
-        customtkinter.CTkButton(dashFrame, text="View posts", fg_color="#f0f0f0",
-            hover_color="#CCCCCC", text_color="#000000", 
-                command=self.show_view_post).grid(row=4, column=1, pady=(40,50), columnspan=7)
         
         self.current_frame = dashFrame
