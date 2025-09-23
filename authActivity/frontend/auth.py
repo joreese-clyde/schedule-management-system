@@ -24,7 +24,7 @@ class Auth(tk.Frame):
 
         self.current_frame = None
 
-        self.show_register()
+        self.show_dashboard()
 
     def show_notif(self, message):
         if message:
@@ -82,13 +82,13 @@ class Auth(tk.Frame):
         backFrame.pack_propagate(False)
         
         
-        leftFrame = tk.Frame(backFrame, bg="#333333", padx=42, pady=0, height=500) #, borderwidth=1, relief="solid"
+        leftFrame = tk.Frame(backFrame, bg="#333333", padx=42, pady=0) #, borderwidth=1, relief="solid"
         leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, anchor="w") # relwidth=0.8
         
         tk.Label(leftFrame, text="mag-design ta", bg="#ffffff",
                  font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0)
         
-        rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0, height=500) #, borderwidth=1, relief="solid"
+        rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0) #, borderwidth=1, relief="solid"
         rightFrame.place(relx=1.0, rely=0.5, relheight=1.0, anchor="e") # relwidth=0.8
 
         tk.Label(rightFrame, text="Welcome!", bg="#ffffff",
@@ -159,13 +159,13 @@ class Auth(tk.Frame):
         backFrame.pack_propagate(False)
         
         
-        leftFrame = tk.Frame(backFrame, bg="#333333", padx=42, pady=0, height=500) #, borderwidth=1, relief="solid"
+        leftFrame = tk.Frame(backFrame, bg="#333333", padx=42, pady=0) #, borderwidth=1, relief="solid"
         leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, anchor="w") # relwidth=0.8
         
         tk.Label(leftFrame, text="mag-design ta", bg="#ffffff",
                  font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0)
         
-        rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0, height=500) #, borderwidth=1, relief="solid"
+        rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0) #, borderwidth=1, relief="solid"
         rightFrame.place(relx=1.0, rely=0.5, relheight=1.0, anchor="e") # relwidth=0.8
 
         tk.Label(rightFrame, text="Forgot Password", bg="#ffffff",
@@ -206,7 +206,7 @@ class Auth(tk.Frame):
         #change button
         customtkinter.CTkButton(rightFrame, text="Change Password",
                                 fg_color="#4c40f7", hover_color="#003a92", width=300, height=45,
-                                command=self.handle_forgot_password).grid(row=9, column=0, pady=(25, 0))
+                                command=self.handle_forgot_password).grid(row=9, column=0, pady=(30, 0))
 
         #back to login
         back_to_login = tk.Label(rightFrame, text="Back to Login", bg="#ffffff",
@@ -227,13 +227,13 @@ class Auth(tk.Frame):
         backFrame.pack_propagate(False)
         
         
-        leftFrame = tk.Frame(backFrame, bg="#333333", padx=42, pady=0, height=500) #, borderwidth=1, relief="solid"
+        leftFrame = tk.Frame(backFrame, bg="#333333", padx=42, pady=0) #, borderwidth=1, relief="solid"
         leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, anchor="w") # relwidth=0.8
         
         tk.Label(leftFrame, text="mag-design ta", bg="#ffffff",
                  font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0)
         
-        rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0, height=500) #, borderwidth=1, relief="solid"
+        rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0) #, borderwidth=1, relief="solid"
         rightFrame.place(relx=1.0, rely=0.5, relheight=1.0, anchor="e") # relwidth=0.8
 
         tk.Label(rightFrame, text="Create Account", bg="#ffffff",
@@ -286,13 +286,47 @@ class Auth(tk.Frame):
     def show_dashboard(self):
         self.clear_frame()
 
-        dashFrame = tk.Frame(self, bg="#ffffff", width=420, padx=40, pady=30, height=500)
-        dashFrame.place(relx=0.5, rely=0.5, anchor="center")
-        dashFrame.pack_propagate(False)
+        # Root container
+        backFrame = tk.Frame(self, bg="#F0FFF0", borderwidth=1, relief="raised")
+        backFrame.pack(fill="both", expand=True)
 
-        customtkinter.CTkButton(dashFrame, text="Logout", fg_color="#4c40f7",
-            hover_color="#003a92", command=self.show_login).grid(row=0,column=2, padx=(20, 50), pady=(20, 43), sticky="e", columnspan=6)
+        # Make backFrame use grid and expand fully
+        backFrame.rowconfigure(0, weight=1)   # main row (for sidebar + content)
+        backFrame.rowconfigure(1, weight=9)   # main content row
+        backFrame.columnconfigure(0, weight=2)  # sidebar (20%)
+        backFrame.columnconfigure(1, weight=8)  # rest of the space (80%)
 
+        # Topbar (spans across both columns)
+        topbarFrame = tk.Frame(backFrame, bg="#ffffff", borderwidth=1, relief="raised", height=60)
+        topbarFrame.pack(fill="x", side="top")
+        topbarFrame.pack_propagate(False)
+
+        # Sidebar (left side)
+        sidebarFrame = tk.Frame(backFrame, bg="#ffffff", borderwidth=1, relief="raised", width=250)
+        sidebarFrame.pack(fill="y" ,side="left")
+        sidebarFrame.pack_propagate(False)
         
-        
-        self.current_frame = dashFrame
+        # Main content (right side, below topbar)
+        contentFrame = tk.Frame(backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        contentFrame.pack(fill="both",side="top", expand=True)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        # Example widgets
+        tk.Label(topbarFrame, text="Topbar", font=("Arial", 14), bg="#ffffff").pack(pady=10)
+        tk.Label(sidebarFrame, text="Sidebar", font=("Arial", 14), bg="#ffffff").pack(pady=10)
+        tk.Label(contentFrame, text="Main Content", font=("Arial", 14), bg="#e0e0e0").pack(pady=10)
+
+        self.current_frame = backFrame

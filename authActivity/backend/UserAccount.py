@@ -1,7 +1,15 @@
 class UserAccount:
     def __init__(self):
-        self.accounts = {}
-        self.current_user = None
+        self.accounts = {
+    'John': {
+        'user_id': 1, 
+        'username': 'John', 
+        'password': 'asdasd', 
+        'gmail': None,
+        'personal_info': []
+    }
+}
+        self.current_user = 'John'
 
     def register(self, username, password):
         if len(password) < 6:
@@ -15,7 +23,8 @@ class UserAccount:
             "user_id": user_id,
             "username": username,
             "password": password,
-            "post": [],
+            "gmail": None,
+            "personal_info": [],
         }
         #check input
         print(self.accounts)
