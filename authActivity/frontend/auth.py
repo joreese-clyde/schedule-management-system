@@ -290,12 +290,6 @@ class Auth(tk.Frame):
         backFrame = tk.Frame(self, bg="#F0FFF0", borderwidth=1, relief="raised")
         backFrame.pack(fill="both", expand=True)
 
-        # Make backFrame use grid and expand fully
-        backFrame.rowconfigure(0, weight=1)   # main row (for sidebar + content)
-        backFrame.rowconfigure(1, weight=9)   # main content row
-        backFrame.columnconfigure(0, weight=2)  # sidebar (20%)
-        backFrame.columnconfigure(1, weight=8)  # rest of the space (80%)
-
         # Topbar (spans across both columns)
         topbarFrame = tk.Frame(backFrame, bg="#ffffff", borderwidth=1, relief="raised", height=60)
         topbarFrame.pack(fill="x", side="top")
