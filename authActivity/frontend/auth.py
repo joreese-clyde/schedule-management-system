@@ -294,11 +294,48 @@ class Auth(tk.Frame):
         topbarFrame = tk.Frame(backFrame, bg="#ffffff", borderwidth=1, relief="raised", height=60)
         topbarFrame.pack(fill="x", side="top")
         topbarFrame.pack_propagate(False)
-
+        
+        customtkinter.CTkButton(topbarFrame, text="logout",
+            fg_color="#4c40f7", hover_color="#003a92", width=100, height=30,
+            command=self.show_login).pack(padx=20, side="right")
+        
+        
+        
+        
+        
+        sidecolor = "#ffffff"
         # Sidebar (left side)
-        sidebarFrame = tk.Frame(backFrame, bg="#ffffff", borderwidth=1, relief="raised", width=250)
-        sidebarFrame.pack(fill="y" ,side="left")
+        sidebarFrame = tk.Frame(backFrame, bg=sidecolor, borderwidth=1, relief="raised", width=200)
+        sidebarFrame.pack(fill="y", side="left")
         sidebarFrame.pack_propagate(False)
+        
+        
+        button_names = ["Dashboard", "Create Schedule", "Schedule", "To Do", "Calendar"]
+        icons = ["assets/images/sidebar_icons/home.png",
+                 "assets/images/sidebar_icons/create.png",
+                 "assets/images/sidebar_icons/schedule.png",
+                 "assets/images/sidebar_icons/to-do-list.png",
+                 "assets/images/sidebar_icons/calendar.png",
+            ]
+        
+        
+        for i in range(len(button_names)):
+            
+            icn = Image.open(icons[i]).resize((20, 20))
+            picture = ImageTk.PhotoImage(icn)
+            pic1 = tk.Label(sidebarFrame, image=picture, bg="#ffffff")
+            pic1.image = picture  
+            pic1.grid(row=i, column=0, padx=(30, 0), sticky="w")
+            
+            
+            name = button_names[i]
+            btn = customtkinter.CTkButton(sidebarFrame, text=name, text_color="black", hover_color=sidecolor, width=150, height=40, 
+                fg_color=sidecolor, cursor="hand2", anchor="w")
+            btn.grid(row=i, column=0, padx=(60, 0), pady=5)
+        
+            btn.bind("<Enter>", lambda e, b=btn: b.configure(text_color="blue"))
+            btn.bind("<Leave>", lambda e, b=btn: b.configure(text_color="black"))
+        
         
         # Main content (right side, below topbar)
         contentFrame = tk.Frame(backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
@@ -318,9 +355,6 @@ class Auth(tk.Frame):
 
 
 
-        # Example widgets
-        tk.Label(topbarFrame, text="Topbar", font=("Arial", 14), bg="#ffffff").pack(pady=10)
-        tk.Label(sidebarFrame, text="Sidebar", font=("Arial", 14), bg="#ffffff").pack(pady=10)
-        tk.Label(contentFrame, text="Main Content", font=("Arial", 14), bg="#e0e0e0").pack(pady=10)
+
 
         self.current_frame = backFrame
