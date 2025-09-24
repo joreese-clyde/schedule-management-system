@@ -1,16 +1,88 @@
+#standard library
 import tkinter as tk
-import customtkinter
+
+#third-party
+import customtkinter as ctk
 from PIL import ImageTk, Image
-from customtkinter import CTkImage
+
+#local imports
 from authActivity.backend.UserAccount import UserAccount
-from authActivity.frontend.auth import Auth
 
 
-class contentsFrame(Auth):
-    def __init__(self):
-        super().__init__()
+
+class ContentsFrame():
+    def __init__(self, master):
+        self.master = master
+        self.current_frame = None
         
-        def show_dashboard(self):
+        
+    def show_sidebarFrame(self):
+        self.clear_frame()
+
+        self.backFrame = tk.Frame(self, bg="#F0FFF0", borderwidth=1, relief="raised")
+        self.backFrame.pack(fill="both", expand=True)
+
+        # Topbar (spans across both columns)
+        # topbarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", height=60)
+        # topbarFrame.pack(fill="x", side="top")
+        # topbarFrame.pack_propagate(False)
+        
+    
+        sidecolor = "#ffffff"
+        # Sidebar (left side)
+        sidebarFrame = tk.Frame(self.backFrame, bg=sidecolor, borderwidth=1, relief="raised", width=200)
+        sidebarFrame.pack(fill="y", side="left")
+        sidebarFrame.pack_propagate(False)
+        
+        design = ctk.CTkButton(sidebarFrame, text="design/logo", text_color="black", hover_color=sidecolor, width=150, height=40, 
+            fg_color=sidecolor, cursor="hand2", anchor="w", font=("Ubuntu", 20))
+        design.grid(row=0, column=0, padx=(0, 0), pady=(20, 5))
+            
+        button_names = [
+            ("Dashboard", self.show_dashboard),
+            ("Personal Information", self.show_personal_info),
+            ("Create Schedule", self.show_create_sched),
+            ("Schedule", self.show_schedule),
+            ("To Do", self.show_to_do) ,
+            ("Calendar", self.show_calendar),
+        ]
+        icons = [
+            "assets/images/sidebar_icons/home1.png",
+            "assets/images/sidebar_icons/personal_info2.png",
+            "assets/images/sidebar_icons/create1.png",
+            "assets/images/sidebar_icons/schedule2.png",
+            "assets/images/sidebar_icons/to-do-list1.png",
+            "assets/images/sidebar_icons/calendar1.png",
+        ]
+        index = 0
+        for btn_name in button_names:
+            name, cmd = btn_name
+            icn = Image.open(icons[index]).resize((20, 20))
+            picture = ImageTk.PhotoImage(icn)
+            pic1 = tk.Label(sidebarFrame, image=picture, bg="#ffffff")
+            pic1.image = picture  
+            pic1.grid(row=index + 1, column=0, padx=(30, 0), sticky="w")
+            
+
+            btn = ctk.CTkButton(sidebarFrame, text=name, text_color="black", hover_color=sidecolor, width=155, height=40, 
+                fg_color=sidecolor, cursor="hand2", anchor="w", command=cmd)
+            btn.grid(row=index + 1, column=0, padx=(60, 0), pady=5)
+
+
+            btn.bind("<Enter>", lambda e, b=btn: b.configure(text_color="blue"))
+            btn.bind("<Leave>", lambda e, b=btn: b.configure(text_color="black"))
+        
+            index += 1
+        
+        ctk.CTkButton(sidebarFrame, text="logout",
+            fg_color="#4c40f7", hover_color="#003a92", width=100, height=30,
+            command=self.show_login).pack(padx=20, pady=20, side="bottom")
+        
+                # Main content (right side, below topbar)
+
+        self.current_frame = self.backFrame    
+        
+    def show_dashboard(self):
         self.clear_frame()
         self.show_sidebarFrame()
         contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)

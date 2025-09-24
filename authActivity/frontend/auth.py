@@ -1,16 +1,22 @@
+#standard library
 import tkinter as tk
-import customtkinter
+
+#third-party
+import customtkinter as ctk
 from PIL import ImageTk, Image
-from customtkinter import CTkImage
+
+#local imports
 from authActivity.backend.UserAccount import UserAccount
+
 
 class Auth(tk.Frame):
     def __init__(self, master):
         super().__init__(master, bg="#f5f5f5")
         self.user = UserAccount()
+
         self.pack(fill="both", expand=True)
 
-        self.notif_label = customtkinter.CTkLabel(
+        self.notif_label = ctk.CTkLabel(
             self,
             text="",
             fg_color='transparent',  
@@ -23,7 +29,7 @@ class Auth(tk.Frame):
         self.notif_label.place(relx=1.0, rely=-0.0, anchor="ne", y=10, x=-10)
 
         self.current_frame = None
-        
+    
         
         self.show_dashboard()
 
@@ -99,7 +105,7 @@ class Auth(tk.Frame):
 
         tk.Label(rightFrame, text="Username", bg="#ffffff",
                  font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=2, column=0, pady=(20, 0), sticky="w")
-        self.username_entry = customtkinter.CTkEntry(
+        self.username_entry = ctk.CTkEntry(
             rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Enter Username", placeholder_text_color="#a8a8a8",
             text_color="black", fg_color="#ffffff", width=300, height=45
@@ -108,7 +114,7 @@ class Auth(tk.Frame):
 
         tk.Label(rightFrame, text="Password", bg="#ffffff",
                  font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=4, column=0, pady=(20, 0), sticky="w")
-        self.password_entry = customtkinter.CTkEntry(
+        self.password_entry = ctk.CTkEntry(
             rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Enter Password", placeholder_text_color="#a8a8a8",
             text_color="black", fg_color="#ffffff", show="*", width=300, height=45
@@ -116,7 +122,7 @@ class Auth(tk.Frame):
         self.password_entry.grid(row=5, column=0, pady=0, sticky="w")
         
 
-        customtkinter.CTkButton(rightFrame, command=self.handle_register,
+        ctk.CTkButton(rightFrame, command=self.handle_register,
                                 text="Register", hover_color="#003a92", width=300, height=45,
                                 fg_color="#4c40f7", cursor="hand2").grid(row=6, column=0, pady=(45, 0))
 
@@ -159,11 +165,11 @@ class Auth(tk.Frame):
                  font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0, pady=(40, 0))
         tk.Label(rightFrame, text="Sign in to continue", bg="#ffffff",
                  font=("Arial", 10), fg="#718096").grid(row=1, column=0, pady=0)
-
+        
         #username
         tk.Label(rightFrame, text="Username", bg="#ffffff",
                  font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=2, column=0, pady=(20, 0), sticky="w")
-        self.username_entry = customtkinter.CTkEntry(
+        self.username_entry = ctk.CTkEntry(
             rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Enter Username", placeholder_text_color="#a8a8a8",
             text_color="black", fg_color="#ffffff", width=300, height=45
@@ -173,7 +179,7 @@ class Auth(tk.Frame):
         #password
         tk.Label(rightFrame, text="Password", bg="#ffffff",
                  font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=4, column=0, pady=(20, 0), sticky="w")
-        self.password_entry = customtkinter.CTkEntry(
+        self.password_entry = ctk.CTkEntry(
             rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Enter Password", placeholder_text_color="#a8a8a8",
             text_color="black", fg_color="#ffffff", show="*", width=300, height=45
@@ -192,7 +198,7 @@ class Auth(tk.Frame):
         forgot_label.bind("<Button-1>", lambda e: self.show_forgot_password())  
 
         #login button
-        customtkinter.CTkButton(rightFrame, command=self.handle_login,
+        ctk.CTkButton(rightFrame, command=self.handle_login,
                                 text="Login", hover_color="#003a92", width=300, height=45,
                                 fg_color="#4c40f7", cursor="hand2").grid(row=7, column=0, pady=(10, 0))
 
@@ -240,7 +246,7 @@ class Auth(tk.Frame):
         #username
         tk.Label(rightFrame, text="Username", bg="#ffffff",
                 font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=3, column=0, pady=(20, 0), sticky="w")
-        self.forgot_username_entry = customtkinter.CTkEntry(
+        self.forgot_username_entry = ctk.CTkEntry(
             rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Enter Username", placeholder_text_color="#a8a8a8",
             text_color="black", fg_color="#ffffff", width=300, height=45
@@ -250,7 +256,7 @@ class Auth(tk.Frame):
         #new password
         tk.Label(rightFrame, text="New Password", bg="#ffffff",
                 font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=5, column=0, pady=(20, 0), sticky="w")
-        self.new_password_entry = customtkinter.CTkEntry(
+        self.new_password_entry = ctk.CTkEntry(
             rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="New Password", placeholder_text_color="#a8a8a8",
             text_color="black", fg_color="#ffffff", show="*", width=300, height=45
@@ -260,7 +266,7 @@ class Auth(tk.Frame):
         #confirm password
         tk.Label(rightFrame, text="Confirm Password", bg="#ffffff",
                 font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=7, column=0, pady=(20, 0), sticky="w")
-        self.confirm_password_entry = customtkinter.CTkEntry(
+        self.confirm_password_entry = ctk.CTkEntry(
             rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
             placeholder_text="Confirm Password", placeholder_text_color="#a8a8a8",
             text_color="black", fg_color="#ffffff", show="*", width=300, height=45
@@ -268,7 +274,7 @@ class Auth(tk.Frame):
         self.confirm_password_entry.grid(row=8, column=0, pady=(0, 0), sticky="w")
 
         #change button
-        customtkinter.CTkButton(rightFrame, text="Change Password",
+        ctk.CTkButton(rightFrame, text="Change Password",
                                 fg_color="#4c40f7", hover_color="#003a92", width=300, height=45,
                                 command=self.handle_forgot_password).grid(row=9, column=0, pady=(30, 0))
 
@@ -283,25 +289,47 @@ class Auth(tk.Frame):
 
         self.current_frame = backFrame
 
-    def show_sidebarFrame(self):
-        self.clear_frame()
 
-        self.backFrame = tk.Frame(self, bg="#F0FFF0", borderwidth=1, relief="raised")
-        self.backFrame.pack(fill="both", expand=True)
+        
+        
+        
+        
+        
+        
+        
+#-------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+    
+    
+    
+    
+    
+    
+    
+    def bar_topFrame(self):
+        self.clear_frame()
+        self.bar_leftFrame()
 
         # Topbar (spans across both columns)
-        # topbarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", height=60)
-        # topbarFrame.pack(fill="x", side="top")
-        # topbarFrame.pack_propagate(False)
+        topbarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", height=60)
+        topbarFrame.pack(fill="x", side="top")
+        topbarFrame.pack_propagate(False)
         
-    
+
+        self.current_frame = self.backFrame   
+         
+    def bar_leftFrame(self):
+        self.clear_frame()
+        
+        self.backFrame = tk.Frame(self, bg="#F0FFF0", borderwidth=1, relief="raised")
+        self.backFrame.pack(fill="both", expand=True)
         sidecolor = "#ffffff"
+        
         # Sidebar (left side)
         sidebarFrame = tk.Frame(self.backFrame, bg=sidecolor, borderwidth=1, relief="raised", width=200)
         sidebarFrame.pack(fill="y", side="left")
         sidebarFrame.pack_propagate(False)
         
-        design = customtkinter.CTkButton(sidebarFrame, text="design/logo", text_color="black", hover_color=sidecolor, width=150, height=40, 
+        design = ctk.CTkButton(sidebarFrame, text="design/logo", text_color="black", hover_color=sidecolor, width=150, height=40, 
             fg_color=sidecolor, cursor="hand2", anchor="w", font=("Ubuntu", 20))
         design.grid(row=0, column=0, padx=(0, 0), pady=(20, 5))
             
@@ -331,7 +359,7 @@ class Auth(tk.Frame):
             pic1.grid(row=index + 1, column=0, padx=(30, 0), sticky="w")
             
 
-            btn = customtkinter.CTkButton(sidebarFrame, text=name, text_color="black", hover_color=sidecolor, width=155, height=40, 
+            btn = ctk.CTkButton(sidebarFrame, text=name, text_color="black", hover_color=sidecolor, width=155, height=40, 
                 fg_color=sidecolor, cursor="hand2", anchor="w", command=cmd)
             btn.grid(row=index + 1, column=0, padx=(60, 0), pady=5)
 
@@ -341,35 +369,26 @@ class Auth(tk.Frame):
         
             index += 1
         
-        customtkinter.CTkButton(sidebarFrame, text="logout",
+        ctk.CTkButton(sidebarFrame, text="logout",
             fg_color="#4c40f7", hover_color="#003a92", width=100, height=30,
             command=self.show_login).pack(padx=20, pady=20, side="bottom")
         
                 # Main content (right side, below topbar)
 
-        self.current_frame = self.backFrame
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        self.current_frame = self.backFrame    
         
     def show_dashboard(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
         
-        tk.Label(contentFrame, text="Dashboard", font=("Calibri", 20)).pack(fill="x", expand=True)
+        widgetFrame = tk.Frame(mainFrame, bg="#ffffff")
+        widgetFrame.pack(expand=True)
+
+        
+        
+        tk.Label(widgetFrame, text="Dashboard", font=("Calibri", 20)).pack(fill="x", expand=True)
         
         
         
@@ -378,33 +397,74 @@ class Auth(tk.Frame):
         
     def show_personal_info(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
         
-        tk.Label(contentFrame, text="Personal Information", font=("Calibri", 20)).pack(fill="x", expand=True)
+        widgetFrame = tk.Frame(mainFrame, bg="#ffffff")
+        widgetFrame.pack(expand=True)
+        
+        
+        tk.Label(widgetFrame, text="Personal Information", font=("Calibri", 20)).pack(fill="x", expand=True)
         
                 
         self.current_frame = self.backFrame
         
     def show_create_sched(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
 
-        tk.Label(contentFrame, text="Create Schedule", font=("Calibri", 20)).pack(fill="x", expand=True)
+        widgetFrame = tk.Frame(mainFrame, bg="#ffffff")
+        widgetFrame.pack(expand=True)
+        
+        
+        tk.Label(widgetFrame, text="Create Schedule", font=("Calibri", 20)).pack(fill="x", expand=True)
              
         
         self.current_frame = self.backFrame
         
     def show_schedule(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
         
-        tk.Label(contentFrame, text="Schedule", font=("Calibri", 20)).pack(fill="x", expand=True)
+        
+        bg_color = "#ffffff"
+        widgetFrame = tk.Frame(mainFrame, bg=bg_color)
+        widgetFrame.pack(side="top")
+        top_label = [
+            "Time", "Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" ,"Sunday",  
+        ]
+        time = [
+            "7:30 AM - 8:00 AM", "8:00 AM - 8:30 AM", "8:30 AM - 9:00 AM", "9:00 AM - 9:30 AM", "9:30 AM - 10:00 AM", 
+            "10:00 AM - 10:30 AM", "10:30 AM - 11:00 AM", "11:00 AM - 11:30 AM", "11:30 AM - 12:00 PM", "12:00 PM - 12:30 PM", 
+            "12:30 PM - 1:00 PM", "1:00 PM - 1:30 PM", "1:30 PM - 2:00 PM", "2:00 PM - 2:30 PM", "2:30 PM - 3:00 PM", 
+            "3:00 PM - 3:30 PM", "3:30 PM - 4:00 PM", "4:00 PM - 4:30 PM", "4:30 PM - 5:00 PM", "5:00 PM - 5:30 PM", 
+            "5:30 PM - 6:00 PM", "6:00 PM - 6:30 PM", "6:30 PM - 7:00 PM", "7:00 PM - 7:30 PM"
+        ]
+        
+        for i in range(len(top_label)):
+            ctk.CTkLabel(widgetFrame, text=top_label[i], font=("Calibri", 15, "bold"), fg_color=bg_color, text_color="black"
+                ).grid(row=0, column=i, padx=30, pady=10)
+            
+            
+        for i in range(len(time)):
+            ctk.CTkLabel(widgetFrame, text=time[i], font=("Calibri", 15, "bold"), fg_color=bg_color, text_color="black"
+                ).grid(row=i + 1, column=0, padx=10, pady=10)
+            
+
+        ctk.CTkLabel(widgetFrame, text="Wala pa nahuman", font=("Calibri", 50, "bold"), fg_color=bg_color, text_color="black"
+            ).grid(row=1, column=1, padx=10, pady=10)
+            
+        # for i in range(len()):
+        #     tk.Label(widgetFrame, text=top_label[i], font=("Calibri", 12), bg=bg_color).grid(row=0, column=i, padx=30)
+            
+            
+            
+            
         
                
         self.current_frame = self.backFrame
@@ -412,22 +472,42 @@ class Auth(tk.Frame):
         
     def show_to_do(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
         
-        tk.Label(contentFrame, text="To Do", font=("Calibri", 20)).pack(fill="x", expand=True)
+        widgetFrame = tk.Frame(mainFrame, bg="#ffffff")
+        widgetFrame.pack(expand=True)
+        
+        
+        tk.Label(widgetFrame, text="To Do", font=("Calibri", 20)).pack(fill="x", expand=True)
         
         
         self.current_frame = self.backFrame
         
     def show_calendar(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
         
-        tk.Label(contentFrame, text="Calendar", font=("Calibri", 20)).pack(fill="x", expand=True)
+        widgetFrame = tk.Frame(mainFrame, bg="#ffffff")
+        widgetFrame.pack(expand=True)
         
         
-        self.current_frame = self.backFrame
+        tk.Label(widgetFrame, text="Calendar", font=("Calibri", 20)).pack(fill="x", expand=True)
+        
+        
+        self.current_frame = self.backFrame    
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
