@@ -16,19 +16,25 @@ class ContentsFrame():
         self.current_frame = None
         
         
-    def show_sidebarFrame(self):
+    def bar_topFrame(self):
         self.clear_frame()
-
-        self.backFrame = tk.Frame(self, bg="#F0FFF0", borderwidth=1, relief="raised")
-        self.backFrame.pack(fill="both", expand=True)
+        self.bar_leftFrame()
 
         # Topbar (spans across both columns)
-        # topbarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", height=60)
-        # topbarFrame.pack(fill="x", side="top")
-        # topbarFrame.pack_propagate(False)
+        topbarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", height=60)
+        topbarFrame.pack(fill="x", side="top")
+        topbarFrame.pack_propagate(False)
         
-    
+
+        self.current_frame = self.backFrame   
+         
+    def bar_leftFrame(self):
+        self.clear_frame()
+        
+        self.backFrame = tk.Frame(self, bg="#F0FFF0", borderwidth=1, relief="raised")
+        self.backFrame.pack(fill="both", expand=True)
         sidecolor = "#ffffff"
+        
         # Sidebar (left side)
         sidebarFrame = tk.Frame(self.backFrame, bg=sidecolor, borderwidth=1, relief="raised", width=200)
         sidebarFrame.pack(fill="y", side="left")
@@ -84,11 +90,16 @@ class ContentsFrame():
         
     def show_dashboard(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
         
-        tk.Label(contentFrame, text="Dashboard", font=("Calibri", 20)).pack(fill="x", expand=True)
+        widgetFrame = tk.Frame(mainFrame, bg="#ffffff")
+        widgetFrame.pack(expand=True)
+
+        
+        
+        tk.Label(widgetFrame, text="Dashboard", font=("Calibri", 20)).pack(fill="x", expand=True)
         
         
         
@@ -97,33 +108,74 @@ class ContentsFrame():
         
     def show_personal_info(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
         
-        tk.Label(contentFrame, text="Personal Information", font=("Calibri", 20)).pack(fill="x", expand=True)
+        widgetFrame = tk.Frame(mainFrame, bg="#ffffff")
+        widgetFrame.pack(expand=True)
+        
+        
+        tk.Label(widgetFrame, text="Personal Information", font=("Calibri", 20)).pack(fill="x", expand=True)
         
                 
         self.current_frame = self.backFrame
         
     def show_create_sched(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
 
-        tk.Label(contentFrame, text="Create Schedule", font=("Calibri", 20)).pack(fill="x", expand=True)
+        widgetFrame = tk.Frame(mainFrame, bg="#ffffff")
+        widgetFrame.pack(expand=True)
+        
+        
+        tk.Label(widgetFrame, text="Create Schedule", font=("Calibri", 20)).pack(fill="x", expand=True)
              
         
         self.current_frame = self.backFrame
         
     def show_schedule(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
         
-        tk.Label(contentFrame, text="Schedule", font=("Calibri", 20)).pack(fill="x", expand=True)
+        
+        bg_color = "#ffffff"
+        widgetFrame = tk.Frame(mainFrame, bg=bg_color)
+        widgetFrame.pack(side="top")
+        top_label = [
+            "Time", "Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" ,"Sunday",  
+        ]
+        time = [
+            "7:30 AM - 8:00 AM", "8:00 AM - 8:30 AM", "8:30 AM - 9:00 AM", "9:00 AM - 9:30 AM", "9:30 AM - 10:00 AM", 
+            "10:00 AM - 10:30 AM", "10:30 AM - 11:00 AM", "11:00 AM - 11:30 AM", "11:30 AM - 12:00 PM", "12:00 PM - 12:30 PM", 
+            "12:30 PM - 1:00 PM", "1:00 PM - 1:30 PM", "1:30 PM - 2:00 PM", "2:00 PM - 2:30 PM", "2:30 PM - 3:00 PM", 
+            "3:00 PM - 3:30 PM", "3:30 PM - 4:00 PM", "4:00 PM - 4:30 PM", "4:30 PM - 5:00 PM", "5:00 PM - 5:30 PM", 
+            "5:30 PM - 6:00 PM", "6:00 PM - 6:30 PM", "6:30 PM - 7:00 PM", "7:00 PM - 7:30 PM"
+        ]
+        
+        for i in range(len(top_label)):
+            ctk.CTkLabel(widgetFrame, text=top_label[i], font=("Calibri", 15, "bold"), fg_color=bg_color, text_color="black"
+                ).grid(row=0, column=i, padx=30, pady=10)
+            
+            
+        for i in range(len(time)):
+            ctk.CTkLabel(widgetFrame, text=time[i], font=("Calibri", 15, "bold"), fg_color=bg_color, text_color="black"
+                ).grid(row=i + 1, column=0, padx=10, pady=10)
+            
+
+        ctk.CTkLabel(widgetFrame, text="Wala pa nahuman", font=("Calibri", 50, "bold"), fg_color=bg_color, text_color="black"
+            ).grid(row=1, column=1, padx=10, pady=10)
+            
+        # for i in range(len()):
+        #     tk.Label(widgetFrame, text=top_label[i], font=("Calibri", 12), bg=bg_color).grid(row=0, column=i, padx=30)
+            
+            
+            
+            
         
                
         self.current_frame = self.backFrame
@@ -131,22 +183,30 @@ class ContentsFrame():
         
     def show_to_do(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
         
-        tk.Label(contentFrame, text="To Do", font=("Calibri", 20)).pack(fill="x", expand=True)
+        widgetFrame = tk.Frame(mainFrame, bg="#ffffff")
+        widgetFrame.pack(expand=True)
+        
+        
+        tk.Label(widgetFrame, text="To Do", font=("Calibri", 20)).pack(fill="x", expand=True)
         
         
         self.current_frame = self.backFrame
         
     def show_calendar(self):
         self.clear_frame()
-        self.show_sidebarFrame()
-        contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
-        contentFrame.pack(fill="both", side="right", expand=True)
+        self.bar_topFrame()
+        mainFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised", height=60)
+        mainFrame.pack(fill="both", side="right", expand=True)
         
-        tk.Label(contentFrame, text="Calendar", font=("Calibri", 20)).pack(fill="x", expand=True)
+        widgetFrame = tk.Frame(mainFrame, bg="#ffffff")
+        widgetFrame.pack(expand=True)
         
         
-        self.current_frame = self.backFrame
+        tk.Label(widgetFrame, text="Calendar", font=("Calibri", 20)).pack(fill="x", expand=True)
+        
+        
+        self.current_frame = self.backFrame    
