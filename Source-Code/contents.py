@@ -210,3 +210,20 @@ class ContentsFrame():
         
         
         self.current_frame = self.backFrame    
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
