@@ -81,5 +81,5 @@ class PageContent(ctk.CTkFrame):
         self.clear_frame()
         frame = ctk.CTkFrame(self, fg_color="#e0e0e0")
         frame.pack(fill="both", expand=True)
-        ctk.CTkLabel(frame, text="Calendar", text_color="black", font=("Calibri", 20)).pack(expand=True)
+        ctk.CTkLabel(frame, text="Calendar", text_color="black", font=("Calibri", 20, "bold")).pack(fill="x", expand=True, pady=10)
         self.current_frame = frame
