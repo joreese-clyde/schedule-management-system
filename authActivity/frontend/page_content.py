@@ -1,18 +1,15 @@
+
 # page_content.py
 import tkinter as tk
 import customtkinter as ctk
 
 
+
 class PageContent(tk.Frame):
     def __init__(self, master):
-        super().__init__(master, bg="#f5f5f5")
+        super().__init__(master)
         self.current_frame = None
-
-    def navigate(self, page_name):
-        method = getattr(self, page_name, None)
-        if method:
-            method()
-
+        
     def clear_frame(self):
         if self.current_frame:
             self.current_frame.destroy()
@@ -59,3 +56,4 @@ class PageContent(tk.Frame):
         frame.pack(fill="both", expand=True)
         tk.Label(frame, text="Calendar", font=("Calibri", 20)).pack(expand=True)
         self.current_frame = frame
+
