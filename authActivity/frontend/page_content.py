@@ -76,8 +76,6 @@ class PageContent(ctk.CTkFrame):
         for i in range(len(time)):
             ctk.CTkLabel(widgetFrame, text=time[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black"
                 ).grid(row=i + 1, column=0, padx=10, pady=10)
-            
-        
         
         self.current_frame = frame
 

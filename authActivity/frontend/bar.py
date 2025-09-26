@@ -61,12 +61,12 @@ class Bar(tk.Frame):
         design.grid(row=0, column=0, padx=(0, 0), pady=(20, 5))
             
         button_names = [
-            ("Dashboard", self.page_content.show_dashboard),
-            ("Personal Information", self.page_content.show_personal_info),
-            ("Create Schedule", self.page_content.show_create_sched),
-            ("Schedule", self.page_content.show_schedule),
-            ("To Do", self.page_content.show_to_do),
-            ("Calendar", self.page_content.show_calendar),
+            ("Dashboard", "show_dashboard"),
+            ("Personal Information", "show_personal_info"),
+            ("Create Schedule", "show_create_sched"),
+            ("Schedule", "show_schedule"),
+            ("To Do", "show_to_do"),
+            ("Calendar", "show_calendar"),
         ]
         icons = [
             "assets/images/sidebar_icons/home1.png",
@@ -88,7 +88,7 @@ class Bar(tk.Frame):
 
             btn = ctk.CTkButton(self.sidebarFrame, text=text, text_color="black", hover_color=color1, width=155, height=40, 
                 fg_color=color1, cursor="hand2", anchor="w",
-                                command=method_name)
+                                command=lambda m=method_name: self.page_content.show_page(m))
             btn.grid(row=index + 1, column=0, padx=(60, 0), pady=5)
 
 

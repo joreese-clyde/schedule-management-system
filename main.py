@@ -19,7 +19,6 @@ class MyApp(tk.Tk):
         self.auth_frame.pack_forget()
         self.bar_frame.pack(fill="both", expand=True)
         self.bar_frame.bar_leftFrame() # if you want sidebar content
-        self.page_content.show_dashboard()
 
 
     def show_auth(self):
