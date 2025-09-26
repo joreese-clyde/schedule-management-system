@@ -3,13 +3,25 @@ import customtkinter as ctk
 
 
 class PageContent(ctk.CTkFrame):
-    def __init__(self, master):
+    def __init__(self, master, backend):
         super().__init__(master, fg_color="#f5f5f5")
         self.current_frame = None
+        self.backend = backend
 
-    def navigate(self, method_name):
-        getattr(self, method_name, lambda: None)()
+        self.pages = {
+            "show_dashboard": self.show_dashboard,
+            "show_personal_info": self.show_personal_info,
+            "show_create_sched": self.show_create_sched,
+            "show_schedule": self.show_schedule,
+            "show_to_do": self.show_to_do,
+            "show_calendar": self.show_calendar,
+        }
         
+        
+    def show_page(self, name):
+        if name in self.pages:
+            self.current_frame = self.pages[name]()
+            
     def clear_frame(self):
         for widget in self.winfo_children():
             widget.destroy()
@@ -81,5 +93,5 @@ class PageContent(ctk.CTkFrame):
         self.clear_frame()
         frame = ctk.CTkFrame(self, fg_color="#e0e0e0")
         frame.pack(fill="both", expand=True)
-        ctk.CTkLabel(frame, text="Calendar", text_color="black", font=("Calibri", 20, "bold")).pack(fill="x", expand=True, pady=10)
+        ctk.CTkLabel(frame, text="Calendar", text_color="black", font=("Calibri", 20)).pack(fill="x", expand=True, pady=10)
         self.current_frame = frame

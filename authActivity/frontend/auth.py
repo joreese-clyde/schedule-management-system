@@ -9,23 +9,15 @@ from PIL import ImageTk, Image
 from authActivity.backend.UserAccount import UserAccount
 
 class Auth(tk.Frame):
-    def __init__(self, master, on_login_success):
+    def __init__(self, master, user_account, on_login_success):
         super().__init__(master, bg="#f5f5f5")
-        self.user = UserAccount()
+        self.user = user_account
         self.on_login_success = on_login_success
         
         self.pack(fill="both", expand=True)
 
-        self.notif_label = ctk.CTkLabel(
-            self,
-            text="",
-            fg_color='transparent',  
-            text_color="#000000",
-            font=("Arial", 11),
-            padx=20,
-            pady=12,
-            corner_radius=5
-        )
+        self.notif_label = ctk.CTkLabel(self,text="",fg_color='transparent',
+                    text_color="#000000",font=("Arial", 11),padx=20,pady=12,corner_radius=5)
         self.notif_label.place(relx=1.0, rely=-0.0, anchor="ne", y=10, x=-10)
 
         self.current_frame = None

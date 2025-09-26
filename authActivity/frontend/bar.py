@@ -11,10 +11,12 @@ from authActivity.frontend.page_content import PageContent
 
 
 class Bar(tk.Frame):
-    def __init__(self, master, on_logout):
+    def __init__(self, master, backend, on_logout):
         super().__init__(master, bg="#f5f5f5")
         self.current_frame = None
         self.on_logout = on_logout
+        self.backend = backend
+        
         
         #background frame
         self.backFrame = tk.Frame(self, bg="#333333", borderwidth=1, relief="raised")
@@ -30,20 +32,29 @@ class Bar(tk.Frame):
         #content frame
         self.contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised")
         self.contentFrame.pack(fill="both", side="right", expand=True)
-        self.page_content = PageContent(self.contentFrame)
+        self.page_content = PageContent(self.contentFrame, backend=backend)
         self.page_content.pack(fill="both", side="right", expand=True)
-        self.page_content.show_dashboard()
         
-    def clear_frame(self):
-        if self.current_frame is not None:
-            self.current_frame.destroy()
-            self.current_frame = None
+    def clear_all(self):
+        """Clear only sidebar + content, keep layout intact"""
+        # Clear sidebar
+        for widget in self.sidebarFrame.winfo_children():
+            widget.destroy()
+        #Clear topbar
+        for widget in self.topbarFrame.winfo_children():
+            widget.destroy()
+        # Clear content
+        for widget in self.page_content.winfo_children():
+            widget.destroy()
+        self.page_content.show_dashboard() #to show dashboard
+        self.current_frame = None     
         
     def handle_logout(self):
-        if self.on_logout:   # fire callback
-            self.on_logout()       
-         
+        if self.on_logout: # fire callback
+            self.on_logout()   
+      
     def bar_leftFrame(self):
+        self.clear_all()
         color1 = "#ffffff"
         design = ctk.CTkLabel(self.sidebarFrame, text="design/logo", text_color="black", width=150, height=40, 
             fg_color=color1, anchor="w", font=("Ubuntu", 20))
@@ -92,6 +103,7 @@ class Bar(tk.Frame):
         
         
         self.bar_topFrame()
+        self.current_frame = self.backFrame
         
     def bar_topFrame(self):
         
