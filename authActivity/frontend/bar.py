@@ -34,9 +34,6 @@ class Bar(tk.Frame):
         self.page_content.pack(fill="both", side="right", expand=True)
         self.page_content.show_dashboard()
         
-        
-        
-        
     def clear_frame(self):
         if self.current_frame is not None:
             self.current_frame.destroy()
@@ -99,7 +96,7 @@ class Bar(tk.Frame):
     def bar_topFrame(self):
         
         ctk.CTkLabel(self.topbarFrame, text="Topbar", text_color="black", width=150, height=40, 
-            fg_color="#ffffff", anchor="w", font=("Ubuntu", 20)).pack(expand=True)
+            fg_color="#ffffff", font=("Ubuntu", 20)).pack(expand=True, fill="x")
    
    
 #-----------------------------------------------------------------------------------------------------------------------------------------------

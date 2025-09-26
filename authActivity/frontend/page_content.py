@@ -1,4 +1,4 @@
-# page_content.py
+import tkinter as tk
 import customtkinter as ctk
 
 
@@ -9,11 +9,11 @@ class PageContent(ctk.CTkFrame):
 
     def navigate(self, method_name):
         getattr(self, method_name, lambda: None)()
-
+        
     def clear_frame(self):
-        if self.current_frame:
-            self.current_frame.destroy()
-            self.current_frame = None
+        for widget in self.winfo_children():
+            widget.destroy()
+        self.current_frame = None
 
     def show_dashboard(self):
         self.clear_frame()
@@ -38,15 +38,48 @@ class PageContent(ctk.CTkFrame):
 
     def show_schedule(self):
         self.clear_frame()
-        frame = ctk.CTkFrame(self, fg_color="#e0e0e0")
+        frame = ctk.CTkScrollableFrame(self, fg_color="#e0e0e0")
         frame.pack(fill="both", expand=True)
-        ctk.CTkLabel(frame, text="Schedule", text_color="black", font=("Calibri", 20)).pack(expand=True)
+        ctk.CTkLabel(frame, text="Wala pa nahuman", text_color="black", font=("Calibri", 20, "bold")).pack(fill="x", expand=True, pady=10)
+        
+        color1 = "#ffffff"
+        widgetFrame = tk.Frame(frame, bg=color1)
+        widgetFrame.pack(side="top")
+        top_label = [
+            "Time", "Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" ,"Sunday",  
+        ]
+        time = [
+            "7:30 AM - 8:00 AM", "8:00 AM - 8:30 AM", "8:30 AM - 9:00 AM", "9:00 AM - 9:30 AM", "9:30 AM - 10:00 AM", 
+            "10:00 AM - 10:30 AM", "10:30 AM - 11:00 AM", "11:00 AM - 11:30 AM", "11:30 AM - 12:00 PM", "12:00 PM - 12:30 PM", 
+            "12:30 PM - 1:00 PM", "1:00 PM - 1:30 PM", "1:30 PM - 2:00 PM", "2:00 PM - 2:30 PM", "2:30 PM - 3:00 PM", 
+            "3:00 PM - 3:30 PM", "3:30 PM - 4:00 PM", "4:00 PM - 4:30 PM", "4:30 PM - 5:00 PM", "5:00 PM - 5:30 PM", 
+            "5:30 PM - 6:00 PM", "6:00 PM - 6:30 PM", "6:30 PM - 7:00 PM", "7:00 PM - 7:30 PM"
+        ]
+        
+        for i in range(len(top_label)):
+            ctk.CTkLabel(widgetFrame, text=top_label[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black"
+                ).grid(row=0, column=i, padx=40, pady=10)
+            
+            
+        for i in range(len(time)):
+            ctk.CTkLabel(widgetFrame, text=time[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black"
+                ).grid(row=i + 1, column=0, padx=10, pady=10)
+            
+        # for i in range(len()):
+        #     tk.Label(widgetFrame, text=top_label[i], font=("Calibri", 12), bg=bg_color).grid(row=0, column=i, padx=30)
+        
+        
+        
+        
+        
+        
         self.current_frame = frame
 
     def show_to_do(self):
         self.clear_frame()
         frame = ctk.CTkFrame(self, fg_color="#e0e0e0")
         frame.pack(fill="both", expand=True)
+        
         ctk.CTkLabel(frame, text="To Do", text_color="black", font=("Calibri", 20)).pack(expand=True)
         self.current_frame = frame
 

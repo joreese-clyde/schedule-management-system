@@ -7,7 +7,7 @@ class MyApp(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Schedule Management System")
-        center_window(self, 1400, 900)
+        center_window(self, 1450, 900)
 
         # Create both frames, but only show one at a time
         self.auth_frame = Auth(self, on_login_success=self.show_dashboard)
