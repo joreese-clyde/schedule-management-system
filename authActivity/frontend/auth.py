@@ -7,9 +7,11 @@ from PIL import ImageTk, Image
 
 #local imports
 from authActivity.backend.UserAccount import UserAccount
+from authActivity.frontend.bar import Bar
+from authActivity.frontend.page_content import PageContent
 
 class Auth(tk.Frame):
-    def __init__(self, master, on_login_success=None):
+    def __init__(self, master, on_login_success):
         super().__init__(master, bg="#f5f5f5")
         self.user = UserAccount()
         self.on_login_success = on_login_success

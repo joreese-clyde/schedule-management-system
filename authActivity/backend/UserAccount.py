@@ -1,15 +1,15 @@
 class UserAccount:
     def __init__(self):
         self.accounts = {
-    'John': {
-        'user_id': 1, 
-        'username': 'John', 
-        'password': 'asdasd', 
-        'gmail': None,
-        'personal_info': []
-    }
+    # 'John': {
+    #     'user_id': 1, 
+    #     'username': 'John', 
+    #     'password': 'asdasd', 
+    #     'gmail': None,
+    #     'personal_info': []
+    # }
 }
-        self.current_user = 'John'
+        self.current_user = None
 
     def register(self, username, password):
         if len(password) < 6:
@@ -17,18 +17,18 @@ class UserAccount:
 
         if username in self.accounts:
             return "User already exists"
-        
-        user_id = len(self.accounts) + 1
-        self.accounts[username] = {
-            "user_id": user_id,
-            "username": username,
-            "password": password,
-            "gmail": None,
-            "personal_info": [],
-        }
-        #check input
-        print(self.accounts)
-        return "Registration successful"
+        else:
+            user_id = len(self.accounts) + 1
+            self.accounts[username] = {
+                "user_id": user_id,
+                "username": username,
+                "password": password,
+                "gmail": None,
+                "personal_info": [],
+            }
+            #check input
+            print(self.accounts)
+            return "Registration successful"
 
     def login(self, username, password):
         if username in self.accounts and self.accounts[username]["password"] == password:
