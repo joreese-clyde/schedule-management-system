@@ -16,29 +16,37 @@ class Bar(tk.Frame):
         self.current_frame = None
         self.on_logout = on_logout
         self.backend = backend
-        
+        self.expand_left = 1
+        self.expand_right = 0
         
         #background frame
         self.backFrame = tk.Frame(self, bg="#333333", borderwidth=1, relief="raised")
         self.backFrame.pack(fill="both", expand=True)
-        #left sidebar frame
-        self.sidebarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", width=200)
-        self.sidebarFrame.pack(fill="y", side="left")
-        self.sidebarFrame.pack_propagate(False)
         #topbar frame
-        self.topbarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", height=60)
+        self.topbarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", pady=13)
         self.topbarFrame.pack(fill="x", side="top")
         self.topbarFrame.pack_propagate(False)
+        #left sidebar frame
+        self.left_sidebarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", padx=10)
+        self.left_sidebarFrame.pack(fill="y", side="left")
+        self.left_sidebarFrame.pack_propagate(False)
+        #right sidebar frame (notification)
+        self.right_sidebarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised")
+        self.right_sidebarFrame.pack(fill="y", side="right")
+        self.right_sidebarFrame.pack_propagate(False)
         #content frame
         self.contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised")
         self.contentFrame.pack(fill="both", side="right", expand=True)
         self.page_content = PageContent(self.contentFrame, backend=backend)
         self.page_content.pack(fill="both", side="right", expand=True)
         
+
     def clear_all(self):
-        """Clear only sidebar + content, keep layout intact"""
-        # Clear sidebar
-        for widget in self.sidebarFrame.winfo_children():
+        #Clear right sidebar (notification)
+        for widget in self.right_sidebarFrame.winfo_children():
+            widget.destroy()
+        # Clear left sidebar
+        for widget in self.left_sidebarFrame.winfo_children():
             widget.destroy()
         #Clear topbar
         for widget in self.topbarFrame.winfo_children():
@@ -51,15 +59,83 @@ class Bar(tk.Frame):
         
     def handle_logout(self):
         if self.on_logout: # fire callback
-            self.on_logout()   
-      
-    def bar_leftFrame(self):
+            self.on_logout() 
+              
+    def expand_menu(self):  
+        if self.expand_left == 0:
+            self.expand_left = 1  
+        elif self.expand_left == 1:
+            self.expand_left = 0
+
+        for widget in self.left_sidebarFrame.winfo_children():
+            widget.destroy()  
+            
+        self.bar_leftFrame()
+              
+    def expand_notification(self): 
+        if self.expand_right == 0:
+            self.expand_right = 1
+            self.right_sidebarFrame.lift()
+        elif self.expand_right == 1:
+            self.expand_right = 0
+            
+        for widget in self.right_sidebarFrame.winfo_children():
+            widget.destroy() 
+            
+        self.bar_rightFrame()  
+         
+    def on_settings(self):
+        # Toggle settings frame visibility
+        if hasattr(self, "settings_visible") and self.settings_visible:
+            self.settingsFrame.place_forget()  # hide
+            self.settings_visible = False
+        else:
+            self.settings_visible = True
+
+            # Create the small settings frame on top of others
+            self.settingsFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised")
+            self.settingsFrame.place(relx=0.04, rely=0.89, anchor="nw")
+
+            # Add logout button inside the small frame
+            ctk.CTkButton(self.settingsFrame, text="Logout", fg_color="#4c40f7", 
+                        hover_color="#003a92", width=100, height=30, command=self.handle_logout).pack()
+         
+         
+    def bar_topFrame(self):
         self.clear_all()
         color1 = "#ffffff"
-        design = ctk.CTkLabel(self.sidebarFrame, text="design/logo", text_color="black", width=150, height=40, 
+        # ctk.CTkLabel(self.topbarFrame, text="Topbar", text_color="black", 
+        #     fg_color="#ffffff", font=("Ubuntu", 20)).pack(expand=True, fill="x")  
+        #open images
+        menu_icon = Image.open("assets/images/topbar_icons/menu.png").resize((20, 20))
+        picture = ctk.CTkImage(light_image=menu_icon, dark_image=menu_icon, size=(20, 20))
+        #button
+        menu_btn = ctk.CTkButton(self.topbarFrame, image=picture, text="", fg_color=color1, height=20, width=20, hover_color="#E7E7E7",
+                                cursor="hand2", command=self.expand_menu)
+        menu_btn.grid(row=0, column=0, padx=(15, 0))
+        
+        
+        #open images
+        notify_icon = Image.open("assets/images/topbar_icons/notification.png").resize((20, 20))
+        picture1 = ctk.CTkImage(light_image=notify_icon, dark_image=notify_icon, size=(20, 20))
+        #button
+        notify_btn = ctk.CTkButton(self.topbarFrame, image=picture1, text="", fg_color=color1, height=20, width=20, hover_color="#E7E7E7",
+                                cursor="hand2", command=self.expand_notification)
+        notify_btn.pack(side="right", padx=(0, 20))   
+     
+        
+        self.bar_leftFrame()
+        self.bar_rightFrame()
+          
+    def bar_leftFrame(self):
+        color1 = "#ffffff"
+        design = ctk.CTkLabel(self.left_sidebarFrame, text="", text_color="black",
             fg_color=color1, anchor="w", font=("Ubuntu", 20))
-        design.grid(row=0, column=0, padx=(0, 0), pady=(20, 5))
-            
+        design.grid(row=0, column=0, padx=(0, 0), pady=1)
+        
+        settings_icon = Image.open("assets/images/sidebar_icons/settings1.png").resize((20, 20))
+        sett_icon = ctk.CTkImage(light_image=settings_icon, dark_image=settings_icon, size=(20,20)) 
+           
         button_names = [
             ("Dashboard", "show_dashboard"),
             ("Personal Information", "show_personal_info"),
@@ -79,37 +155,46 @@ class Bar(tk.Frame):
         index = 0
         for text, method_name in button_names:
             icon_img = Image.open(icons[index]).resize((20, 20))
-            picture = ImageTk.PhotoImage(icon_img)
-
-            pic_label = tk.Label(self.sidebarFrame, image=picture, bg=color1)
-            pic_label.image = picture
-            pic_label.grid(row=index + 1, column=0, padx=(20, 0), sticky="w")
-            
-
-            btn = ctk.CTkButton(self.sidebarFrame, text=text, text_color="black", hover_color=color1, width=155, height=40, 
-                fg_color=color1, cursor="hand2", anchor="w",
-                                command=lambda m=method_name: self.page_content.show_page(m))
-            btn.grid(row=index + 1, column=0, padx=(60, 0), pady=5)
-
-
-            btn.bind("<Enter>", lambda e, b=btn: b.configure(text_color="blue"))
-            btn.bind("<Leave>", lambda e, b=btn: b.configure(text_color="black"))
-        
+            picture = ctk.CTkImage(light_image=icon_img, dark_image=icon_img, size=(20, 20))
+            if self.expand_left == 0:
+                #left sidebar icons only
+                btn = ctk.CTkButton(self.left_sidebarFrame, image=picture, text=f"", hover_color="#E7E7E7", 
+                                width=40, height=40,
+                                fg_color=color1, cursor="hand2", anchor="w", command=lambda m=method_name: self.page_content.show_page(m))
+                btn.grid(row=index + 1, column=0, padx=5, pady=5) 
+                
+                
+            elif self.expand_left == 1:
+                #left sidebar icons with text
+                btn = ctk.CTkButton(self.left_sidebarFrame, image=picture, text=f"    {text}", text_color="black", hover_color="#E7E7E7", 
+                                width=180, height=40, compound="left", cursor="hand2",
+                                fg_color=color1, anchor="w", command=lambda m=method_name: self.page_content.show_page(m))
+                btn.grid(row=index + 1, column=0, padx=(10, 7), pady=5) 
             index += 1
+    
+        if self.expand_left == 0:
+            ctk.CTkButton(self.left_sidebarFrame, image=sett_icon, text="", text_color="black", cursor="hand2",
+                                    fg_color=color1, hover_color="#E7E7E7", width=180, height=40, compound="left", anchor="w",
+                command=self.on_settings).pack(padx=5, pady=5, side="bottom")
+        else:
+            ctk.CTkButton(self.left_sidebarFrame, image=sett_icon, text="    Settings", text_color="black", cursor="hand2",
+                                fg_color=color1, hover_color="#E7E7E7", width=180, height=40, compound="left", anchor="w",
+            command=self.on_settings).pack(padx=10, pady=20, side="bottom")
         
-        ctk.CTkButton(self.sidebarFrame, text="logout",
-            fg_color="#4c40f7", hover_color="#003a92", width=100, height=30,
-            command=self.handle_logout).pack(padx=20, pady=20, side="bottom") # command=self.show_login
         
-        
-        self.bar_topFrame()
+
+    
         self.current_frame = self.backFrame
-        
-    def bar_topFrame(self):
-        
-        ctk.CTkLabel(self.topbarFrame, text="Topbar", text_color="black", width=150, height=40, 
-            fg_color="#ffffff", font=("Ubuntu", 20)).pack(expand=True, fill="x")
-   
-   
+    
+    def bar_rightFrame(self): 
+        color1 = "#ffffff"
+        if self.expand_right == 0:
+            design = ctk.CTkLabel(self.right_sidebarFrame, text="")
+            design.grid(row=0, column=0)
+            
+        elif self.expand_right == 1:
+            design = ctk.CTkLabel(self.right_sidebarFrame, text="No Notification", text_color="#8B8989",
+                fg_color=color1, font=("Calibri", 15))
+            design.grid(row=0, column=0, padx=45, pady=1)
 #-----------------------------------------------------------------------------------------------------------------------------------------------
     

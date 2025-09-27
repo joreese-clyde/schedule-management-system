@@ -18,7 +18,7 @@ class MyApp(tk.Tk):
     def show_dashboard(self):
         self.auth_frame.pack_forget()
         self.bar_frame.pack(fill="both", expand=True)
-        self.bar_frame.bar_leftFrame() # if you want sidebar content
+        self.bar_frame.bar_topFrame() # if you want sidebar content
 
 
     def show_auth(self):
