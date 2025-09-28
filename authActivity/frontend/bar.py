@@ -17,12 +17,13 @@ class Bar(tk.Frame):
         self.on_logout = on_logout
         self.backend = backend
         self.expand_left = 1
+
         
         #background frame
         self.backFrame = tk.Frame(self, bg="#333333", borderwidth=1, relief="raised")
         self.backFrame.pack(fill="both", expand=True)
         #topbar frame
-        self.topbarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", pady=13)
+        self.topbarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", pady=5)
         self.topbarFrame.pack(fill="x", side="top")
         self.topbarFrame.pack_propagate(False)
         
@@ -71,7 +72,7 @@ class Bar(tk.Frame):
         self.bar_leftFrame()
     
     def change_header(self, title):
-        self.header_title.configure(text=f"| {title}")
+        self.header_title.configure(text=f"|  {title}")
         
         
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -85,7 +86,7 @@ class Bar(tk.Frame):
             
             self.settings_visible = True
             
-            logout_icon = Image.open("assets/images/sidebar_icons/logout.png").resize((20, 20))
+            logout_icon = Image.open("assets/images/sidebar_icons/logout.png")
             logout = ctk.CTkImage(light_image=logout_icon, dark_image=logout_icon, size=(20,20)) 
             
             # Create the small settings frame on top of others
@@ -94,7 +95,7 @@ class Bar(tk.Frame):
 
             # Add logout button inside the small frame
             ctk.CTkButton(self.settingsFrame, image=logout,text="    Logout", text_color="black", fg_color="#ffffff", 
-                          font=("Ubuntu", 12, "bold"), anchor="w",
+                          font=("Ubuntu", 12, "bold"), anchor="w", cursor="hand2",
                         hover_color="#E7E7E7", width=180, height=40, command=self.handle_logout).pack()
         
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -105,12 +106,12 @@ class Bar(tk.Frame):
         btn_color = "#ffffff"
         hover = "#E7E7E7"
         #open images
-        menu_icon = Image.open("assets/images/topbar_icons/menu.png").resize((20, 20))
+        menu_icon = Image.open("assets/images/topbar_icons/menu.png")
         picture = ctk.CTkImage(light_image=menu_icon, dark_image=menu_icon, size=(20, 20))
         #button
         menu_btn = ctk.CTkButton(self.topbarFrame, image=picture, text="", fg_color=btn_color, height=30, width=30, hover_color=hover,
                                 cursor="hand2", command=self.expand_menu)
-        menu_btn.grid(row=0, column=0, padx=(15, 0))
+        menu_btn.grid(row=0, column=0, padx=(15, 0), pady=10)
         
         #text
         design_logo = ctk.CTkLabel(self.topbarFrame, text="Logo/Design", text_color="black", font=("Ubuntu", 20, "bold"), 
@@ -118,14 +119,14 @@ class Bar(tk.Frame):
         design_logo.grid(row=0, column=1, padx=(15, 20))
         
         #display page content name
-        self.header_title = ctk.CTkLabel(self.topbarFrame, text="| Dashboard", text_color="black", font=("Ubuntu", 20, "bold"))
+        self.header_title = ctk.CTkLabel(self.topbarFrame, text="|  Dashboard", text_color="black", font=("Ubuntu", 20, "bold"))
         self.header_title.grid(row=0, column=2, padx=20)
         
         #open images
-        notify_icon = Image.open("assets/images/topbar_icons/notification.png").resize((20, 20))
-        picture1 = ctk.CTkImage(light_image=notify_icon, dark_image=notify_icon, size=(20, 20))
+        notify_icon = Image.open("assets/images/topbar_icons/notification.png")
+        picture1 = ctk.CTkImage(light_image=notify_icon, dark_image=notify_icon, size=(30, 30))
         #button
-        notify_btn = ctk.CTkButton(self.topbarFrame, image=picture1, text="", fg_color=btn_color, height=30, width=30, hover_color=hover,
+        notify_btn = ctk.CTkButton(self.topbarFrame, image=picture1, text="", fg_color=btn_color, height=40, width=30, hover_color=hover,
                                 cursor="hand2", command=self.expand_notification)
         notify_btn.pack(side="right", padx=(0, 20))   
      
@@ -142,7 +143,7 @@ class Bar(tk.Frame):
             fg_color=btn_color, anchor="w", font=("Ubuntu", 20))
         design.grid(row=0, column=0, padx=(0, 0), pady=1)
         
-        settings_icon = Image.open("assets/images/sidebar_icons/settings1.png").resize((20, 20))
+        settings_icon = Image.open("assets/images/sidebar_icons/settings1.png")
         sett_icon = ctk.CTkImage(light_image=settings_icon, dark_image=settings_icon, size=(20,20)) 
            
         button_names = [
@@ -163,7 +164,7 @@ class Bar(tk.Frame):
         ]
         index = 0
         for text, method_name in button_names:
-            icon_img = Image.open(icons[index]).resize((20, 20))
+            icon_img = Image.open(icons[index])
             picture = ctk.CTkImage(light_image=icon_img, dark_image=icon_img, size=(20, 20))
             if self.expand_left == 0:
                 #left sidebar icons only
@@ -178,8 +179,8 @@ class Bar(tk.Frame):
                 btn = ctk.CTkButton(self.left_sidebarFrame, image=picture, text=f"    {text}", text_color="black", hover_color=hover, 
                                 width=180, height=40, cursor="hand2",
                                 fg_color=btn_color, anchor="w", command=lambda m=method_name, t=text: (
-                                                                self.after(100, lambda: self.page_content.show_page(m)),
-                                                                self.after(190, lambda: self.change_header(t))
+                                                                self.after(200, lambda: self.page_content.show_page(m)),
+                                                                self.after(300, lambda: self.change_header(t))
                                                                 ))
                 btn.grid(row=index + 1, column=0, padx=10, pady=5) 
             index += 1
@@ -211,16 +212,16 @@ class Bar(tk.Frame):
         else:
             # show
             if not hasattr(self, "notificationFrame") or self.notificationFrame is None:
-                self.notificationFrame = ctk.CTkFrame(self.backFrame, fg_color=color0, bg_color="#ffffff", corner_radius=10)
+                self.notificationFrame = ctk.CTkFrame(self.backFrame, fg_color=color0, bg_color="#ffffff", corner_radius=10, border_color="#8B8989", border_width=1,)
                 ctk.CTkLabel(self.notificationFrame, text="Notifications", text_color="black", font=("Ubunto", 15, "bold"), width=350,
-                             anchor="w").pack(padx=(20, 0), pady=5)
+                             anchor="w").pack(padx=(20, 5), pady=5)
                 
-                notification_scrl = ctk.CTkScrollableFrame(self.notificationFrame, fg_color=color0, width=350, height=400)
-                notification_scrl.pack(fill="both", expand=True)
+                notification_scrl = ctk.CTkScrollableFrame(self.notificationFrame, fg_color=color0, width=346, height=400)
+                notification_scrl.pack(side="top", expand=True)
                 #When there's no notification
                 ctk.CTkLabel(notification_scrl, text="No Notifications", text_color="#8B8989", font=("Ubuntu", 12)).pack(pady=100)
         
-                   
+                ctk.CTkLabel(self.notificationFrame, text="").pack(pady=2) #spacing
             self.notificationFrame.place(relx=1.0, rely=0.0, anchor="ne", y=55, x=-20)
             self.notification_visible = True
             

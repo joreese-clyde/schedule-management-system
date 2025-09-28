@@ -94,3 +94,28 @@
 #         frame.pack(fill="both", expand=True)
 #         tk.Label(frame, text="Calendar", font=("Calibri", 20)).pack(expand=True)
 #         self.current_frame = frame
+
+
+
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+            # open_img_file = Image.open(images[i])
+            # img_display = ctk.CTkImage(light_image=open_img_file, dark_image=open_img_file, size=(140, 140)) 
+            
+            
+            # btn_frame = ctk.CTkFrame(buttonsFrame, corner_radius=10, fg_color="#e7e7e7")
+            # btn_frame.grid(row=1, column=i, padx=30)
+            
+            # img_label = ctk.CTkLabel(btn_frame, image=img_display, text="", fg_color=btn_color)
+            # img_label.grid(row=0, column=0, padx=60, pady=(40, 30))
+            
+            # borderFrame = ctk.CTkFrame(btn_frame, fg_color=btn_color, border_color="black", border_width=1)
+            # borderFrame.grid(row=1, column=0, sticky="ew")
+            
+            # text_label = ctk.CTkLabel(borderFrame, text=name[i], text_color="black", font=("Ubuntu", 20, "bold"), fg_color=btn_color)
+            # text_label.pack(side="left", padx=10, pady=10)
+            
+            
+            # add_icon = ctk.CTkLabel(borderFrame, image=add_img, text="", fg_color=btn_color)
+            # add_icon.pack(side="right", padx=10, pady=10)
