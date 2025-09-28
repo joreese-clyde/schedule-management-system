@@ -17,7 +17,6 @@ class Bar(tk.Frame):
         self.on_logout = on_logout
         self.backend = backend
         self.expand_left = 1
-
         
         #background frame
         self.backFrame = tk.Frame(self, bg="#333333", borderwidth=1, relief="raised")
@@ -26,6 +25,7 @@ class Bar(tk.Frame):
         self.topbarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", pady=13)
         self.topbarFrame.pack(fill="x", side="top")
         self.topbarFrame.pack_propagate(False)
+        
         #left sidebar frame
         self.left_sidebarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", padx=10)
         self.left_sidebarFrame.pack(fill="y", side="left")
@@ -69,6 +69,10 @@ class Bar(tk.Frame):
             widget.destroy()  
             
         self.bar_leftFrame()
+    
+    def change_header(self, title):
+        self.header_title.configure(text=f"| {title}")
+        
         
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
@@ -78,14 +82,19 @@ class Bar(tk.Frame):
             self.settingsFrame.place_forget()  # hide
             self.settings_visible = False
         else:
+            
             self.settings_visible = True
-
+            
+            logout_icon = Image.open("assets/images/sidebar_icons/logout.png").resize((20, 20))
+            logout = ctk.CTkImage(light_image=logout_icon, dark_image=logout_icon, size=(20,20)) 
+            
             # Create the small settings frame on top of others
             self.settingsFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised")
             self.settingsFrame.place(relx=0.011, rely=0.88, anchor="nw")
 
             # Add logout button inside the small frame
-            ctk.CTkButton(self.settingsFrame, text="Logout", text_color="black", fg_color="#ffffff", 
+            ctk.CTkButton(self.settingsFrame, image=logout,text="    Logout", text_color="black", fg_color="#ffffff", 
+                          font=("Ubuntu", 12, "bold"), anchor="w",
                         hover_color="#E7E7E7", width=180, height=40, command=self.handle_logout).pack()
         
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -95,8 +104,6 @@ class Bar(tk.Frame):
         #colors
         btn_color = "#ffffff"
         hover = "#E7E7E7"
-        # ctk.CTkLabel(self.topbarFrame, text="Topbar", text_color="black", 
-        #     fg_color="#ffffff", font=("Ubuntu", 20)).pack(expand=True, fill="x")  
         #open images
         menu_icon = Image.open("assets/images/topbar_icons/menu.png").resize((20, 20))
         picture = ctk.CTkImage(light_image=menu_icon, dark_image=menu_icon, size=(20, 20))
@@ -105,6 +112,14 @@ class Bar(tk.Frame):
                                 cursor="hand2", command=self.expand_menu)
         menu_btn.grid(row=0, column=0, padx=(15, 0))
         
+        #text
+        design_logo = ctk.CTkLabel(self.topbarFrame, text="Logo/Design", text_color="black", font=("Ubuntu", 20, "bold"), 
+                                   fg_color=btn_color, height=30, width=30)
+        design_logo.grid(row=0, column=1, padx=(15, 20))
+        
+        #display page content name
+        self.header_title = ctk.CTkLabel(self.topbarFrame, text="| Dashboard", text_color="black", font=("Ubuntu", 20, "bold"))
+        self.header_title.grid(row=0, column=2, padx=20)
         
         #open images
         notify_icon = Image.open("assets/images/topbar_icons/notification.png").resize((20, 20))
@@ -162,8 +177,11 @@ class Bar(tk.Frame):
                 #left sidebar icons with text
                 btn = ctk.CTkButton(self.left_sidebarFrame, image=picture, text=f"    {text}", text_color="black", hover_color=hover, 
                                 width=180, height=40, cursor="hand2",
-                                fg_color=btn_color, anchor="w", command=lambda m=method_name: self.page_content.show_page(m))
-                btn.grid(row=index + 1, column=0, padx=(10, 7), pady=5) 
+                                fg_color=btn_color, anchor="w", command=lambda m=method_name, t=text: (
+                                                                self.after(100, lambda: self.page_content.show_page(m)),
+                                                                self.after(190, lambda: self.change_header(t))
+                                                                ))
+                btn.grid(row=index + 1, column=0, padx=10, pady=5) 
             index += 1
     
         if self.expand_left == 0:
