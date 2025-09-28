@@ -27,7 +27,9 @@ class Auth(tk.Frame):
         #     self.pack_forget()
         #     return
         self.show_register()
-
+        
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def show_notif(self, message):
         if message:
             self.notif_label.configure(text=message, fg_color="#ffffff")  
@@ -78,6 +80,8 @@ class Auth(tk.Frame):
 
         if message == "Password successfully updated!":
             self.switch_to_login()
+        
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     
     def show_register(self):
         self.clear_frame()
@@ -143,6 +147,8 @@ class Auth(tk.Frame):
 
         self.current_frame = backFrame  
         
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+      
     def show_login(self):
         self.clear_frame()
         backFrame = tk.Frame(self, bg="#ffffff", width=700, height=500, borderwidth=1, relief="raised")
@@ -219,7 +225,9 @@ class Auth(tk.Frame):
         self.password_entry.bind("<Return>", self.handle_login)
 
         self.current_frame = backFrame
-
+        
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def show_forgot_password(self):
         self.clear_frame()
         backFrame = tk.Frame(self, bg="#ffffff", width=700, height=500, borderwidth=1, relief="raised")
@@ -286,13 +294,6 @@ class Auth(tk.Frame):
         backFrame.bind_all("<Escape>", self.switch_to_login)
 
         self.current_frame = backFrame
-
-
         
-        
-        
-
-        
-        
-        
-#-------------------------------------------------------------------------------------------------------------------------------------------------------------------         
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
