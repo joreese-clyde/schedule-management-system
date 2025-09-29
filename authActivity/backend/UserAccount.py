@@ -18,7 +18,8 @@ class UserAccount:
                 "gmail": None,
                 "personal_info": [],
                 "schedule": [],
-                "to_do_list": []
+                "to_do_list": [],
+                "plan": []
             }
             #check 
             print(self.accounts)

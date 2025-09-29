@@ -8,6 +8,7 @@ from PIL import ImageTk, Image
 #local imports
 from authActivity.frontend.page_content import PageContent
 
+from authActivity.frontend.show_create_page.show_create_page import ShowCreatePage
 
 
 class Bar(tk.Frame):
@@ -35,15 +36,16 @@ class Bar(tk.Frame):
         #content frame
         self.contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised")
         self.contentFrame.pack(fill="both", side="right", expand=True)
+        
         self.page_content = PageContent(self.contentFrame, backend=backend)
-        self.page_content.pack(fill="both", side="right", expand=True)
+        self.show_create_pg = ShowCreatePage(self.contentFrame, backend=backend)
+        
+        self.active_page = self.page_content
+        self.active_page.pack(fill="both", expand=True)
         
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
     def clear_all(self):
-        #Clear right sidebar (notification)
-        # for widget in self.right_sidebarFrame.winfo_children():
-        #     widget.destroy()
         # Clear left sidebar
         for widget in self.left_sidebarFrame.winfo_children():
             widget.destroy()
@@ -53,6 +55,7 @@ class Bar(tk.Frame):
         # Clear content
         for widget in self.page_content.winfo_children():
             widget.destroy()
+            
         self.page_content.show_dashboard() #to show dashboard
         self.current_frame = None     
         
@@ -74,7 +77,20 @@ class Bar(tk.Frame):
     def change_header(self, title):
         self.header_title.configure(text=f"|  {title}")
         
+    def change_page(self, text, method_name):
         
+        self.active_page.pack_forget()
+        
+        if text == "Create":
+            self.show_create_pg.pack(fill="both", side="right", expand=True)
+            self.show_create_pg.show_page(method_name)
+            self.active_page = self.show_create_pg
+
+        else:
+            self.page_content.pack(fill="both", side="right", expand=True)
+            self.page_content.show_page(method_name)
+            self.active_page = self.page_content
+
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
     def on_settings(self):
@@ -90,13 +106,13 @@ class Bar(tk.Frame):
             logout = ctk.CTkImage(light_image=logout_icon, dark_image=logout_icon, size=(20,20)) 
             
             # Create the small settings frame on top of others
-            self.settingsFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised")
+            self.settingsFrame = ctk.CTkFrame(self.backFrame, fg_color="#ffffff", bg_color="#ffffff")
             self.settingsFrame.place(relx=0.011, rely=0.88, anchor="nw")
 
             # Add logout button inside the small frame
-            ctk.CTkButton(self.settingsFrame, image=logout,text="    Logout", text_color="black", fg_color="#ffffff", 
+            ctk.CTkButton(self.settingsFrame, image=logout,text="    Logout", text_color="black", fg_color="#f5f5f5", border_width=1, corner_radius=10,
                           font=("Ubuntu", 12, "bold"), anchor="w", cursor="hand2",
-                        hover_color="#E7E7E7", width=180, height=40, command=self.handle_logout).pack()
+                        hover_color="#E7E7E7", width=180, height=40, command=self.handle_logout).pack(padx=2, pady=5)
         
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
          
@@ -124,7 +140,7 @@ class Bar(tk.Frame):
         
         #open images
         notify_icon = Image.open("assets/images/topbar_icons/notification.png")
-        picture1 = ctk.CTkImage(light_image=notify_icon, dark_image=notify_icon, size=(30, 30))
+        picture1 = ctk.CTkImage(light_image=notify_icon, dark_image=notify_icon, size=(28, 28))
         #button
         notify_btn = ctk.CTkButton(self.topbarFrame, image=picture1, text="", fg_color=btn_color, height=40, width=30, hover_color=hover,
                                 cursor="hand2", command=self.expand_notification)
@@ -170,7 +186,10 @@ class Bar(tk.Frame):
                 #left sidebar icons only
                 btn = ctk.CTkButton(self.left_sidebarFrame, image=picture, text=f"", hover_color=hover, 
                                 width=40, height=40,
-                                fg_color=btn_color, cursor="hand2", anchor="w", command=lambda m=method_name: self.page_content.show_page(m))
+                                fg_color=btn_color, cursor="hand2", anchor="w", command=lambda m=method_name, t=text: (
+                                    self.after(
+                                        200, lambda: self.change_page(t, m)),                                    
+                                    self.after(300, lambda: self.change_header(t))))
                 btn.grid(row=index + 1, column=0, padx=5, pady=5) 
                 
                 
@@ -179,9 +198,9 @@ class Bar(tk.Frame):
                 btn = ctk.CTkButton(self.left_sidebarFrame, image=picture, text=f"    {text}", text_color="black", hover_color=hover, 
                                 width=180, height=40, cursor="hand2",
                                 fg_color=btn_color, anchor="w", command=lambda m=method_name, t=text: (
-                                                                self.after(200, lambda: self.page_content.show_page(m)),
-                                                                self.after(300, lambda: self.change_header(t))
-                                                                ))
+                                    self.after(
+                                        200, lambda: self.change_page(t, m)),                                    
+                                    self.after(300, lambda: self.change_header(t))))
                 btn.grid(row=index + 1, column=0, padx=10, pady=5) 
             index += 1
     
