@@ -6,9 +6,9 @@ import customtkinter as ctk
 from PIL import ImageTk, Image
 
 #local imports
-from authActivity.frontend.page_content import PageContent
+from authActivity.frontend.main_content.page_content import PageContent
 
-from authActivity.frontend.show_create_page.show_create_page import ShowCreatePage
+from authActivity.frontend.main_content.show_schedule_page import ShowSchedulePage
 
 
 class Bar(tk.Frame):
@@ -38,7 +38,7 @@ class Bar(tk.Frame):
         self.contentFrame.pack(fill="both", side="right", expand=True)
         
         self.page_content = PageContent(self.contentFrame, backend=backend)
-        self.show_create_pg = ShowCreatePage(self.contentFrame, backend=backend)
+        self.show_schedule_page = ShowSchedulePage(self.contentFrame, backend=backend)
         
         self.active_page = self.page_content
         self.active_page.pack(fill="both", expand=True)
@@ -81,10 +81,10 @@ class Bar(tk.Frame):
         
         self.active_page.pack_forget()
         
-        if text == "Create":
-            self.show_create_pg.pack(fill="both", side="right", expand=True)
-            self.show_create_pg.show_page(method_name)
-            self.active_page = self.show_create_pg
+        if text == "Schedule":
+            self.show_schedule_page.pack(fill="both", side="right", expand=True)
+            self.show_schedule_page.show_page(method_name)
+            self.active_page = self.show_schedule_page
 
         else:
             self.page_content.pack(fill="both", side="right", expand=True)
@@ -126,7 +126,7 @@ class Bar(tk.Frame):
         picture = ctk.CTkImage(light_image=menu_icon, dark_image=menu_icon, size=(20, 20))
         #button
         menu_btn = ctk.CTkButton(self.topbarFrame, image=picture, text="", fg_color=btn_color, height=30, width=30, hover_color=hover,
-                                cursor="hand2", command=self.expand_menu)
+                                cursor="hand2", command=lambda: self.after(100, self.expand_menu))
         menu_btn.grid(row=0, column=0, padx=(15, 0), pady=10)
         
         #text
@@ -165,7 +165,6 @@ class Bar(tk.Frame):
         button_names = [
             ("Dashboard", "show_dashboard"),
             ("Personal Information", "show_personal_info"),
-            ("Create", "show_create"),
             ("Schedule", "show_schedule"),
             ("To Do", "show_to_do"),
             ("Calendar", "show_calendar"),
@@ -173,7 +172,6 @@ class Bar(tk.Frame):
         icons = [
             "assets/images/sidebar_icons/home1.png",
             "assets/images/sidebar_icons/personal_info2.png",
-            "assets/images/sidebar_icons/create1.png",
             "assets/images/sidebar_icons/schedule2.png",
             "assets/images/sidebar_icons/to-do-list1.png",
             "assets/images/sidebar_icons/calendar1.png",

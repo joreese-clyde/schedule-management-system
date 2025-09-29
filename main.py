@@ -3,7 +3,7 @@ from utils.center_window import center_window
 from authActivity.backend.UserAccount import UserAccount
 from authActivity.frontend.auth import Auth
 from authActivity.frontend.bar import Bar
-from authActivity.frontend.page_content import PageContent
+from authActivity.frontend.main_content.page_content import PageContent
 
 class MyApp(tk.Tk):
     def __init__(self):
