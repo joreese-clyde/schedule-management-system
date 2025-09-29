@@ -35,25 +35,61 @@ class PageContent(ctk.CTkFrame):
     def show_dashboard(self):
         self.clear_frame()
         color1 = "#ffffff"
+  
+        headerFrame = ctk.CTkFrame(self, fg_color=color1, height=50, corner_radius=0)
+        headerFrame.pack(fill="x")
+        
+        ctk.CTkButton(headerFrame ,text="Dashboard", text_color="black", fg_color="#f5f5f5",
+                          font=("Ubuntu", 15, "bold"), cursor="hand2", compound="right", command= lambda t="Dashboard Header": self.testing_function(t),
+                        hover_color="#E7E7E7", width=110, height=40,).place(relx=1.0, rely=0.0, anchor="ne", x=-25, y=5)
+        #underline
+        underline = ctk.CTkFrame(self, fg_color="#B6B6B6", height=1, border_width=1)
+        underline.pack(fill="x")
+        
+        
+        
+        
         mainFrame = ctk.CTkFrame(self, fg_color=color1)
-        mainFrame.pack(fill="y", expand=True, pady=(5, 0))
-        ctk.CTkLabel(mainFrame, text="1", width=1320).pack()    #Setting width (DO NOT REMOVE)
+        mainFrame.pack(fill="y", expand=True)
+        ctk.CTkLabel(mainFrame, text="4", width=1320).pack()    #Setting width (DO NOT REMOVE)
         
         
-        self.current_frame = mainFrame
-        return mainFrame
+        btn_frame = ctk.CTkFrame(mainFrame)
+    
+        
+        
+        self.current_frame = self
+        return self
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
     def show_personal_info(self):
         self.clear_frame()
         color1 = "#ffffff"
+  
+        headerFrame = ctk.CTkFrame(self, fg_color=color1, height=50, corner_radius=0)
+        headerFrame.pack(fill="x")
+        
+        ctk.CTkButton(headerFrame ,text="Personal Information", text_color="black", fg_color="#f5f5f5",
+                          font=("Ubuntu", 15, "bold"), cursor="hand2", compound="right", command= lambda t="Personal Information Header": self.testing_function(t),
+                        hover_color="#E7E7E7", width=110, height=40,).place(relx=1.0, rely=0.0, anchor="ne", x=-25, y=5)
+        #underline
+        underline = ctk.CTkFrame(self, fg_color="#B6B6B6", height=1, border_width=1)
+        underline.pack(fill="x")
+        
+        
+        
+        
         mainFrame = ctk.CTkFrame(self, fg_color=color1)
-        mainFrame.pack(fill="y", expand=True, pady=(5, 0))
-        ctk.CTkLabel(mainFrame, text="2", width=1320).pack()    #Setting width (DO NOT REMOVE)
+        mainFrame.pack(fill="y", expand=True)
+        ctk.CTkLabel(mainFrame, text="4", width=1320).pack()    #Setting width (DO NOT REMOVE)
         
         
-        self.current_frame = mainFrame
-        return mainFrame
+        btn_frame = ctk.CTkFrame(mainFrame)
+    
+        
+        
+        self.current_frame = self
+        return self
         
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
@@ -82,7 +118,7 @@ class PageContent(ctk.CTkFrame):
         
         
         mainFrame = ctk.CTkFrame(self, fg_color=color1)
-        mainFrame.pack(fill="y", expand=True, pady=(5, 0))
+        mainFrame.pack(fill="y", expand=True)
         ctk.CTkLabel(mainFrame, text="4", width=1320).pack()    #Setting width (DO NOT REMOVE)
         
         
@@ -107,7 +143,7 @@ class PageContent(ctk.CTkFrame):
         
         ctk.CTkButton(headerFrame, image=clock_img,text="Create", text_color="black", fg_color="#f5f5f5",
                           font=("Ubuntu", 15, "bold"), cursor="hand2", compound="right", command= lambda t="Calendar Button": self.testing_function(t),
-                        hover_color="#E7E7E7", width=70, height=40,).place(relx=1.0, rely=0.0, anchor="ne", x=-25, y=5)
+                        hover_color="#E7E7E7", width=110, height=40,).place(relx=1.0, rely=0.0, anchor="ne", x=-25, y=5)
         #underline
         underline = ctk.CTkFrame(self, fg_color="#B6B6B6", height=1, border_width=1)
         underline.pack(fill="x")
@@ -116,7 +152,7 @@ class PageContent(ctk.CTkFrame):
         
         
         mainFrame = ctk.CTkFrame(self, fg_color=color1)
-        mainFrame.pack(fill="y", expand=True, pady=(5, 0))
+        mainFrame.pack(fill="y", expand=True)
         ctk.CTkLabel(mainFrame, text="4", width=1320).pack()    #Setting width (DO NOT REMOVE)
         
         
