@@ -26,23 +26,11 @@ class ShowCreatePage(ctk.CTkFrame):
               
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-    # def show_create(self):
-    #     self.clear_frame()
-    #     color1 = "#f80000"
-    #     mainFrame = ctk.CTkFrame(self, fg_color=color1)
-    #     mainFrame.pack(fill="both", expand=True, pady=(5, 0))
-        
-        
-    #     ctk.CTkLabel(mainFrame, text="3", width=1320).pack()    #Setting width (DO NOT REMOVE)
-    #     self.current_frame = mainFrame
-    #     return mainFrame
-  
-  
     def show_create(self):
         self.clear_frame()
         color1 = "#ffffff"
         mainFrame = ctk.CTkFrame(self, fg_color=color1)
-        mainFrame.pack(fill="y", expand=True, pady=(5, 0))
+        mainFrame.pack(fill="y", expand=True)
         ctk.CTkLabel(mainFrame, text="", width=1320).pack()    #Setting width (DO NOT REMOVE)
         
         add_open_f = Image.open("assets/images/main_content/create_icons/add.png")
@@ -56,7 +44,7 @@ class ShowCreatePage(ctk.CTkFrame):
         name = ["Schedule", "To Do", "Plan"]
         btn_color = "#e7e7e7"
         buttonsFrame = ctk.CTkFrame(mainFrame, fg_color=color1)
-        buttonsFrame.pack(side="left", fill="y", padx=10, pady=20)
+        buttonsFrame.pack(side="left", fill="y", padx=10)
         for i in range(len(images)):
             open_img_file = Image.open(images[i])
             img_display = ctk.CTkImage(light_image=open_img_file, dark_image=open_img_file, size=(140, 140)) 
