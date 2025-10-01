@@ -18,6 +18,7 @@ class Bar(tk.Frame):
         self.on_logout = on_logout
         self.backend = backend
         self.expand_left = 1
+        self.change_btn = None
 
         
         #background frame
@@ -90,6 +91,18 @@ class Bar(tk.Frame):
             self.page_content.pack(fill="both", side="right", expand=True)
             self.page_content.show_page(method_name)
             self.active_page = self.page_content
+    
+    def change_topbar_btn(self, btn_name):
+        if btn_name == "Dashboard":
+            self.create_btn.configure(image=None, text="")
+        elif btn_name == "Personal Information":
+            self.create_btn.configure(image=self.topbar_btn_icons[0], text="Edit")
+        elif btn_name == "Schedule":
+            self.create_btn.configure(image=self.topbar_btn_icons[1], text="Schedule")
+        elif btn_name == "To Do":
+            self.create_btn.configure(image=self.topbar_btn_icons[2], text="List")
+        elif btn_name == "Calendar":
+            self.create_btn.configure(image=self.topbar_btn_icons[3], text="Plan")
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
@@ -121,7 +134,7 @@ class Bar(tk.Frame):
         #colors
         btn_color = "#ffffff"
         hover = "#E7E7E7"
-        #open images
+        #menu image
         menu_icon = Image.open("assets/images/topbar_icons/menu.png")
         picture = ctk.CTkImage(light_image=menu_icon, dark_image=menu_icon, size=(20, 20))
         #button
@@ -138,14 +151,34 @@ class Bar(tk.Frame):
         self.header_title = ctk.CTkLabel(self.topbarFrame, text="|  Dashboard", text_color="black", font=("Ubuntu", 20, "bold"))
         self.header_title.grid(row=0, column=2, padx=20)
         
-        #open images
+        
+        #pencil image
+        openf_pencil = Image.open("assets/images/main_contents/personal_information_icons/create1.png")
+        pencil_img = ctk.CTkImage(light_image=openf_pencil, dark_image=openf_pencil, size=(25, 25))
+        #clock image
+        openf_to_do = Image.open("assets/images/main_contents/schedule_icons/clock.png")
+        to_do_img = ctk.CTkImage(light_image=openf_to_do, dark_image=openf_to_do, size=(28, 28))
+        #check list image
+        openf_clock = Image.open("assets/images/main_contents/to_do_icons/check_list.png")
+        clock_img = ctk.CTkImage(light_image=openf_clock, dark_image=openf_clock, size=(28, 28))
+        #planner image
+        openf_plan = Image.open("assets/images/main_contents/calendar_icons/planner.png")
+        plan_img = ctk.CTkImage(light_image=openf_plan, dark_image=openf_plan, size=(28, 28))
+        
+        self.topbar_btn_icons = [pencil_img, to_do_img, clock_img, plan_img]
+        
+        #bell image
         notify_icon = Image.open("assets/images/topbar_icons/notification.png")
         picture1 = ctk.CTkImage(light_image=notify_icon, dark_image=notify_icon, size=(28, 28))
         #button
         notify_btn = ctk.CTkButton(self.topbarFrame, image=picture1, text="", fg_color=btn_color, height=40, width=30, hover_color=hover,
                                 cursor="hand2", command=self.expand_notification)
         notify_btn.pack(side="right", padx=(0, 20))   
-     
+        
+            
+        self.create_btn = ctk.CTkButton(self.topbarFrame, image=None, text="", text_color="black", fg_color=btn_color, height=40, width=30, 
+                                   hover_color=hover, font=("Ubuntu", 15, "bold"),cursor="hand2", compound="right", command=None)
+        self.create_btn.pack(side="right", padx=(0, 7))
         
         self.bar_leftFrame()
         
@@ -184,10 +217,12 @@ class Bar(tk.Frame):
                 #left sidebar icons only
                 btn = ctk.CTkButton(self.left_sidebarFrame, image=picture, text=f"", hover_color=hover, 
                                 width=40, height=40,
-                                fg_color=btn_color, cursor="hand2", anchor="w", command=lambda m=method_name, t=text: (
-                                    self.after(
-                                        200, lambda: self.change_page(t, m)),                                    
-                                    self.after(300, lambda: self.change_header(t))))
+                                fg_color=btn_color, anchor="w", command=lambda m=method_name, t=text: (
+                                    self.after(200, lambda: self.change_page(t, m)),                                    
+                                    self.after(300, lambda: self.change_header(t)),
+                                    self.after(300, lambda: self.change_topbar_btn(t))
+                                    )
+                                )
                 btn.grid(row=index + 1, column=0, padx=5, pady=5) 
                 
                 
@@ -196,9 +231,11 @@ class Bar(tk.Frame):
                 btn = ctk.CTkButton(self.left_sidebarFrame, image=picture, text=f"    {text}", text_color="black", hover_color=hover, 
                                 width=180, height=40, cursor="hand2",
                                 fg_color=btn_color, anchor="w", command=lambda m=method_name, t=text: (
-                                    self.after(
-                                        200, lambda: self.change_page(t, m)),                                    
-                                    self.after(300, lambda: self.change_header(t))))
+                                    self.after(200, lambda: self.change_page(t, m)),                                    
+                                    self.after(300, lambda: self.change_header(t)),
+                                    self.after(300, lambda: self.change_topbar_btn(t))
+                                    )
+                                )
                 btn.grid(row=index + 1, column=0, padx=10, pady=5) 
             index += 1
     

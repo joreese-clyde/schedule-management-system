@@ -29,23 +29,8 @@ class ShowSchedulePage(ctk.CTkFrame):
     def show_schedule(self):
         self.clear_frame()
         color1 = "#ffffff"
-        headerFrame = ctk.CTkFrame(self, fg_color=color1, height=50, corner_radius=0)
-        headerFrame.pack(fill="x")
-        
-        open_clock = Image.open("assets/images/main_contents/schedule_icons/clock.png")
-        clock_img = ctk.CTkImage(light_image=open_clock, dark_image=open_clock, size=(30, 30))
-        
-        
-        ctk.CTkButton(headerFrame, image=clock_img,text="Create", text_color="black", fg_color="#f5f5f5",
-                          font=("Ubuntu", 15, "bold"), cursor="hand2", compound="right", command= lambda t="Schedule Button": self.testing_function(t),
-                        hover_color="#E7E7E7", width=110, height=40,).place(relx=1.0, rely=0.0, anchor="ne", x=-25, y=5)
-        
-        #underline
-        underline = ctk.CTkFrame(self, fg_color="#B6B6B6", height=1, border_width=1)
-        underline.pack(fill="x")
-        
-        
-        
+
+         
         
         
         scrollFrame = ctk.CTkScrollableFrame(self, fg_color=color1, width=1320)

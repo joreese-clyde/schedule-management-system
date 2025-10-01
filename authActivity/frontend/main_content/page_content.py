@@ -35,26 +35,23 @@ class PageContent(ctk.CTkFrame):
     def show_dashboard(self):
         self.clear_frame()
         color1 = "#ffffff"
-  
-        headerFrame = ctk.CTkFrame(self, fg_color=color1, height=50, corner_radius=0)
-        headerFrame.pack(fill="x")
-        
-        ctk.CTkButton(headerFrame ,text="Dashboard", text_color="black", fg_color="#f5f5f5",
-                          font=("Ubuntu", 15, "bold"), cursor="hand2", compound="right", command= lambda t="Dashboard Header": self.testing_function(t),
-                        hover_color="#E7E7E7", width=110, height=40,).place(relx=1.0, rely=0.0, anchor="ne", x=-25, y=5)
-        #underline
-        underline = ctk.CTkFrame(self, fg_color="#B6B6B6", height=1, border_width=1)
-        underline.pack(fill="x")
-        
-        
-        
         
         mainFrame = ctk.CTkFrame(self, fg_color=color1)
         mainFrame.pack(fill="y", expand=True)
-        ctk.CTkLabel(mainFrame, text="4", width=1320).pack()    #Setting width (DO NOT REMOVE)
+        ctk.CTkLabel(mainFrame, text="4", width=1320).pack() #Setting width (DO NOT REMOVE)
         
+        profileFrame = ctk.CTkFrame(mainFrame, fg_color="#DBDBDB")
+        profileFrame.pack(fill="x", padx=30)
         
-        btn_frame = ctk.CTkFrame(mainFrame)
+        openf_pfp = Image.open("assets/images/user.png")
+        pfp_img = ctk.CTkImage(light_image=openf_pfp, dark_image=openf_pfp, size=(180, 180))
+        
+        pfp = ctk.CTkLabel(profileFrame, image=pfp_img,text="")
+        pfp.grid(row=0, column=0, padx=20, pady=20)
+        
+        name_display = ctk.CTkLabel(profileFrame, text="User Fullname", text_color="black", font=("Ubuntu", 30, "bold"))
+        name_display.grid(row=0, column=1, sticky="s", pady=(0, 70))
+        
     
         
         
@@ -65,18 +62,7 @@ class PageContent(ctk.CTkFrame):
     def show_personal_info(self):
         self.clear_frame()
         color1 = "#ffffff"
-  
-        headerFrame = ctk.CTkFrame(self, fg_color=color1, height=50, corner_radius=0)
-        headerFrame.pack(fill="x")
-        
-        ctk.CTkButton(headerFrame ,text="Personal Information", text_color="black", fg_color="#f5f5f5",
-                          font=("Ubuntu", 15, "bold"), cursor="hand2", compound="right", command= lambda t="Personal Information Header": self.testing_function(t),
-                        hover_color="#E7E7E7", width=110, height=40,).place(relx=1.0, rely=0.0, anchor="ne", x=-25, y=5)
-        #underline
-        underline = ctk.CTkFrame(self, fg_color="#B6B6B6", height=1, border_width=1)
-        underline.pack(fill="x")
-        
-        
+
         
         
         mainFrame = ctk.CTkFrame(self, fg_color=color1)
@@ -100,21 +86,7 @@ class PageContent(ctk.CTkFrame):
     def show_to_do(self):
         self.clear_frame()
         color1 = "#ffffff"
-  
-        headerFrame = ctk.CTkFrame(self, fg_color=color1, height=50, corner_radius=0)
-        headerFrame.pack(fill="x")
-        
-        open_clock = Image.open("assets/images/main_contents/schedule_icons/check_list.png")
-        clock_img = ctk.CTkImage(light_image=open_clock, dark_image=open_clock, size=(30, 30))
-        
-        ctk.CTkButton(headerFrame, image=clock_img,text="Create", text_color="black", fg_color="#f5f5f5",
-                          font=("Ubuntu", 15, "bold"), cursor="hand2", compound="right", command= lambda t="To Do Button": self.testing_function(t),
-                        hover_color="#E7E7E7", width=110, height=40,).place(relx=1.0, rely=0.0, anchor="ne", x=-23, y=5)
-        #underline
-        underline = ctk.CTkFrame(self, fg_color="#B6B6B6", height=1, border_width=1)
-        underline.pack(fill="x")
-        
-        
+
         
         
         mainFrame = ctk.CTkFrame(self, fg_color=color1)
@@ -134,21 +106,8 @@ class PageContent(ctk.CTkFrame):
     def show_calendar(self):
         self.clear_frame()
         color1 = "#ffffff"
-  
-        headerFrame = ctk.CTkFrame(self, fg_color=color1, height=50, corner_radius=0)
-        headerFrame.pack(fill="x")
-        
-        open_clock = Image.open("assets/images/main_contents/schedule_icons/planner.png")
-        clock_img = ctk.CTkImage(light_image=open_clock, dark_image=open_clock, size=(30, 30))
-        
-        ctk.CTkButton(headerFrame, image=clock_img,text="Create", text_color="black", fg_color="#f5f5f5",
-                          font=("Ubuntu", 15, "bold"), cursor="hand2", compound="right", command= lambda t="Calendar Button": self.testing_function(t),
-                        hover_color="#E7E7E7", width=110, height=40,).place(relx=1.0, rely=0.0, anchor="ne", x=-25, y=5)
-        #underline
-        underline = ctk.CTkFrame(self, fg_color="#B6B6B6", height=1, border_width=1)
-        underline.pack(fill="x")
-        
-        
+
+          
         
         
         mainFrame = ctk.CTkFrame(self, fg_color=color1)
