@@ -6,9 +6,14 @@ import customtkinter as ctk
 from PIL import ImageTk, Image
 
 #local imports
-from authActivity.frontend.main_content.page_content import PageContent
+#from authActivity.frontend.main_content.page_content import PageContent
 
+from authActivity.frontend.main_content.show_dashboard_page import ShowDashboardPage
+from authActivity.frontend.main_content.show_personal_info_page import ShowPersonalInfoPage
 from authActivity.frontend.main_content.show_schedule_page import ShowSchedulePage
+from authActivity.frontend.main_content.show_to_do_page import ShowToDoPage
+from authActivity.frontend.main_content.show_calendar_page import ShowCalendarPage
+
 
 
 class Bar(tk.Frame):
@@ -38,14 +43,19 @@ class Bar(tk.Frame):
         self.contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised")
         self.contentFrame.pack(fill="both", side="right", expand=True)
         
-        self.page_content = PageContent(self.contentFrame, backend=backend)
+        #self.page_content = PageContent(self.contentFrame, backend=backend)
+        
+        self.show_dashboard_page = ShowDashboardPage(self.contentFrame, backend=backend)
+        self.show_personal_info_page = ShowPersonalInfoPage(self.contentFrame, backend=backend)
         self.show_schedule_page = ShowSchedulePage(self.contentFrame, backend=backend)
+        self.show_to_do_page = ShowToDoPage(self.contentFrame, backend=backend)
+        self.show_calendar_page = ShowCalendarPage(self.contentFrame, backend=backend)
         
-        self.active_page = self.page_content
+        self.active_page = self.show_dashboard_page
         self.active_page.pack(fill="both", expand=True)
+              
+# initializing ↑ ↑ ↑ ↑ ↑  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
     def clear_all(self):
         # Clear left sidebar
         for widget in self.left_sidebarFrame.winfo_children():
@@ -54,10 +64,10 @@ class Bar(tk.Frame):
         for widget in self.topbarFrame.winfo_children():
             widget.destroy()
         # Clear content
-        for widget in self.page_content.winfo_children():
-            widget.destroy()
+        # for widget in self.page_content.winfo_children():
+        #     widget.destroy()
             
-        self.page_content.show_dashboard() #to show dashboard
+        self.show_dashboard_page.show_dashboard() #to show dashboard
         self.current_frame = None     
         
     def handle_logout(self):
@@ -82,15 +92,26 @@ class Bar(tk.Frame):
         
         self.active_page.pack_forget()
         
-        if text == "Schedule":
-            self.show_schedule_page.pack(fill="both", side="right", expand=True)
+        if text == "Dashboard":
+            self.show_dashboard_page.pack(fill="both", expand=True)
+            self.show_dashboard_page.show_page(method_name)
+            self.active_page = self.show_dashboard_page
+        elif text == "Personal Information":
+            self.show_personal_info_page.pack(fill="both", expand=True)
+            self.show_personal_info_page.show_page(method_name)
+            self.active_page = self.show_personal_info_page
+        elif text == "Schedule":
+            self.show_schedule_page.pack(fill="both", expand=True)
             self.show_schedule_page.show_page(method_name)
             self.active_page = self.show_schedule_page
-
-        else:
-            self.page_content.pack(fill="both", side="right", expand=True)
-            self.page_content.show_page(method_name)
-            self.active_page = self.page_content
+        elif text == "To Do":
+            self.show_to_do_page.pack(fill="both", expand=True)
+            self.show_to_do_page.show_page(method_name)
+            self.active_page = self.show_to_do_page
+        elif text == "Calendar":
+            self.show_calendar_page.pack(fill="both", expand=True)
+            self.show_calendar_page.show_page(method_name)
+            self.active_page = self.show_calendar_page
     
     def change_topbar_btn(self, btn_name):
         if btn_name == "Dashboard":
@@ -188,9 +209,8 @@ class Bar(tk.Frame):
         #colors
         btn_color = "#ffffff"
         hover = "#E7E7E7"
-        design = ctk.CTkLabel(self.left_sidebarFrame, text="", text_color="black",
-            fg_color=btn_color, anchor="w", font=("Ubuntu", 20))
-        design.grid(row=0, column=0, padx=(0, 0), pady=1)
+        design = ctk.CTkLabel(self.left_sidebarFrame, text="", height=1)
+        design.grid(row=0, column=0)
         
         settings_icon = Image.open("assets/images/sidebar_icons/settings1.png")
         sett_icon = ctk.CTkImage(light_image=settings_icon, dark_image=settings_icon, size=(20,20)) 
@@ -223,7 +243,7 @@ class Bar(tk.Frame):
                                     self.after(300, lambda: self.change_topbar_btn(t))
                                     )
                                 )
-                btn.grid(row=index + 1, column=0, padx=5, pady=5) 
+                btn.grid(row=index + 1, column=0, padx=5, pady=(0, 10)) 
                 
                 
             elif self.expand_left == 1:
@@ -236,19 +256,19 @@ class Bar(tk.Frame):
                                     self.after(300, lambda: self.change_topbar_btn(t))
                                     )
                                 )
-                btn.grid(row=index + 1, column=0, padx=10, pady=5) 
+                btn.grid(row=index + 1, column=0, padx=10, pady=(0, 10)) 
             index += 1
     
         if self.expand_left == 0:
             #icon only
             ctk.CTkButton(self.left_sidebarFrame, image=sett_icon, text="", text_color="black", cursor="hand2",
                                     fg_color=btn_color, hover_color=hover, width=180, height=40, anchor="w",
-                command=self.on_settings).pack(padx=5, pady=5, side="bottom")
+                command=self.on_settings).pack(padx=5, pady=20, side="bottom")
         else:
             #icon with text
             ctk.CTkButton(self.left_sidebarFrame, image=sett_icon, text="    Settings", text_color="black", cursor="hand2",
                                 fg_color=btn_color, hover_color=hover, width=180, height=40, anchor="w",
-            command=self.on_settings).pack(padx=10, pady=20, side="bottom")
+            command=self.on_settings).pack(padx=5, pady=20, side="bottom")
         
         
 

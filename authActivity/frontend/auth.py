@@ -22,14 +22,14 @@ class Auth(tk.Frame):
 
         self.current_frame = None
     
-        if self.on_login_success:
-            self.after(100, self.on_login_success)  # schedule callback after Tk loop starts
-            self.pack_forget()
-            return
-        # self.show_register()
+        # if self.on_login_success:
+        #     self.after(100, self.on_login_success)  # schedule callback after Tk loop starts
+        #     self.pack_forget()
+        #     return
+        self.show_register()
+              
+# initializing ↑ ↑ ↑ ↑ ↑  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
     def show_notif(self, message):
         if message:
             self.notif_label.configure(text=message, fg_color="#ffffff")  

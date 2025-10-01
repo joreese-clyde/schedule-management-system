@@ -1,6 +1,7 @@
 import tkinter as tk
 import customtkinter as ctk
 
+
 from PIL import Image
 
 class ShowSchedulePage(ctk.CTkFrame):
@@ -8,9 +9,9 @@ class ShowSchedulePage(ctk.CTkFrame):
         super().__init__(master, fg_color="#f0f0f0")
         self.current_frame = None
         self.backend = backend
-        
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-      
+              
+# initializing ↑ ↑ ↑ ↑ ↑  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+            
     def show_page(self, name):
         if name in "show_schedule":
             self.show_schedule()
