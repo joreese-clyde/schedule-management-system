@@ -33,7 +33,7 @@ class ShowDashboardPage(ctk.CTkFrame):
         
         mainFrame = ctk.CTkFrame(self, fg_color=color1)
         mainFrame.pack(fill="y", expand=True)
-        ctk.CTkLabel(mainFrame, text="4", width=1320).pack() #Setting width (DO NOT REMOVE)
+        ctk.CTkLabel(mainFrame, text="4", width=1300).pack() #Setting width (DO NOT REMOVE)
         
         profileFrame = ctk.CTkFrame(mainFrame, fg_color="#DBDBDB")
         profileFrame.pack(fill="x", padx=30)

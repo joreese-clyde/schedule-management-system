@@ -79,3 +79,36 @@ class PageContent(ctk.CTkFrame):
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     # def show_schedule(self): (is on a separate file)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+# month = [calendar.month_name[m] for m in range(1, 13)]
+# month_opt = ctk.CTkOptionMenu(self.create_to_do, values=month, fg_color="#f1f1f1", text_color="black", font=("Arial", 13),
+#                              button_color="#ACACAC", button_hover_color="#DADADA", 
+#                              dropdown_fg_color=color1, dropdown_text_color="black")
+# month_opt.set(calendar.month_name[datetime.now().month])
+# month_opt.grid(row=2, column=0, padx=(20, 0), sticky="w")
+
+# day = [str(d) for d in range(1, 32)]
+# day_opt = ctk.CTkOptionMenu(self.create_to_do, values=day, fg_color="#f1f1f1", text_color="black", font=("Arial", 13),
+#                              button_color="#ACACAC", button_hover_color="#DADADA", width=70,
+#                              dropdown_fg_color=color1, dropdown_text_color="black")
+# day_opt.set(str(datetime.now().day))
+# day_opt.grid(row=2, column=0, padx=(180, 0), sticky="w")
+
+# year = [str(y) for y in range(2010, datetime.now().year + 11)]
+# year_opt = ctk.CTkOptionMenu(self.create_to_do, values=year, fg_color="#f1f1f1", text_color="black", font=("Arial", 13),
+#                              button_color="#ACACAC", button_hover_color="#DADADA", 
+#                              dropdown_fg_color=color1, dropdown_text_color="black")
+# year_opt.set(str(datetime.now().year))
+# year_opt.grid(row=2, column=0, padx=(270, 0), sticky="w")

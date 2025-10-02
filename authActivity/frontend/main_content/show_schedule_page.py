@@ -34,7 +34,7 @@ class ShowSchedulePage(ctk.CTkFrame):
          
         
         
-        scrollFrame = ctk.CTkScrollableFrame(self, fg_color=color1, width=1320)
+        scrollFrame = ctk.CTkScrollableFrame(self, fg_color=color1, width=1300)
         scrollFrame.pack(fill="y", expand=True, pady=(0, 0))
     
         

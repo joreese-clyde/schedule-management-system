@@ -117,9 +117,9 @@ class Auth(tk.Frame):
         tk.Label(rightFrame, text="Password", bg="#ffffff",
                  font=("Arial", 10), fg="#4a5568", anchor="w").grid(row=4, column=0, pady=(20, 0), sticky="w")
         self.password_entry = ctk.CTkEntry(
-            rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
-            placeholder_text="Enter Password", placeholder_text_color="#a8a8a8",
-            text_color="black", fg_color="#ffffff", show="*", width=300, height=45
+                rightFrame, border_width=1, border_color="#e6e6e6", font=("Arial", 13),
+                placeholder_text="Enter Password", placeholder_text_color="#a8a8a8",
+                text_color="black", fg_color="#ffffff", show="*", width=300, height=45
         )
         self.password_entry.grid(row=5, column=0, pady=0, sticky="w")
         

@@ -75,7 +75,7 @@ class CTkDatePicker(ctk.CTkFrame):
 
         self.current_year = datetime.now().year
         self.current_month = datetime.now().month
-        self.build_calendar(parent=self.popup)
+        self.build_calendar()
 
     def build_calendar(self):
         """
@@ -116,10 +116,10 @@ class CTkDatePicker(ctk.CTkFrame):
         month_label.grid(row=0, column=1, columnspan=5)
 
         if self.allow_change_month:
-            prev_month_button = ctk.CTkButton(self.calendar_frame, text="<", width=5, command=self.prev_month)
+            prev_month_button = ctk.CTkButton(self.calendar_frame, text="<", text_color="black", width=5, command=self.prev_month)
             prev_month_button.grid(row=0, column=0)
 
-            next_month_button = ctk.CTkButton(self.calendar_frame, text=">", width=5, command=self.next_month)
+            next_month_button = ctk.CTkButton(self.calendar_frame, text=">", text_color="black", width=5, command=self.next_month)
             next_month_button.grid(row=0, column=6)
 
         # Days of the week header

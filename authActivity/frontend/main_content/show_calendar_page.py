@@ -101,15 +101,15 @@ class ShowCalendarPage(ctk.CTkFrame):
         self.clear_frame()
         color1 = "#ffffff"
    
-        mainFrame = ctk.CTkFrame(self, fg_color=color1)
+        mainFrame = ctk.CTkFrame(self, fg_color="#f0f0f0")
         mainFrame.pack(fill="y", expand=True)
-        ctk.CTkLabel(mainFrame, text="4", width=1320, height=1).pack()    #Setting width (DO NOT REMOVE)
+
         
         if hasattr(self, 'calendar_frame'):
             self.calendar_frame.destroy()
 
-        self.calendar_frame = ctk.CTkFrame(mainFrame, fg_color="#e2e2e2")
-        self.calendar_frame.pack()
+        self.calendar_frame = ctk.CTkFrame(mainFrame, fg_color=color1)
+        self.calendar_frame.pack(pady=20)
         
         # Add months
         if self.add_months < 0:

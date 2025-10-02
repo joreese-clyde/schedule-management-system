@@ -12,11 +12,41 @@ class UserAccount:
         else:
             user_id = len(self.accounts) + 1
             self.accounts[username] = {
-                "user_id": user_id,
-                "username": username,
-                "password": password,
-                "gmail": None,
-                "personal_info": [],
+                "u_account": {
+                    "user_id": user_id,
+                    "username": username,
+                    "password": password
+                },
+                "personal_info": {
+                    "status": None,
+                    "full_name": None,
+                    "personal_gmail": None
+                },
+                "student_info": {
+                    "smc_gmail": None,
+                    "student_id": None,
+                    "course": None,
+                    "year_level": None,
+                    "days_present": None,
+                    "days_absent": None,
+                    
+                },
+                "subject_info": [
+                    {
+                        "teacher_info": {
+                            "teacher_name": None,
+                            "teacher_smc_gmail": None,
+                            "teacher_id": None,
+                        },    
+                        "subject_name": None,
+                        "subject_code": None,
+                        "section": None,
+                        "time": None,
+                        "day": None,
+                        "room": None,
+                        "units": None
+                    }
+                ],
                 "schedule": [],
                 "to_do_list": [],
                 "plan": []
@@ -26,7 +56,7 @@ class UserAccount:
             return "Registration successful"
 
     def login(self, username, password):
-        if username in self.accounts and self.accounts[username]["password"] == password:
+        if username in self.accounts and self.accounts[username]["u_account"]["password"] == password:
             self.current_user = username
             #check 
             print(self.current_user)

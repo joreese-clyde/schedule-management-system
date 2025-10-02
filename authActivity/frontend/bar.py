@@ -22,7 +22,7 @@ class Bar(tk.Frame):
         self.current_frame = None
         self.on_logout = on_logout
         self.backend = backend
-        self.expand_left = 1
+        self.expand_left = 0
         self.change_btn = None
 
         
@@ -119,11 +119,11 @@ class Bar(tk.Frame):
         elif btn_name == "Personal Information":
             self.create_btn.configure(image=self.topbar_btn_icons[0], text="Edit")
         elif btn_name == "Schedule":
-            self.create_btn.configure(image=self.topbar_btn_icons[1], text="Schedule")
+            self.create_btn.configure(image=self.topbar_btn_icons[1], text="Add")
         elif btn_name == "To Do":
-            self.create_btn.configure(image=self.topbar_btn_icons[2], text="List")
+            self.create_btn.configure(image=self.topbar_btn_icons[2], text="Add", command=self.show_to_do_page.create_task)
         elif btn_name == "Calendar":
-            self.create_btn.configure(image=self.topbar_btn_icons[3], text="Plan")
+            self.create_btn.configure(image=self.topbar_btn_icons[3], text="Add")
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
