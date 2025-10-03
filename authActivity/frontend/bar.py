@@ -3,7 +3,8 @@ import tkinter as tk
 
 #third-party
 import customtkinter as ctk
-from PIL import ImageTk, Image
+from PIL import Image
+from utils.resource_path import resource_path
 
 #local imports
 #from authActivity.frontend.main_content.page_content import PageContent
@@ -136,7 +137,7 @@ class Bar(tk.Frame):
             
             self.settings_visible = True
             
-            logout_icon = Image.open("assets/images/sidebar_icons/logout.png")
+            logout_icon = Image.open(resource_path("assets/images/sidebar_icons/logout.png"))
             logout = ctk.CTkImage(light_image=logout_icon, dark_image=logout_icon, size=(20,20)) 
             
             # Create the small settings frame on top of others
@@ -156,7 +157,7 @@ class Bar(tk.Frame):
         btn_color = "#ffffff"
         hover = "#E7E7E7"
         #menu image
-        menu_icon = Image.open("assets/images/topbar_icons/menu.png")
+        menu_icon = Image.open(resource_path("assets/images/topbar_icons/menu.png"))
         picture = ctk.CTkImage(light_image=menu_icon, dark_image=menu_icon, size=(20, 20))
         #button
         menu_btn = ctk.CTkButton(self.topbarFrame, image=picture, text="", fg_color=btn_color, height=30, width=30, hover_color=hover,
@@ -174,22 +175,22 @@ class Bar(tk.Frame):
         
         
         #pencil image
-        openf_pencil = Image.open("assets/images/main_contents/personal_information_icons/create1.png")
+        openf_pencil = Image.open(resource_path("assets/images/main_contents/personal_information_icons/create1.png"))
         pencil_img = ctk.CTkImage(light_image=openf_pencil, dark_image=openf_pencil, size=(25, 25))
         #clock image
-        openf_to_do = Image.open("assets/images/main_contents/schedule_icons/clock.png")
+        openf_to_do = Image.open(resource_path("assets/images/main_contents/schedule_icons/clock.png"))
         to_do_img = ctk.CTkImage(light_image=openf_to_do, dark_image=openf_to_do, size=(28, 28))
         #check list image
-        openf_clock = Image.open("assets/images/main_contents/to_do_icons/check_list.png")
+        openf_clock = Image.open(resource_path("assets/images/main_contents/to_do_icons/check_list.png"))
         clock_img = ctk.CTkImage(light_image=openf_clock, dark_image=openf_clock, size=(28, 28))
         #planner image
-        openf_plan = Image.open("assets/images/main_contents/calendar_icons/planner.png")
+        openf_plan = Image.open(resource_path("assets/images/main_contents/calendar_icons/planner.png"))
         plan_img = ctk.CTkImage(light_image=openf_plan, dark_image=openf_plan, size=(28, 28))
         
         self.topbar_btn_icons = [pencil_img, to_do_img, clock_img, plan_img]
         
         #bell image
-        notify_icon = Image.open("assets/images/topbar_icons/notification.png")
+        notify_icon = Image.open(resource_path("assets/images/topbar_icons/notification.png"))
         picture1 = ctk.CTkImage(light_image=notify_icon, dark_image=notify_icon, size=(28, 28))
         #button
         notify_btn = ctk.CTkButton(self.topbarFrame, image=picture1, text="", fg_color=btn_color, height=40, width=30, hover_color=hover,
@@ -212,7 +213,7 @@ class Bar(tk.Frame):
         design = ctk.CTkLabel(self.left_sidebarFrame, text="", height=1)
         design.grid(row=0, column=0)
         
-        settings_icon = Image.open("assets/images/sidebar_icons/settings1.png")
+        settings_icon = Image.open(resource_path("assets/images/sidebar_icons/settings1.png"))
         sett_icon = ctk.CTkImage(light_image=settings_icon, dark_image=settings_icon, size=(20,20)) 
            
         button_names = [
@@ -231,7 +232,7 @@ class Bar(tk.Frame):
         ]
         index = 0
         for text, method_name in button_names:
-            icon_img = Image.open(icons[index])
+            icon_img = Image.open(resource_path(icons[index]))
             picture = ctk.CTkImage(light_image=icon_img, dark_image=icon_img, size=(20, 20))
             if self.expand_left == 0:
                 #left sidebar icons only

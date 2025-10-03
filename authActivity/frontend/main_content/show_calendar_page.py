@@ -3,6 +3,9 @@ import customtkinter as ctk
 from datetime import datetime
 import calendar
 
+
+from utils.resource_path import resource_path
+
 class ShowCalendarPage(ctk.CTkFrame):
     def __init__(self, master, backend):
         super().__init__(master, fg_color="#f0f0f0")

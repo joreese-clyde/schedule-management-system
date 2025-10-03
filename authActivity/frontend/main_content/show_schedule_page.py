@@ -3,6 +3,7 @@ import customtkinter as ctk
 
 
 from PIL import Image
+from utils.resource_path import resource_path
 
 class ShowSchedulePage(ctk.CTkFrame):
     def __init__(self, master, backend):

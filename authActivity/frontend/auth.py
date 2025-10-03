@@ -3,7 +3,8 @@ import tkinter as tk
 
 #third-party
 import customtkinter as ctk
-from PIL import ImageTk, Image
+from PIL import Image
+from utils.resource_path import resource_path
 
 #local imports
 from authActivity.backend.UserAccount import UserAccount

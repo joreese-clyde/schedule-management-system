@@ -6,6 +6,7 @@ import calendar
 # from CTkDatePicker.CTkDatePicker.ctk_date_picker import CTkDatePicker
 
 from PIL import Image
+from utils.resource_path import resource_path
 
 class ShowToDoPage(ctk.CTkFrame):
     def __init__(self, master, backend):
@@ -133,7 +134,7 @@ class ShowToDoPage(ctk.CTkFrame):
         label = ctk.CTkLabel(taskFrame, text="My Tasks", text_color="black", font=("Ubuntu", 18, "bold"))
         label.grid(row=0, column=0, sticky="w", padx=(20, 0), pady=15)
         
-        openf_icon = Image.open("assets/images/main_contents/to_do_icons/no_task.png")
+        openf_icon = Image.open(resource_path("assets/images/main_contents/to_do_icons/no_task.png"))
         icon_img = ctk.CTkImage(light_image=openf_icon, dark_image=openf_icon, size=(100, 100))
         
         note = ctk.CTkLabel(taskFrame, image=icon_img, text="        ", compound="right")

@@ -3,6 +3,8 @@ import customtkinter as ctk
 
 
 from PIL import Image
+from utils.resource_path import resource_path
+
 
 class ShowDashboardPage(ctk.CTkFrame):
     def __init__(self, master, backend):
@@ -38,7 +40,7 @@ class ShowDashboardPage(ctk.CTkFrame):
         profileFrame = ctk.CTkFrame(mainFrame, fg_color="#DBDBDB")
         profileFrame.pack(fill="x", padx=30)
         
-        openf_pfp = Image.open("assets/images/user.png")
+        openf_pfp = Image.open(resource_path("assets/images/user.png"))
         pfp_img = ctk.CTkImage(light_image=openf_pfp, dark_image=openf_pfp, size=(180, 180))
         
         pfp = ctk.CTkLabel(profileFrame, image=pfp_img,text="")
