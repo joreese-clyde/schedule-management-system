@@ -10,7 +10,6 @@ from utils.resource_path import resource_path
 #from authActivity.frontend.main_content.page_content import PageContent
 
 from authActivity.frontend.main_content.show_dashboard_page import ShowDashboardPage
-from authActivity.frontend.main_content.show_personal_info_page import ShowPersonalInfoPage
 from authActivity.frontend.main_content.show_schedule_page import ShowSchedulePage
 from authActivity.frontend.main_content.show_to_do_page import ShowToDoPage
 from authActivity.frontend.main_content.show_calendar_page import ShowCalendarPage
@@ -47,7 +46,6 @@ class Bar(tk.Frame):
         #self.page_content = PageContent(self.contentFrame, backend=backend)
         
         self.show_dashboard_page = ShowDashboardPage(self.contentFrame, backend=backend)
-        self.show_personal_info_page = ShowPersonalInfoPage(self.contentFrame, backend=backend)
         self.show_schedule_page = ShowSchedulePage(self.contentFrame, backend=backend)
         self.show_to_do_page = ShowToDoPage(self.contentFrame, backend=backend)
         self.show_calendar_page = ShowCalendarPage(self.contentFrame, backend=backend)
@@ -97,10 +95,6 @@ class Bar(tk.Frame):
             self.show_dashboard_page.pack(fill="both", expand=True)
             self.show_dashboard_page.show_page(method_name)
             self.active_page = self.show_dashboard_page
-        elif text == "Personal Information":
-            self.show_personal_info_page.pack(fill="both", expand=True)
-            self.show_personal_info_page.show_page(method_name)
-            self.active_page = self.show_personal_info_page
         elif text == "Schedule":
             self.show_schedule_page.pack(fill="both", expand=True)
             self.show_schedule_page.show_page(method_name)
@@ -218,14 +212,12 @@ class Bar(tk.Frame):
            
         button_names = [
             ("Dashboard", "show_dashboard"),
-            ("Personal Information", "show_personal_info"),
             ("Schedule", "show_schedule"),
             ("To Do", "show_to_do"),
             ("Calendar", "show_calendar"),
         ]
         icons = [
             "assets/images/sidebar_icons/home1.png",
-            "assets/images/sidebar_icons/personal_info2.png",
             "assets/images/sidebar_icons/schedule2.png",
             "assets/images/sidebar_icons/to-do-list1.png",
             "assets/images/sidebar_icons/calendar1.png",
