@@ -135,7 +135,7 @@ class ShowCalendarPage(ctk.CTkFrame):
                 self.current_month -= 1
                 
         # Month and Year Selector
-        month_label = ctk.CTkLabel(self.calendar_frame, text=f"{calendar.month_name[self.current_month].capitalize()}, {self.current_year}", 
+        month_label = ctk.CTkLabel(self.calendar_frame, text=f"{calendar.month_name[self.current_month].capitalize()} {self.current_year}", 
                                    text_color="black", font=("Ubuntu", 30, "bold"))
         month_label.grid(row=0, column=1, columnspan=5, pady=(20, 30))
 

@@ -27,10 +27,16 @@ class ShowToDoPage(ctk.CTkFrame):
         self.current_frame = None
         
     def testing_function(self, name):
+        #check
         print(name, "button is working!")
         
     def save_task(self, title, month, day, year, hour, minutes, period, description):
         self.backend.save_user_task(title, month, day, year, hour, minutes, period, description)
+        
+        self.show_to_do()
+    
+    def edit_task(self, title, month, day, year, hour, minutes, period, description, task_id):
+        self.backend.edit_user_task(title, month, day, year, hour, minutes, period, description, task_id)
         
         self.show_to_do()
         
@@ -38,6 +44,7 @@ class ShowToDoPage(ctk.CTkFrame):
         remove_frame.destroy()
         
         del self.backend.accounts[self.backend.current_user]["task"][task_id]
+        #check
         print(self.backend.accounts)
         self.show_to_do()
         
@@ -160,17 +167,31 @@ class ShowToDoPage(ctk.CTkFrame):
                 label.configure(text="Edit")
                 for task_id in tasks:
                     task = tasks[task_id]
-                    print(task["title"])
-                    title.insert(0, task["title"]),                       
-                    # month_opt.configure(text=task["month"]),                   
-                    # day_opt.configure(text=task["day"]),                      
-                    # year_opt.configure(text=task["year"]),                     
-                    # hour.configure(text=task["hour"]),                          
-                    # minutes.configure(text=task["minutes"]),                      
-                    # period.configure(text=task["period"]),                        
-                    # description.configure(text=task["description"])    
-                
-                print(task_id)
+                    #check
+                    print(task_id)
+                    title.insert(0, task["title"])                       # For CTkEntry
+                    month_opt.set(task["month"])                         # For CTkOptionMenu
+                    day_opt.set(task["day"])                             # For CTkOptionMenu
+                    year_opt.set(task["year"])                           # For CTkOptionMenu
+                    hour.insert(0, task["hour"])                         # For CTkEntry
+                    minutes.insert(0, task["minutes"])                   # For CTkEntry
+                    period.set(task["period"])                           # For CTkOptionMenu
+                    description.insert("1.0", task["description"])  
+                    
+                save_task.configure(command=lambda: (
+                                            self.create_task("edit"),
+                                            self.edit_task(
+                                                title.get(),                        
+                                                month_opt.get(),                   
+                                                day_opt.get(),                      
+                                                year_opt.get(),                     
+                                                hour.get(),                          
+                                                minutes.get(),                      
+                                                period.get(),                        
+                                                description.get("1.0", "end-1c"),
+                                                task_id
+                                                )
+                                            ))
                  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
