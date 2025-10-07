@@ -135,7 +135,7 @@ class ShowCalendarPage(ctk.CTkFrame):
                 self.current_month -= 1
                 
         # Month and Year Selector
-        month_label = ctk.CTkLabel(self.calendar_frame, text=f"{calendar.month_name[self.current_month].capitalize()}, {self.current_year}", 
+        month_label = ctk.CTkLabel(self.calendar_frame, text=f"{calendar.month_name[self.current_month].capitalize()} {self.current_year}", 
                                    text_color="black", font=("Ubuntu", 30, "bold"))
         month_label.grid(row=0, column=1, columnspan=5, pady=(20, 30))
 
@@ -148,11 +148,14 @@ class ShowCalendarPage(ctk.CTkFrame):
                                               font=("Ubuntu", 40, "bold"), fg_color="#333333", hover_color="#818181")
             next_month_button.grid(row=0, column=6)
 
-        # Days of the week header
-        days = [calendar.day_name[i][:3].capitalize() for i in range(7)]
-        for i, day in enumerate(days):
-            lbl = ctk.CTkLabel(self.calendar_frame, text=day, text_color="black", font=("Ubuntu", 20, "bold"))
-            lbl.grid(row=1, column=i, padx=70, pady=30)
+            # Days of the week header
+            days = [calendar.day_name[i][:3].capitalize() for i in range(7)]
+            for i, day in enumerate(days):
+                text_color = "red" if i == 6 else "black"  # Sunday is index 6
+                lbl = ctk.CTkLabel(self.calendar_frame,text=day,text_color=text_color,font=("Ubuntu", 20, "bold"))
+                lbl.grid(row=1, column=i, padx=70, pady=30)
+
+
 
         # Days in month
         month_days = calendar.monthrange(self.current_year, self.current_month)[1]
@@ -167,17 +170,15 @@ class ShowCalendarPage(ctk.CTkFrame):
                     lbl = ctk.CTkLabel(self.calendar_frame, text="")
                     lbl.grid(row=week, column=day_col)
                 else:
-                    if ctk.get_appearance_mode() == "Light":
-                        btn = ctk.CTkButton(self.calendar_frame, text=str(day), width=100, height=80, command=lambda day=day: self.select_date(day), 
-                                            font=("Ubuntu", 20, "bold"), fg_color="transparent", text_color="black", hover_color="#818181")
-                    else:
-                        btn = ctk.CTkButton(self.calendar_frame, text=str(day), width=100, height=80, command=lambda day=day: self.select_date(day), 
-                                            font=("Ubuntu", 20, "bold"), fg_color="transparent", text_color="black", hover_color="#818181")
+                    text_color = "red" if day_col == 6 else "black"
+                    btn = ctk.CTkButton(self.calendar_frame, text=str(day), width=100, height=80, command=lambda day=day: self.select_date(day),font=("Ubuntu", 20, "bold"),
+                        fg_color="transparent", text_color=text_color, hover_color="#818181")
                     btn.grid(row=week, column=day_col, pady=(0, 30))
                     day += 1
-        
+
         self.current_frame = self
         return self
+
                  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    

@@ -95,8 +95,8 @@ class Auth(tk.Frame):
         leftFrame = tk.Frame(backFrame, bg="#333333", padx=57, pady=0) #, borderwidth=1, relief="solid"
         leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, anchor="w") # relwidth=0.8
         
-        tk.Label(leftFrame, text="mag-design ta", bg="#ffffff",
-                 font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0)
+        tk.Label(leftFrame, text="School System Management", bg="#ffffff",
+                 font=("Arial", 22, "bold"), fg="#2d3748").grid(row=5, column=2)
         
         rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0) #, borderwidth=1, relief="solid"
         rightFrame.place(relx=1.0, rely=0.5, relheight=1.0, anchor="e") # relwidth=0.8
