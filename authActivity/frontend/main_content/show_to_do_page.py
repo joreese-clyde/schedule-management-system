@@ -27,10 +27,16 @@ class ShowToDoPage(ctk.CTkFrame):
         self.current_frame = None
         
     def testing_function(self, name):
+        #check
         print(name, "button is working!")
         
     def save_task(self, title, month, day, year, hour, minutes, period, description):
         self.backend.save_user_task(title, month, day, year, hour, minutes, period, description)
+        
+        self.show_to_do()
+    
+    def edit_task(self, title, month, day, year, hour, minutes, period, description, task_id):
+        self.backend.edit_user_task(title, month, day, year, hour, minutes, period, description, task_id)
         
         self.show_to_do()
         
@@ -38,13 +44,14 @@ class ShowToDoPage(ctk.CTkFrame):
         remove_frame.destroy()
         
         del self.backend.accounts[self.backend.current_user]["task"][task_id]
+        #check
         print(self.backend.accounts)
         self.show_to_do()
         
                      
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-    def create_task(self):
+    def create_task(self, mode, tasks=None):
         color1 = "#ffffff"
         color2 = "#f0f0f0"
         if hasattr(self, "create_task_visible") and self.create_task_visible:
@@ -68,8 +75,11 @@ class ShowToDoPage(ctk.CTkFrame):
             
             close = ctk.CTkButton(self.create_to_do, text="×", text_color="#8B8989", height=20, width=15, font=("Ubuntu", 20),
                                            fg_color=color1, hover_color="#DADADA", corner_radius=100, anchor="ew",
-                                           command=self.create_task)
-            close.grid(row=0, column=0, pady=(10, 0), sticky="e")
+                                           command=lambda: self.create_task("create"))
+            close.grid(row=0, column=0, pady=(10, 5), sticky="e")
+            
+            label = ctk.CTkLabel(self.create_to_do, text="", text_color="#606060", font=("Ubuntu", 20, "bold"))
+            label.grid(row=0, column=0, sticky="w", padx=20, pady=(10, 5))
             
             #Title
             ctk.CTkLabel(self.create_to_do, text="Title", text_color="#606060", font=("Ubuntu", 12)).grid(row=1, column=0, sticky="w", padx=20)
@@ -132,27 +142,56 @@ class ShowToDoPage(ctk.CTkFrame):
             description.grid(row=8, column=0, padx=(20, 0), pady=(0, 30))
             
             
-            
-            save_task = ctk.CTkButton(self.create_to_do, text="Save", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
-                                           fg_color="#2068C6", hover_color="#4C82CA", corner_radius=100, anchor="ew",
-                                           command=lambda: (
-                                            self.create_task(),
-                                            self.save_task(
-                                                title.get(),                         #CTkEntry
-                                                month_opt.get(),                     #CTkOptionMenu
-                                                day_opt.get(),                       #CTkOptionMenu
-                                                year_opt.get(),                      #CTkOptionMenu
-                                                hour.get(),                          #CTkEntry
-                                                minutes.get(),                       #CTkEntry
-                                                period.get(),                        #CTkOptionMenu
-                                                description.get("1.0", "end-1c")     #CTkTextbox
-                                                )
-                                            )
-                                        )  
                                             
+            save_task = ctk.CTkButton(self.create_to_do, text="Save", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
+                                            fg_color="#2068C6", hover_color="#4C82CA", corner_radius=100, anchor="ew",
+                                            command=None)  
             save_task.grid(row=9, column=0, pady=(10, 15), sticky="e")
-
-
+            
+            if mode == "create":
+                label.configure(text="Create")
+                save_task.configure(command=lambda: (
+                                            self.create_task("create"),
+                                            self.save_task(
+                                                title.get(),                        
+                                                month_opt.get(),                   
+                                                day_opt.get(),                      
+                                                year_opt.get(),                     
+                                                hour.get(),                          
+                                                minutes.get(),                      
+                                                period.get(),                        
+                                                description.get("1.0", "end-1c")     
+                                                )
+                                            ))
+            elif mode == "edit" and tasks is not None:
+                label.configure(text="Edit")
+                for task_id in tasks:
+                    task = tasks[task_id]
+                    #check
+                    print(task_id)
+                    title.insert(0, task["title"])                       # For CTkEntry
+                    month_opt.set(task["month"])                         # For CTkOptionMenu
+                    day_opt.set(task["day"])                             # For CTkOptionMenu
+                    year_opt.set(task["year"])                           # For CTkOptionMenu
+                    hour.insert(0, task["hour"])                         # For CTkEntry
+                    minutes.insert(0, task["minutes"])                   # For CTkEntry
+                    period.set(task["period"])                           # For CTkOptionMenu
+                    description.insert("1.0", task["description"])  
+                    
+                save_task.configure(command=lambda: (
+                                            self.create_task("edit"),
+                                            self.edit_task(
+                                                title.get(),                        
+                                                month_opt.get(),                   
+                                                day_opt.get(),                      
+                                                year_opt.get(),                     
+                                                hour.get(),                          
+                                                minutes.get(),                      
+                                                period.get(),                        
+                                                description.get("1.0", "end-1c"),
+                                                task_id
+                                                )
+                                            ))
                  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
@@ -175,7 +214,6 @@ class ShowToDoPage(ctk.CTkFrame):
         if not self.backend.accounts[self.backend.current_user]["task"]:
             openf_icon = Image.open(resource_path("assets/images/main_contents/to_do_icons/no_task.png"))
             icon_img = ctk.CTkImage(light_image=openf_icon, dark_image=openf_icon, size=(100, 100))
-            
             note = ctk.CTkLabel(taskFrame, image=icon_img, text="        ", compound="right")
             note.grid(row=2, column=0, pady=(50, 5))
             
@@ -209,7 +247,7 @@ class ShowToDoPage(ctk.CTkFrame):
 
                 
                 edit_btn = ctk.CTkButton(check_box_frame, text="⋮", height=10, width=10, corner_radius=15, font=("Ubuntu", 20), text_color="black",
-                                         fg_color=color1, hover_color="#e1e1e1", command=lambda frm=check_box_frame:self.edit_task(frm))
+                                         fg_color=color1, hover_color="#e1e1e1", command=lambda: self.create_task("edit", tasks))
                 edit_btn.grid(row=index, column=0, sticky="e", padx=0, pady=(5, 0))
                 
                 index += 1
