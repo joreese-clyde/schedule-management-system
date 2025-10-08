@@ -51,9 +51,10 @@ class ShowToDoPage(ctk.CTkFrame):
                      
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-    def create_task(self, mode, tasks=None):
+    def create_task(self, mode, tasks=None, date=None):
         color1 = "#ffffff"
         color2 = "#f0f0f0"
+
         if hasattr(self, "create_task_visible") and self.create_task_visible:
             # Hide safely if frames exist
             if hasattr(self, "create_to_do"):
@@ -72,127 +73,140 @@ class ShowToDoPage(ctk.CTkFrame):
             # Popup frame
             self.create_to_do = ctk.CTkFrame(self.overlay, fg_color=color1, corner_radius=15)
             self.create_to_do.pack(pady=20)
-            
-            close = ctk.CTkButton(self.create_to_do, text="×", text_color="#8B8989", height=20, width=15, font=("Ubuntu", 20),
-                                           fg_color=color1, hover_color="#DADADA", corner_radius=100, anchor="ew",
-                                           command=lambda: self.create_task("create"))
+
+            close = ctk.CTkButton(
+                self.create_to_do, text="×", text_color="#8B8989", height=20, width=15, font=("Ubuntu", 20),
+                fg_color=color1, hover_color="#DADADA", corner_radius=100, anchor="ew",
+                command=lambda: self.create_task("create")
+            )
             close.grid(row=0, column=0, pady=(10, 5), sticky="e")
-            
+
             label = ctk.CTkLabel(self.create_to_do, text="", text_color="#606060", font=("Ubuntu", 20, "bold"))
             label.grid(row=0, column=0, sticky="w", padx=20, pady=(10, 5))
-            
-            #Title
+
+            # Title
             ctk.CTkLabel(self.create_to_do, text="Title", text_color="#606060", font=("Ubuntu", 12)).grid(row=1, column=0, sticky="w", padx=20)
-            
-            title = ctk.CTkEntry(self.create_to_do, placeholder_text="Add Title", text_color="black", fg_color=color1, border_width=1, 
-                                 border_color="#e6e6e6", font=("Arial", 15), width=400, height=45)
+            title = ctk.CTkEntry(
+                self.create_to_do, placeholder_text="Add Title", text_color="black", fg_color=color1, border_width=1,
+                border_color="#e6e6e6", font=("Arial", 15), width=400, height=45
+            )
             title.grid(row=2, column=0, padx=20, pady=(0, 10), columnspan=4, sticky="w")
-            
-            #Date
+
+            # Date
             ctk.CTkLabel(self.create_to_do, text="Date", text_color="#606060", font=("Ubuntu", 12)).grid(row=3, column=0, sticky="w", padx=20)
-            
             month = [calendar.month_name[m] for m in range(1, 13)]
-            month_opt = ctk.CTkOptionMenu(self.create_to_do, values=month, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
-                                         button_color="#ACACAC", button_hover_color="#DADADA", 
-                                         dropdown_fg_color=color1, dropdown_text_color="black")
-            month_opt.set(calendar.month_name[datetime.now().month])
-            month_opt.grid(row=4, column=0, padx=(20, 0), pady=(0, 10), sticky="w")
-
+            month_opt = ctk.CTkOptionMenu(
+                self.create_to_do, values=month, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
+                button_color="#ACACAC", button_hover_color="#DADADA",
+                dropdown_fg_color=color1, dropdown_text_color="black"
+            )
             day = [str(d) for d in range(1, 32)]
-            day_opt = ctk.CTkOptionMenu(self.create_to_do, values=day, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
-                                         button_color="#ACACAC", button_hover_color="#DADADA", width=70,
-                                         dropdown_fg_color=color1, dropdown_text_color="black")
-            day_opt.set(str(datetime.now().day))
-            day_opt.grid(row=4, column=0, padx=(200, 0), pady=(0, 10), sticky="w")
-
+            day_opt = ctk.CTkOptionMenu(
+                self.create_to_do, values=day, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
+                button_color="#ACACAC", button_hover_color="#DADADA", width=70,
+                dropdown_fg_color=color1, dropdown_text_color="black"
+            )
             year = [str(y) for y in range(2010, datetime.now().year + 11)]
-            year_opt = ctk.CTkOptionMenu(self.create_to_do, values=year, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
-                                         button_color="#ACACAC", button_hover_color="#DADADA", width=90,
-                                         dropdown_fg_color=color1, dropdown_text_color="black")
-            year_opt.set(str(datetime.now().year))
+            year_opt = ctk.CTkOptionMenu(
+                self.create_to_do, values=year, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
+                button_color="#ACACAC", button_hover_color="#DADADA", width=90,
+                dropdown_fg_color=color1, dropdown_text_color="black"
+            )
+
+            # Pre-fill date if provided
+            if date:
+                month_opt.set(calendar.month_name[date.month])
+                day_opt.set(str(date.day))
+                year_opt.set(str(date.year))
+            else:
+                month_opt.set(calendar.month_name[datetime.now().month])
+                day_opt.set(str(datetime.now().day))
+                year_opt.set(str(datetime.now().year))
+
+            month_opt.grid(row=4, column=0, padx=(20, 0), pady=(0, 10), sticky="w")
+            day_opt.grid(row=4, column=0, padx=(200, 0), pady=(0, 10), sticky="w")
             year_opt.grid(row=4, column=0, padx=(300, 0), pady=(0, 10), sticky="w")
-            
-            #Time
+
+            # Time
             ctk.CTkLabel(self.create_to_do, text="Time", text_color="#606060", font=("Ubuntu", 12)).grid(row=5, column=0, sticky="w", padx=20)
-            
-            hour = ctk.CTkEntry(self.create_to_do, placeholder_text="hour", text_color="black", fg_color=color1, border_width=1, 
-                                border_color="#e6e6e6", font=("Arial", 15), width=90, height=30)
+            hour = ctk.CTkEntry(
+                self.create_to_do, placeholder_text="hour", text_color="black", fg_color=color1, border_width=1,
+                border_color="#e6e6e6", font=("Arial", 15), width=90, height=30
+            )
             hour.grid(row=6, column=0, padx=(20, 0), pady=(0, 10), sticky="w")
-            
             colon = ctk.CTkLabel(self.create_to_do, text=":", text_color="black")
             colon.grid(row=6, column=0, padx=(118, 0), pady=(0, 10), sticky="w")
-            
-            minutes = ctk.CTkEntry(self.create_to_do, placeholder_text="minutes", text_color="black", fg_color=color1, border_width=1, 
-                                 border_color="#e6e6e6", font=("Arial", 15), width=90, height=30)
+            minutes = ctk.CTkEntry(
+                self.create_to_do, placeholder_text="minutes", text_color="black", fg_color=color1, border_width=1,
+                border_color="#e6e6e6", font=("Arial", 15), width=90, height=30
+            )
             minutes.grid(row=6, column=0, padx=(130, 0), pady=(0, 10), sticky="w")
-            
-            
-
-            period = ctk.CTkOptionMenu(self.create_to_do, values=["AM", "PM"], fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
-                                         button_color="#ACACAC", button_hover_color="#DADADA", width=90,
-                                         dropdown_fg_color=color1, dropdown_text_color="black")
+            period = ctk.CTkOptionMenu(
+                self.create_to_do, values=["AM", "PM"], fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
+                button_color="#ACACAC", button_hover_color="#DADADA", width=90,
+                dropdown_fg_color=color1, dropdown_text_color="black"
+            )
             period.grid(row=6, column=0, padx=(240, 0), pady=(0, 10), sticky="w")
 
-            #Description
+            # Description
             ctk.CTkLabel(self.create_to_do, text="Description", text_color="#606060", font=("Ubuntu", 12)).grid(row=7, column=0, sticky="w", padx=20)
-            
-            description = ctk.CTkTextbox(self.create_to_do, text_color="black", width=400, height=90, 
-                                       fg_color=color1, border_width=1, font=("Arial", 15),
-                                         border_color="#e6e6e6", corner_radius=10)
+            description = ctk.CTkTextbox(
+                self.create_to_do, text_color="black", width=400, height=90,
+                fg_color=color1, border_width=1, font=("Arial", 15),
+                border_color="#e6e6e6", corner_radius=10
+            )
             description.grid(row=8, column=0, padx=(20, 0), pady=(0, 30))
-            
-            
-                                            
-            save_task = ctk.CTkButton(self.create_to_do, text="Save", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
-                                            fg_color="#2068C6", hover_color="#4C82CA", corner_radius=100, anchor="ew",
-                                            command=None)  
+
+            save_task = ctk.CTkButton(
+                self.create_to_do, text="Save", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
+                fg_color="#2068C6", hover_color="#4C82CA", corner_radius=100, anchor="ew",
+                command=None
+            )
             save_task.grid(row=9, column=0, pady=(10, 15), sticky="e")
-            
+
             if mode == "create":
                 label.configure(text="Create")
                 save_task.configure(command=lambda: (
-                                            self.create_task("create"),
-                                            self.save_task(
-                                                title.get(),                        
-                                                month_opt.get(),                   
-                                                day_opt.get(),                      
-                                                year_opt.get(),                     
-                                                hour.get(),                          
-                                                minutes.get(),                      
-                                                period.get(),                        
-                                                description.get("1.0", "end-1c")     
-                                                )
-                                            ))
+                    self.create_task("create"),
+                    self.save_task(
+                        title.get(),
+                        month_opt.get(),
+                        day_opt.get(),
+                        year_opt.get(),
+                        hour.get(),
+                        minutes.get(),
+                        period.get(),
+                        description.get("1.0", "end-1c")
+                    )
+                ))
             elif mode == "edit" and tasks is not None:
                 label.configure(text="Edit")
                 for task_id in tasks:
                     task = tasks[task_id]
-                    #check
                     print(task_id)
-                    title.insert(0, task["title"])                       # For CTkEntry
-                    month_opt.set(task["month"])                         # For CTkOptionMenu
-                    day_opt.set(task["day"])                             # For CTkOptionMenu
-                    year_opt.set(task["year"])                           # For CTkOptionMenu
-                    hour.insert(0, task["hour"])                         # For CTkEntry
-                    minutes.insert(0, task["minutes"])                   # For CTkEntry
-                    period.set(task["period"])                           # For CTkOptionMenu
-                    description.insert("1.0", task["description"])  
-                    
+                    title.insert(0, task["title"])
+                    month_opt.set(task["month"])
+                    day_opt.set(task["day"])
+                    year_opt.set(task["year"])
+                    hour.insert(0, task["hour"])
+                    minutes.insert(0, task["minutes"])
+                    period.set(task["period"])
+                    description.insert("1.0", task["description"])
+
                 save_task.configure(command=lambda: (
-                                            self.create_task("edit"),
-                                            self.edit_task(
-                                                title.get(),                        
-                                                month_opt.get(),                   
-                                                day_opt.get(),                      
-                                                year_opt.get(),                     
-                                                hour.get(),                          
-                                                minutes.get(),                      
-                                                period.get(),                        
-                                                description.get("1.0", "end-1c"),
-                                                task_id
-                                                )
-                                            ))
-                 
+                    self.create_task("edit"),
+                    self.edit_task(
+                        title.get(),
+                        month_opt.get(),
+                        day_opt.get(),
+                        year_opt.get(),
+                        hour.get(),
+                        minutes.get(),
+                        period.get(),
+                        description.get("1.0", "end-1c"),
+                        task_id
+                    )
+                ))
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
     def show_to_do(self):
