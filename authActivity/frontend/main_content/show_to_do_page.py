@@ -57,7 +57,7 @@ class ShowToDoPage(ctk.CTkFrame):
         if hasattr(self, "create_task_visible") and self.create_task_visible:
             # Hide safely if frames exist
             if hasattr(self, "create_to_do"):
-                self.create_to_do.place_forget()
+                self.create_to_do.pack_forget()
             if hasattr(self, "overlay"):
                 self.overlay.place_forget()
             self.create_task_visible = False
@@ -208,8 +208,8 @@ class ShowToDoPage(ctk.CTkFrame):
         label = ctk.CTkLabel(taskFrame, text="My Tasks", text_color="black", font=("Ubuntu", 18, "bold"))
         label.grid(row=0, column=0, sticky="w", padx=(20, 0), pady=15)
         
-        line = ctk.CTkFrame(taskFrame, fg_color="#BCBCBC", height=1, width=690, border_width=1)
-        line.grid(row=1, column=0, sticky="s", pady=(0, 5))
+        # line = ctk.CTkFrame(taskFrame, fg_color="#BCBCBC", height=1, width=690, border_width=1)
+        # line.grid(row=1, column=0, sticky="s", pady=(0, 5))
         
         if not self.backend.accounts[self.backend.current_user]["task"]:
             openf_icon = Image.open(resource_path("assets/images/main_contents/to_do_icons/no_task.png"))

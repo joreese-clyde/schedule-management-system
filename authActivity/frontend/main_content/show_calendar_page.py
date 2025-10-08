@@ -141,17 +141,17 @@ class ShowCalendarPage(ctk.CTkFrame):
 
         if self.allow_change_month:
             prev_month_button = ctk.CTkButton(self.calendar_frame, text="<", text_color="white", width=50, command=self.prev_month,
-                                              font=("Ubuntu", 40, "bold"), fg_color="#333333", hover_color="#818181")
+                                              font=("Ubuntu", 40, "bold"), fg_color="#0047A3", hover_color="#5CA3FF")
             prev_month_button.grid(row=0, column=0)
 
             next_month_button = ctk.CTkButton(self.calendar_frame, text=">", text_color="white", width=50, command=self.next_month, 
-                                              font=("Ubuntu", 40, "bold"), fg_color="#333333", hover_color="#818181")
+                                              font=("Ubuntu", 40, "bold"), fg_color="#0047A3", hover_color="#5CA3FF")
             next_month_button.grid(row=0, column=6)
 
             # Days of the week header
             days = [calendar.day_name[i][:3].capitalize() for i in range(7)]
             for i, day in enumerate(days):
-                text_color = "red" if i == 6 else "black"  # Sunday is index 6
+                text_color = "#950F23" if i == 6 else "black"  # Sunday is index 6
                 lbl = ctk.CTkLabel(self.calendar_frame,text=day,text_color=text_color,font=("Ubuntu", 20, "bold"))
                 lbl.grid(row=1, column=i, padx=70, pady=30)
 
@@ -170,9 +170,9 @@ class ShowCalendarPage(ctk.CTkFrame):
                     lbl = ctk.CTkLabel(self.calendar_frame, text="")
                     lbl.grid(row=week, column=day_col)
                 else:
-                    text_color = "red" if day_col == 6 else "black"
+                    text_color = "#950F23" if day_col == 6 else "black"
                     btn = ctk.CTkButton(self.calendar_frame, text=str(day), width=100, height=80, command=lambda day=day: self.select_date(day),font=("Ubuntu", 20, "bold"),
-                        fg_color="transparent", text_color=text_color, hover_color="#818181")
+                        fg_color="transparent", text_color=text_color, hover_color="#E6F1FF")
                     btn.grid(row=week, column=day_col, pady=(0, 30))
                     day += 1
 

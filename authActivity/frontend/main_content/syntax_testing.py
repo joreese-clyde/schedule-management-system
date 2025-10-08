@@ -49,3 +49,27 @@
 #                             }
 #                         }
 #         self.current_user = 'asd'
+
+
+
+
+
+
+
+
+
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+
+
+            # ctk.CTkLabel(scroll, text="Subject Code", text_color="#606060", font=("Ubuntu", 12)).grid(row=12, column=0, sticky="w", padx=20)
+            
+            # subject_code = ctk.CTkEntry(scroll, placeholder_text="Add code", text_color="black", fg_color=color1, border_width=1, 
+            #                      border_color="#e6e6e6", font=("Arial", 15), width=400, height=45)
+            # subject_code.grid(row=13, column=0, padx=20, pady=(0, 10), sticky="w")
+            
+            # ctk.CTkLabel(scroll, text="Section", text_color="#606060", font=("Ubuntu", 12)).grid(row=14, column=0, sticky="w", padx=20)
+            
+            # subject_section = ctk.CTkEntry(scroll, placeholder_text="Add section", text_color="black", fg_color=color1, border_width=1, 
+            #                      border_color="#e6e6e6", font=("Arial", 15), width=400, height=45)
+            # subject_section.grid(row=15, column=0, padx=20, pady=(0, 10), sticky="w")
