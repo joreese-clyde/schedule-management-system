@@ -33,6 +33,7 @@ class ShowSchedulePage(ctk.CTkFrame):
             if hasattr(self, "overlay"):
                 self.overlay.place_forget()
             self.create_schedule_visible = False
+            return
 
         else:
             self.create_schedule_visible = True
@@ -66,7 +67,7 @@ class ShowSchedulePage(ctk.CTkFrame):
             tea_label_names = ["Teacher Name", "SMC Gmail", "Teacher ID"]
             rw_a = 2
             for i in range(len(tea_label_names)):
-                ctk.CTkLabel(scroll, text="Teacher Name", text_color="#606060", font=("Ubuntu", 12)).grid(row=rw_a, column=0, sticky="w", padx=20)
+                ctk.CTkLabel(scroll, text=tea_label_names[i], text_color="#606060", font=("Ubuntu", 12)).grid(row=rw_a, column=0, sticky="w", padx=20)
                 rw_a += 1
                 teacher_name = ctk.CTkEntry(scroll, placeholder_text="Add name", text_color="black", fg_color=color1, border_width=1, 
                                     border_color="#e6e6e6", font=("Arial", 15), width=400, height=45)
@@ -130,6 +131,19 @@ class ShowSchedulePage(ctk.CTkFrame):
                                     border_color="#e6e6e6", font=("Arial", 15), width=160, height=45)
             units.grid(row=21, column=0, padx=20, pady=(0, 10), sticky="e")
             
+            #Choose a color
+            ctk.CTkLabel(scroll, text="Enter any color for your Schedule", text_color="#606060", font=("Ubuntu", 12)).grid(row=22, column=0, sticky="w", padx=20)  
+            units = ctk.CTkEntry(scroll, placeholder_text="ex. blue or #0000FF (hex code)", text_color="black", fg_color=color1, border_width=1, 
+                                    border_color="#e6e6e6", font=("Arial", 15), width=220, height=45)
+            units.grid(row=23, column=0, padx=20, pady=(0, 10), sticky="w")
+            
+            save_schedule = ctk.CTkButton(scroll, text="Save", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
+                                            fg_color="#2068C6", hover_color="#4C82CA", corner_radius=100, anchor="ew",
+                                            command=None)  
+            save_schedule.grid(row=24, column=0, padx=20, pady=(20, 15), sticky="e")
+            
+            
+            
             
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
@@ -137,8 +151,6 @@ class ShowSchedulePage(ctk.CTkFrame):
         self.clear_frame()
         color1 = "#ffffff"
 
-         
-        
         
         scrollFrame = ctk.CTkScrollableFrame(self, fg_color=color1, width=1300)
         scrollFrame.pack(fill="y", expand=True, pady=(0, 0))
