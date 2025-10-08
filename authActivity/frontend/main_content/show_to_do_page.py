@@ -239,10 +239,10 @@ class ShowToDoPage(ctk.CTkFrame):
                                         command=lambda rm=check_box_frame, tsk=task_id: self.remove_task(rm, tsk))
                 check.grid(row=index, column=0, sticky="w", padx=20, pady=(5, 0))
                 
-                check_task = ctk.CTkLabel(check_box_frame, text=f"{task["title"]}", font=("Arial", 15), text_color="black")
+                check_task = ctk.CTkLabel(check_box_frame, text=f"{task['title']}", font=("Arial", 15), text_color="black")
                 check_task.grid(row=index, column=0, sticky="w", padx=45, pady=(10, 0))
                 
-                date = ctk.CTkLabel(check_box_frame, text=f"{task["month"]} {task["day"]}, {task["year"]}", font=("Arial", 15), text_color="black",)
+                date = ctk.CTkLabel(check_box_frame, text=f"{task['month']} {task['day']}, {task['year']}", font=("Arial", 15), text_color="black",)
                 date.grid(row=index, column=0, sticky="e", padx=25, pady=(5, 0))
 
                 
@@ -252,11 +252,11 @@ class ShowToDoPage(ctk.CTkFrame):
                 
                 index += 1
                 
-                task_description = ctk.CTkLabel(check_box_frame, text=f"{task["description"]}", font=("Arial", 15), text_color="#7A7878", height=1,
+                task_description = ctk.CTkLabel(check_box_frame, text=f"{task['description']}", font=("Arial", 15), text_color="#7A7878", height=1,
                                                 wraplength=400, justify="left")
                 task_description.grid(row=index, column=0, sticky="w", padx=45, pady=(0, 5))
 
-                time = ctk.CTkLabel(check_box_frame, text=f"{task["hour"]}:{task["minutes"]} {task["period"]}", font=("Arial", 15), text_color="black", height=1)
+                time = ctk.CTkLabel(check_box_frame, text=f"{task['hour']}:{task['minutes']} {task['period']}", font=("Arial", 15), text_color="black", height=1)
                 time.grid(row=index, column=0, sticky="e", padx=25, pady=(0, 5))
                 index += 1
 

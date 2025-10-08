@@ -123,7 +123,7 @@ class UserAccount:
         user_found = None
         for acc_name in self.accounts:  
             acc_data = self.accounts[acc_name]
-            if acc_data["username"] == username: 
+            if acc_data["u_account"]["username"] == username: 
                 user_found = acc_data
                 break
 
@@ -136,13 +136,13 @@ class UserAccount:
         if len(new_pass) < 6:
             return "Password should be at least 6 characters!"
 
-        user_found["password"] = new_pass
+        user_found["u_account"]["password"] = new_pass
         print(f"Password updated for user: {username}") 
         return "Password successfully updated!"
     
     def logout(self):
-        self.current_user = None
-        return "Logged out!"
+            self.current_user = None
+            return "Logged out!"
     
     
     def save_user_task(self, title, month, day, year, hour, minutes, period, description):

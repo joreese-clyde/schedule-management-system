@@ -63,7 +63,19 @@ class Auth(tk.Frame):
             self.pack_forget()
             if self.on_login_success:   # fire callback
                 self.on_login_success()
-            
+
+    def forgot_password(self, username, new_password, confirm_password):
+        if username not in self.accounts:
+            return "Username not found."
+        if not new_password or not confirm_password:
+            return "Please fill in all fields."
+        if new_password != confirm_password:
+            return "Passwords do not match."
+        if len(new_password) < 6:
+            return "Password must be at least 6 characters."
+        self.accounts[username]["password"] = new_password
+        self.save_accounts()  # If you have a method to persist changes
+        return "Password successfully updated!"        
 
     def handle_register(self, event=None):
         username = self.username_entry.get()
@@ -78,11 +90,12 @@ class Auth(tk.Frame):
 
         message = self.user.forgot_password(username, new_pass, confirm_pass)
         self.show_notif(message)
-
         if message == "Password successfully updated!":
+            self.forgot_username_entry.delete(0, "end")
+            self.new_password_entry.delete(0, "end")
+            self.confirm_password_entry.delete(0, "end")
             self.switch_to_login()
-        
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     
     def show_register(self):
         self.clear_frame()
@@ -95,14 +108,14 @@ class Auth(tk.Frame):
         leftFrame = tk.Frame(backFrame, bg="#333333", padx=57, pady=0) #, borderwidth=1, relief="solid"
         leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, anchor="w") # relwidth=0.8
         
-        tk.Label(leftFrame, text="School System Management", bg="#ffffff",
-                 font=("Arial", 22, "bold"), fg="#2d3748").grid(row=5, column=2)
+        tk.Label(leftFrame, text="Novem Clyde Daniel", bg="#ffffff",
+                 font=("Arial", 10, "bold"), fg="#2d3748").grid(row=5, column=2)
         
         rightFrame = tk.Frame(backFrame, bg="#ffffff", padx=40, pady=0) #, borderwidth=1, relief="solid"
         rightFrame.place(relx=1.0, rely=0.5, relheight=1.0, anchor="e") # relwidth=0.8
 
         tk.Label(rightFrame, text="Create Account", bg="#ffffff",
-                 font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0, pady=(40, 0))
+                 font=("Ubuntu", 22, "bold"), fg="#2d3748").grid(row=0, column=0, pady=(40, 0))
         tk.Label(rightFrame, text="Sign in to continue", bg="#ffffff",
                  font=("Arial", 10), fg="#718096").grid(row=1, column=0, pady=0)
 
@@ -167,7 +180,7 @@ class Auth(tk.Frame):
         rightFrame.place(relx=1.0, rely=0.5, relheight=1.0, anchor="e") # relwidth=0.8
 
         tk.Label(rightFrame, text="Welcome!", bg="#ffffff",
-                 font=("Arial", 22, "bold"), fg="#2d3748").grid(row=0, column=0, pady=(40, 0))
+                 font=("Ubuntu", 22, "bold"), fg="#2d3748").grid(row=0, column=0, pady=(40, 0))
         tk.Label(rightFrame, text="Sign in to continue", bg="#ffffff",
                  font=("Arial", 10), fg="#718096").grid(row=1, column=0, pady=0)
         
