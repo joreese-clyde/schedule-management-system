@@ -1,55 +1,56 @@
 class UserAccount:
     def __init__(self):
         self.accounts = {
-            'asd': 
-                            {
-                            'u_account': {
-                                'user_id': 1, 
-                                'username': 'asd', 
-                                'password': 'asdasd'
-                            }, 
-                            'personal_info': {
-                                'status': None, 
-                                'full_name': None, 
-                                'personal_gmail': None
-                            }, 
-                            'student_info': {
-                                'smc_gmail': None, 
-                                'student_id': None, 
-                                'course': None, 
-                                'year_level': None, 
-                                'days_present': None, 
-                                'days_absent': None
-                            }, 
-                            'subject_info': [{
-                                'teacher_info': {
-                                    'teacher_name': None, 
-                                    'teacher_smc_gmail': None, 
-                                    'teacher_id': None
-                                }, 
-                                'subject_name': None, 
-                                'subject_code': None, 
-                                'section': None, 
-                                'time': None, 
-                                'day': None, 
-                                'room': None, 
-                                'units': None
-                                }], 
-                            'schedule': [], 
-                            'to_do_list': [], 
-                            'task': {
-                                "task_0": {
-                                    'title': "Today's deadline",
-                                    'month': 'October', 
-                                    'day': '6', 
-                                    'year': '2025', 
-                                    'hour': '12', 
-                                    'minutes': '23', 
-                                    'period': 'AM', 
-                                    'description': 'OH NOOO!!'
-                                }}
-                            }
-                        }
+            'asd': {
+                'u_account': {
+                    'user_id': 1,
+                    'username': 'asd',
+                    'password': 'asdasd'
+                },
+                'personal_info': {
+                    'status': None,
+                    'full_name': None,
+                    'personal_gmail': None
+                },
+                'student_info': {
+                    'smc_gmail': None,
+                    'student_id': None,
+                    'course': None,
+                    'year_level': None,
+                    'days_present': None,
+                    'days_absent': None
+                },
+                'subject_info': {
+                    'subject_0': {
+                        'teacher_name': 'Justine Cua',
+                        'subject_name': 'OOP',
+                        'subject_code': '123',
+                        'section': '321',
+                        'time_start': '07:30 AM',
+                        'time_end': '09:00 AM',
+                        'day1': 'Monday',
+                        'day2': 'Tuesday',
+                        'room': 'CC#',
+                        'units': '3',
+                        'sched_color': '#E0B0FF'
+                    }
+                },
+                'schedule': [],
+                'to_do_list': [],
+                'task': {
+                    'task_0': {
+                        'title': "Today's deadline",
+                        'month': 'October',
+                        'day': '6',
+                        'year': '2025',
+                        'hour': '12',
+                        'minutes': '23',
+                        'period': 'AM',
+                        'description': 'OH NOOO!!'
+                    }
+                }
+            }
+        }
         self.current_user = 'asd'
 
     def register(self, username, password):
@@ -80,22 +81,7 @@ class UserAccount:
                     "days_absent": None,
                     
                 },
-                "subject_info": [
-                    {
-                        "teacher_info": {
-                            "teacher_name": None,
-                            "teacher_smc_gmail": None,
-                            "teacher_id": None,
-                        },    
-                        "subject_name": None,
-                        "subject_code": None,
-                        "section": None,
-                        "time": None,
-                        "day": None,
-                        "room": None,
-                        "units": None
-                    }
-                ],
+                "subject_info": {},
                 "schedule": [],
                 "to_do_list": [],
                 "task": {}
@@ -179,3 +165,29 @@ class UserAccount:
         task["description"] = description
         #check
         print(task)
+        
+        
+    def save_user_schedule(self, teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color):
+        
+ 
+        sub_num = len(self.accounts[self.current_user]["subject_info"])
+        sub_id = f"subject_{sub_num}"
+        
+        sub_data = {
+            "teacher_name": teacher_name,
+            "subject_name": subject_name,
+            "subject_code": subject_code,
+            "section": subject_section,
+            "time_start": time_start,
+            "time_end": time_end,
+            "day1": day1,
+            "day2": day2,
+            "room": units,
+            "units": room,
+            "sched_color": color
+                    
+        }
+        
+        self.accounts[self.current_user]["subject_info"][sub_id] = sub_data
+        #check
+        print(self.accounts)

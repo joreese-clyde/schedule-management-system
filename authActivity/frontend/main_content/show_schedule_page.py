@@ -22,13 +22,13 @@ class ShowSchedulePage(ctk.CTkFrame):
             "Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" , "None (once a week)" 
         ]
         
-        self.time = [
-            "07:30 AM - 08:00 AM", "08:00 AM - 08:30 AM", "08:30 AM - 09:00 AM", "09:00 AM - 09:30 AM", "09:30 AM - 10:00 AM",
-            "10:00 AM - 10:30 AM", "10:30 AM - 11:00 AM", "11:00 AM - 11:30 AM", "11:30 AM - 12:00 PM", "12:00 PM - 12:30 PM",
-            "12:30 PM - 01:00 PM", "01:00 PM - 01:30 PM", "01:30 PM - 02:00 PM", "02:00 PM - 02:30 PM", "02:30 PM - 03:00 PM",
-            "03:00 PM - 03:30 PM", "03:30 PM - 04:00 PM", "04:00 PM - 04:30 PM", "04:30 PM - 05:00 PM", "05:00 PM - 05:30 PM",
-            "05:30 PM - 06:00 PM", "06:00 PM - 06:30 PM", "06:30 PM - 07:00 PM", "07:00 PM - 07:30 PM"
-        ]
+        # self.time = [
+        #     "07:30 AM - 08:00 AM", "08:00 AM - 08:30 AM", "08:30 AM - 09:00 AM", "09:00 AM - 09:30 AM", "09:30 AM - 10:00 AM",
+        #     "10:00 AM - 10:30 AM", "10:30 AM - 11:00 AM", "11:00 AM - 11:30 AM", "11:30 AM - 12:00 PM", "12:00 PM - 12:30 PM",
+        #     "12:30 PM - 01:00 PM", "01:00 PM - 01:30 PM", "01:30 PM - 02:00 PM", "02:00 PM - 02:30 PM", "02:30 PM - 03:00 PM",
+        #     "03:00 PM - 03:30 PM", "03:30 PM - 04:00 PM", "04:00 PM - 04:30 PM", "04:30 PM - 05:00 PM", "05:00 PM - 05:30 PM",
+        #     "05:30 PM - 06:00 PM", "06:00 PM - 06:30 PM", "06:30 PM - 07:00 PM", "07:00 PM - 07:30 PM"
+        # ]
                 
         self.time_sched = [
             "07:30 AM", "08:00 AM", "08:30 AM", "09:00 AM", "09:30 AM",
@@ -70,10 +70,22 @@ class ShowSchedulePage(ctk.CTkFrame):
     def selected_color(self, col):
         self.label_color.configure(fg_color=col)
         
+    def save_schedule(self, teacher_name, subject_info, time_start, time_end, day1, day2, units, room, color):
+        pass
+        for i in range(len(subject_info)):
+            s_info = subject_info[i]
+            if i == 0:
+                subject_name = s_info
+            elif i == 1:
+                subject_code = s_info
+            elif i == 2:
+                subject_section = s_info
+
+        self.backend.save_user_schedule(teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color)
+        
         
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-                       # choose_color.bind("<Enter>", lambda e, b=choose_color: b.configure(height=25, width=25))
-                # choose_color.bind("<Leave>", lambda e, b=choose_color: b.configure(height=20, width=20))
+
     def create_schedule(self):
         color1 = "#ffffff"
         color2 = "#f0f0f0"
@@ -110,85 +122,74 @@ class ShowSchedulePage(ctk.CTkFrame):
             
             ctk.CTkFrame(self.create_sched, fg_color="#FFFFFF", height=1, border_width=1).grid(row=2, column=0, pady=10) #gap/spacing
             
-            
-            #Teacher Information
-            tea_label = ctk.CTkLabel(scroll, text="Teacher Information", text_color="#606060", font=("Ubuntu", 20, "bold"))
-            tea_label.grid(row=1, column=0, sticky="w", padx=20, pady=(0, 5))
-            
-            tea_label_names = ["Teacher Name", "SMC Gmail", "Teacher ID"]
-            rw_a = 2
-            for i in range(len(tea_label_names)):
-                ctk.CTkLabel(scroll, text=tea_label_names[i], text_color="#606060", font=("Ubuntu", 12)).grid(row=rw_a, column=0, sticky="w", padx=20)
-                rw_a += 1
-                teacher_name = ctk.CTkEntry(scroll, placeholder_text="Add name", text_color="black", fg_color=color1, border_width=1, 
-                                    border_color="#e6e6e6", font=("Arial", 15), width=400, height=45)
-                teacher_name.grid(row=rw_a, column=0, padx=20, pady=(0, 10), sticky="w")
-                rw_a += 1
-            
-            
-            #line
-            ctk.CTkFrame(scroll, fg_color="#BCBCBC", height=1, width=390, border_width=1).grid(row=8, column=0, sticky="s", pady=(20, 30))
-            
-            
             #Subject Information
             sub_label = ctk.CTkLabel(scroll, text="Subject Information", text_color="#606060", font=("Ubuntu", 20, "bold"))
-            sub_label.grid(row=9, column=0, sticky="w", padx=20, pady=(0, 5))
+            sub_label.grid(row=1, column=0, sticky="w", padx=20, pady=(0, 5))
+            
+            ctk.CTkLabel(scroll, text="Teacher Name", text_color="#606060", font=("Ubuntu", 12)).grid(row=2, column=0, sticky="w", padx=20)
+
+            teacher_name = ctk.CTkEntry(scroll, placeholder_text="Add name", text_color="black", fg_color=color1, border_width=1, 
+                                border_color="#e6e6e6", font=("Arial", 15), width=400, height=45)
+            teacher_name.grid(row=3, column=0, padx=20, pady=(0, 10), sticky="w")
             
             sub_label_names = ["Subject Name", "Subject Code", "Section"]
-            rw_b = 10
+            sbu_text_holder = ["Add name", "Add code", "Add section"]
+            sub_entries = []
+            rw_b = 4
             for i in range(len(sub_label_names)):
                 ctk.CTkLabel(scroll, text=sub_label_names[i], text_color="#606060", font=("Ubuntu", 12)).grid(row=rw_b, column=0, sticky="w", padx=20)
                 rw_b += 1
-                subject_name = ctk.CTkEntry(scroll, placeholder_text="Add name", text_color="black", fg_color=color1, border_width=1, 
+                subject_info = ctk.CTkEntry(scroll, placeholder_text=sbu_text_holder[i], text_color="black", fg_color=color1, border_width=1, 
                                     border_color="#e6e6e6", font=("Arial", 15), width=400, height=45)
-                subject_name.grid(row=rw_b, column=0, padx=20, pady=(0, 10), sticky="w")
+                subject_info.grid(row=rw_b, column=0, padx=20, pady=(0, 10), sticky="w")
                 rw_b += 1
+                sub_entries.append(subject_info)
             
             #Time
-            ctk.CTkLabel(scroll, text="Time", text_color="#606060", font=("Ubuntu", 12)).grid(row=16, column=0, sticky="w", padx=20)
-            ctk.CTkLabel(scroll, text="to", text_color="#606060", font=("Ubuntu", 12)).grid(row=17, column=0, padx=(0, 0), sticky="n")
+            ctk.CTkLabel(scroll, text="Time", text_color="#606060", font=("Ubuntu", 12)).grid(row=10, column=0, sticky="w", padx=20)
+            ctk.CTkLabel(scroll, text="to", text_color="#606060", font=("Ubuntu", 12)).grid(row=11, column=0, padx=(0, 0), sticky="n")
             time_start = ctk.CTkOptionMenu(scroll, values=self.time_sched, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
                                          button_color="#ACACAC", button_hover_color="#DADADA", width=180,
                                          dropdown_fg_color=color1, dropdown_text_color="black")
-            time_start.grid(row=17, column=0, padx=20, pady=(0, 10), sticky="w")
+            time_start.grid(row=11, column=0, padx=20, pady=(0, 10), sticky="w")
                             # choose_color.bind("<Enter>", lambda e, b=choose_color: b.configure(height=25, width=25))
                 # choose_color.bind("<Leave>", lambda e, b=choose_color: b.configure(height=20, width=20))
             time_end = ctk.CTkOptionMenu(scroll, values=self.time_sched, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
                                          button_color="#ACACAC", button_hover_color="#DADADA", width=180,
                                          dropdown_fg_color=color1, dropdown_text_color="black")
-            time_end.grid(row=17, column=0, padx=20, pady=(0, 10), sticky="e")
+            time_end.grid(row=11, column=0, padx=20, pady=(0, 10), sticky="e")
             
             #Day
-            ctk.CTkLabel(scroll, text="Day", text_color="#606060", font=("Ubuntu", 12)).grid(row=18, column=0, sticky="w", padx=20)
-            ctk.CTkLabel(scroll, text="and", text_color="#606060", font=("Ubuntu", 12)).grid(row=19, column=0, padx=(0, 0), sticky="n")
+            ctk.CTkLabel(scroll, text="Day", text_color="#606060", font=("Ubuntu", 12)).grid(row=12, column=0, sticky="w", padx=20)
+            ctk.CTkLabel(scroll, text="and", text_color="#606060", font=("Ubuntu", 12)).grid(row=13, column=0, padx=(0, 0), sticky="n")
             day1 = ctk.CTkOptionMenu(scroll, values=self.weeks0, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
                                          button_color="#ACACAC", button_hover_color="#DADADA", width=180,
                                          dropdown_fg_color=color1, dropdown_text_color="black")
-            day1.grid(row=19, column=0, padx=20, pady=(0, 10), sticky="w")
+            day1.grid(row=13, column=0, padx=20, pady=(0, 10), sticky="w")
             
             day2 = ctk.CTkOptionMenu(scroll, values=self.weeks1, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
                                          button_color="#ACACAC", button_hover_color="#DADADA", width=180,
                                          dropdown_fg_color=color1, dropdown_text_color="black")
-            day2.grid(row=19, column=0, padx=20, pady=(0, 10), sticky="e")
+            day2.grid(row=13, column=0, padx=20, pady=(0, 10), sticky="e")
             
             #Room
-            ctk.CTkLabel(scroll, text="Room", text_color="#606060", font=("Ubuntu", 12)).grid(row=20, column=0, sticky="w", padx=20)  
+            ctk.CTkLabel(scroll, text="Room", text_color="#606060", font=("Ubuntu", 12)).grid(row=14, column=0, sticky="w", padx=20)  
             room = ctk.CTkEntry(scroll, placeholder_text="Add room", text_color="black", fg_color=color1, border_width=1, 
                                     border_color="#e6e6e6", font=("Arial", 15), width=200, height=45)
-            room.grid(row=21, column=0, padx=20, pady=(0, 10), sticky="w")
+            room.grid(row=15, column=0, padx=20, pady=(0, 10), sticky="w")
 
             #Units
-            ctk.CTkLabel(scroll, text="Units", text_color="#606060", font=("Ubuntu", 12)).grid(row=20, column=0, sticky="e", padx=(0, 150))  
+            ctk.CTkLabel(scroll, text="Units", text_color="#606060", font=("Ubuntu", 12)).grid(row=14, column=0, sticky="e", padx=(0, 150))  
             units = ctk.CTkOptionMenu(scroll, values=self.sub_units, fg_color="#f1f1f1", text_color="black", font=("Arial", 14),
                                          button_color="#ACACAC", button_hover_color="#DADADA", width=160,
                                          dropdown_fg_color=color1, dropdown_text_color="black")
-            units.grid(row=21, column=0, padx=20, pady=(0, 10), sticky="e")
+            units.grid(row=15, column=0, padx=20, pady=(0, 10), sticky="e")
             
             #Choose a color
-            ctk.CTkLabel(scroll, text="Choose any color for your Schedule", text_color="#606060", font=("Ubuntu", 12), anchor="n").grid(row=22, column=0, sticky="w", padx=20, pady=(10, 0))
+            ctk.CTkLabel(scroll, text="Choose any color for your Schedule", text_color="#606060", font=("Ubuntu", 12), anchor="n").grid(row=16, column=0, sticky="w", padx=20, pady=(10, 0))
 
             self.label_color = ctk.CTkLabel(scroll, text="", fg_color=color1, width=110, height=30, corner_radius=50)
-            self.label_color.grid(row=23, column=0, sticky="w", padx=30, pady=(100, 0))
+            self.label_color.grid(row=17, column=0, sticky="w", padx=30, pady=(100, 0))
             spacing_X = 30
             spacing_Y = 0
 
@@ -201,7 +202,7 @@ class ShowSchedulePage(ctk.CTkFrame):
 
                 choose_color = ctk.CTkButton(scroll, text="", height=20, width=20, cursor="hand2", fg_color=color, 
                                     hover_color=color, corner_radius=100, command=lambda c=color: self.selected_color(c))
-                choose_color.grid(row=23, column=0, padx=spacing_X, pady=(10, spacing_Y), sticky="w")
+                choose_color.grid(row=17, column=0, padx=spacing_X, pady=(10, spacing_Y), sticky="w")
                 spacing_X += 30
 
                 
@@ -211,8 +212,21 @@ class ShowSchedulePage(ctk.CTkFrame):
             
             save_schedule = ctk.CTkButton(scroll, text="Save", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
                                             fg_color="#2068C6", hover_color="#4C82CA", corner_radius=100, anchor="ew",
-                                            command=None)  
-            save_schedule.grid(row=24, column=0, padx=20, pady=(0, 15), sticky="e")
+                                            command=lambda: (
+                                                        self.create_schedule(),
+                                                        self.save_schedule(
+                                                            teacher_name.get(),                        
+                                                            [s_info.get() for s_info in sub_entries],                   
+                                                            time_start.get(),                      
+                                                            time_end.get(),                     
+                                                            day1.get(),                          
+                                                            day2.get(),
+                                                            room.get(),               
+                                                            units.get(),
+                                                            self.label_color.cget("fg_color")                  
+                                                            )
+                                                        ))  
+            save_schedule.grid(row=18, column=0, padx=20, pady=(0, 15), sticky="e")
             
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
@@ -235,8 +249,8 @@ class ShowSchedulePage(ctk.CTkFrame):
                          ).grid(row=1, column=i + 1, padx=50, pady=10)
             
             
-        for i in range(len(self.time)):
-            ctk.CTkLabel(widgetFrame, text=self.time[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black"
+        for i in range(len(self.time_sched)):
+            ctk.CTkLabel(widgetFrame, text=self.time_sched[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black"
                          ).grid(row=i + 2, column=0, pady=10)
         
         self.current_frame = self
