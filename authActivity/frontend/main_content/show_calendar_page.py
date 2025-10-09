@@ -1,27 +1,21 @@
 import tkinter as tk
 import customtkinter as ctk
-from datetime import datetime
+from datetime import datetime, timedelta
 import calendar
-
-
 from utils.resource_path import resource_path
+from authActivity.frontend.main_content.show_to_do_page import ShowToDoPage 
 
 class ShowCalendarPage(ctk.CTkFrame):
-    def __init__(self, master, backend):
+    def __init__(self, master, backend,show_to_do_page=None): 
         super().__init__(master, fg_color="#f0f0f0")
         self.current_frame = None
         self.backend = backend
-        
-         # initialize the current month and year
+        self.show_to_do_page = show_to_do_page
         now = datetime.now()
         self.current_year = now.year
         self.current_month = now.month
-        
         self.date_entry = ctk.CTkEntry(self)
         self.date_entry.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
-
-
-
         self.popup = None
         self.selected_date = None
         self.date_format = "%m/%d/%Y"
@@ -29,29 +23,20 @@ class ShowCalendarPage(ctk.CTkFrame):
         self.allow_change_month = True
         self.add_months = 0
         self.subtract_months = 0
-        
-        
-              
-# initializing ↑ ↑ ↑ ↑ ↑  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-        
+        self.borrowed_books = {}
+        self.active_popup = None
+
+    # ------------------------------
     def show_page(self, name):
         if name in "show_calendar":
             self.show_calendar()
-      
-    def clear_frame(self):
 
+    def clear_frame(self):
         for widget in self.winfo_children():
             widget.destroy()
         self.current_frame = None
-        
+
     def prev_month(self):
-        """
-        Navigate to the previous month in the calendar.
-
-        Updates the calendar display to show the previous month's days.
-        Adjusts the year if necessary.
-        """
-
         if self.current_month == 1:
             self.current_month = 12
             self.current_year -= 1
@@ -60,61 +45,116 @@ class ShowCalendarPage(ctk.CTkFrame):
         self.show_calendar()
 
     def next_month(self):
-        """
-        Navigate to the next month in the calendar.
-
-        Updates the calendar display to show the next month's days.
-        Adjusts the year if necessary.
-        """
-
         if self.current_month == 12:
             self.current_month = 1
             self.current_year += 1
         else:
             self.current_month += 1
         self.show_calendar()
-              
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-        
+
+    # ------------------------------
+
     def select_date(self, day):
-        # """
-        # Select a date from the calendar.
+        # remove existing popup
+        if self.active_popup:
+            for w in self.active_popup:
+                w.destroy()
+            self.active_popup = None
 
-        # Parameters:
-        # - day (int): The day of the month selected by the user.
-        
-        # Sets the selected date in the date entry field and closes the calendar popup.
-        # """
-
-        # self.selected_date = datetime(self.current_year, self.current_month, day)
-        # # Temporarily enable the entry to set the date
-        # self.date_entry.configure(state='normal')
-        # self.date_entry.delete(0, tk.END)
-        # self.date_entry.insert(0, self.selected_date.strftime(self.date_format))
-        # #Restore the disabled state if necessary
-        # if not self.allow_manual_input:
-        #     self.date_entry.configure(state='disabled')
-        # self.popup.destroy()
-        # self.popup = None
+        selected_date = datetime(self.current_year, self.current_month, day)
+        self.selected_date = selected_date
         print(day, "is selected!")
-              
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  
+
+        # Find button widget coordinates
+        btn_widget = self.day_buttons.get(day)
+        if not btn_widget:
+            return
+
+        # create frame above button
+        x = btn_widget.winfo_x()
+        y = btn_widget.winfo_y() - 40  # place above the day
+        parent = btn_widget.master
+
+        # Center Add Task button if Sunday
+        if selected_date.weekday() == 6:  # Sunday
+            add_task_x = x + btn_widget.winfo_width() // 2 - 40  # button width = 80
+        else:
+            add_task_x = x - 40  # default left offset
+
+        add_task_btn = ctk.CTkButton(
+            parent,text="Add Task", width=80,
+            height=25, fg_color="#5CA3FF",text_color="white", command=lambda: self.add_task(selected_date)
+        )
+        add_task_btn.place(x=add_task_x, y=y)
+
+        self.active_popup = [add_task_btn]
+
+        # Only show Borrowed Book button if NOT Sunday
+        if selected_date.weekday() != 6:
+            borrowed_btn = ctk.CTkButton(
+                parent,text="Borrowed Book",width=120,
+                height=25,fg_color="#007B83",text_color="white",command=lambda: self.borrow_book(selected_date)
+            )
+            borrowed_btn.place(x=x + 50, y=y)
+            self.active_popup.append(borrowed_btn)
+
+
+
+    # ------------------------------
+    def add_task(self, date):
+        print("Add Task clicked for", date)
+        if self.active_popup:
+            for w in self.active_popup:
+                w.destroy()
+            self.active_popup = None
+
+    def borrow_book(self, borrow_date):
+        """Mark date as borrowed and color return date teal"""
+        return_date = borrow_date + timedelta(days=3)
+
+
+        if return_date.weekday() == 6:
+            return_date += timedelta(days=1)
+
+        date_key = return_date.strftime("%Y-%m-%d")
+
+        self.borrowed_books[date_key] = {
+            "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
+            "returned": False,
+        }
+
+        print(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
+
+        # refresh calendar to color teal
+        self.show_calendar()
+
+        # close popup buttons
+        if self.active_popup:
+            for w in self.active_popup:
+                w.destroy()
+            self.active_popup = None
+
+    def mark_returned(self, date):
+        """Mark teal date as returned"""
+        date_key = date.strftime("%Y-%m-%d")
+        if date_key in self.borrowed_books:
+            self.borrowed_books[date_key]["returned"] = True
+            print(f"Book returned on {date.date()}")
+        self.show_calendar()
+
+    # ------------------------------
     def show_calendar(self):
         self.clear_frame()
         color1 = "#ffffff"
-   
         mainFrame = ctk.CTkFrame(self, fg_color="#f0f0f0")
         mainFrame.pack(fill="y", expand=True)
 
-        
-        if hasattr(self, 'calendar_frame'):
+        if hasattr(self, "calendar_frame"):
             self.calendar_frame.destroy()
 
         self.calendar_frame = ctk.CTkFrame(mainFrame, fg_color=color1)
         self.calendar_frame.pack(pady=20)
-        
-        # Add months
+
         if self.add_months < 0:
             raise ValueError("add_months cannot be negative")
         for i in range(self.add_months):
@@ -124,7 +164,6 @@ class ShowCalendarPage(ctk.CTkFrame):
             else:
                 self.current_month += 1
 
-        # Subtract months
         if self.subtract_months < 0:
             raise ValueError("subtract_months cannot be negative")
         for i in range(self.subtract_months):
@@ -133,33 +172,50 @@ class ShowCalendarPage(ctk.CTkFrame):
                 self.current_year -= 1
             else:
                 self.current_month -= 1
-                
-        # Month and Year Selector
-        month_label = ctk.CTkLabel(self.calendar_frame, text=f"{calendar.month_name[self.current_month].capitalize()} {self.current_year}", 
-                                   text_color="black", font=("Ubuntu", 30, "bold"))
+
+        month_label = ctk.CTkLabel(
+            self.calendar_frame,
+            text=f"{calendar.month_name[self.current_month].capitalize()} {self.current_year}",
+            text_color="black",
+            font=("Ubuntu", 30, "bold"),
+        )
         month_label.grid(row=0, column=1, columnspan=5, pady=(20, 30))
 
         if self.allow_change_month:
-            prev_month_button = ctk.CTkButton(self.calendar_frame, text="<", text_color="white", width=50, command=self.prev_month,
-                                              font=("Ubuntu", 40, "bold"), fg_color="#0047A3", hover_color="#5CA3FF")
+            prev_month_button = ctk.CTkButton(
+                self.calendar_frame,
+                text="<",
+                text_color="white",
+                width=50,
+                command=self.prev_month,
+                font=("Ubuntu", 40, "bold"),
+                fg_color="#0047A3",
+                hover_color="#5CA3FF",
+            )
             prev_month_button.grid(row=0, column=0)
 
-            next_month_button = ctk.CTkButton(self.calendar_frame, text=">", text_color="white", width=50, command=self.next_month, 
-                                              font=("Ubuntu", 40, "bold"), fg_color="#0047A3", hover_color="#5CA3FF")
+            next_month_button = ctk.CTkButton(self.calendar_frame,text=">",
+                text_color="white", width=50,command=self.next_month,
+                font=("Ubuntu", 40, "bold"), fg_color="#0047A3", hover_color="#5CA3FF",
+            )
             next_month_button.grid(row=0, column=6)
 
-            # Days of the week header
             days = [calendar.day_name[i][:3].capitalize() for i in range(7)]
             for i, day in enumerate(days):
-                text_color = "#950F23" if i == 6 else "black"  # Sunday is index 6
-                lbl = ctk.CTkLabel(self.calendar_frame,text=day,text_color=text_color,font=("Ubuntu", 20, "bold"))
+                text_color = "#950F23" if i == 6 else "black"
+                lbl = ctk.CTkLabel(
+                    self.calendar_frame,
+                    text=day,
+                    text_color=text_color,
+                    font=("Ubuntu", 20, "bold"),
+                )
                 lbl.grid(row=1, column=i, padx=70, pady=30)
 
-
-
-        # Days in month
+        # ------------------------------
         month_days = calendar.monthrange(self.current_year, self.current_month)[1]
         start_day = calendar.monthrange(self.current_year, self.current_month)[0]
+
+        self.day_buttons = {}
         day = 1
         for week in range(2, 8):
             for day_col in range(7):
@@ -171,14 +227,179 @@ class ShowCalendarPage(ctk.CTkFrame):
                     lbl.grid(row=week, column=day_col)
                 else:
                     text_color = "#950F23" if day_col == 6 else "black"
-                    btn = ctk.CTkButton(self.calendar_frame, text=str(day), width=100, height=80, command=lambda day=day: self.select_date(day),font=("Ubuntu", 20, "bold"),
-                        fg_color="transparent", text_color=text_color, hover_color="#E6F1FF")
+                    fg_color = "transparent"
+
+                    # determine if this date is teal (return date)
+                    date_key = datetime(self.current_year, self.current_month, day).strftime("%Y-%m-%d")
+                    if date_key in self.borrowed_books:
+                        if not self.borrowed_books[date_key]["returned"]:
+                            fg_color = "#00B5AD"  # teal
+                        else:
+                            fg_color = "transparent"
+
+                    btn = ctk.CTkButton(
+                        self.calendar_frame,text=str(day), width=100,
+                        height=80,command=lambda day=day: self.handle_day_click(day),font=("Ubuntu", 20, "bold"), 
+                        fg_color=fg_color,text_color=text_color,hover_color="#E6F1FF",)
                     btn.grid(row=week, column=day_col, pady=(0, 30))
+                    self.day_buttons[day] = btn
                     day += 1
 
         self.current_frame = self
         return self
 
-                 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   
+    # ------------------------------
+    def handle_day_click(self, day):
+        date_clicked = datetime(self.current_year, self.current_month, day)
+        date_key = date_clicked.strftime("%Y-%m-%d")
+
+        # Destroy old popups
+        if self.active_popup:
+            for w in self.active_popup:
+                w.destroy()
+            self.active_popup = None
+
+        btn_widget = self.day_buttons.get(day)
+        if not btn_widget:
+            return
+
+        x = btn_widget.winfo_x()
+        y = btn_widget.winfo_y() - 40
+        parent = btn_widget.master
+        self.active_popup = []
+
+        #if sunday no borrowed book button
+        if date_clicked.weekday() == 6:  # 6 = Sunday
+            add_task_btn = ctk.CTkButton(
+                parent,text="Add Task",width=80,
+                height=25,fg_color="#5CA3FF", text_color="white", command=lambda: self.add_task(date_clicked))
+        #center the button
+            add_task_btn.place(
+                x=x + (btn_widget.winfo_width() // 2) - 50, y=y)
+            self.active_popup.append(add_task_btn)
+            return
+
+        # task button left side
+        add_task_btn = ctk.CTkButton(
+            parent, text="Add Task", width=70,
+            height=25, fg_color="#5CA3FF", text_color="white", command=lambda: self.add_task(date_clicked),)
+        add_task_btn.place(x=x - 40, y=y)
+        self.active_popup.append(add_task_btn)
+
+        # --- If borrowed and not returned ---
+        if date_key in self.borrowed_books and not self.borrowed_books[date_key]["returned"]:
+            book_data = self.borrowed_books[date_key]
+            renew_count = book_data.get("renew_count", 0)
+
+    
+            return_btn = ctk.CTkButton(
+                parent, text="Returned Book", width=100, height=25,
+                fg_color="#009688", text_color="white", command=lambda: self.mark_returned(date_clicked),)
+            return_btn.place(x=x + 40, y=y)
+            self.active_popup.append(return_btn)
+
+            # Renew button max 2 times
+            if renew_count < 2:
+                renew_btn = ctk.CTkButton(
+                    parent, text=f"Renew Book[{renew_count}/2]", width=100,
+                    height=25, fg_color="#FF9800", text_color="white", command=lambda: self.renew_book(date_clicked),)
+                renew_btn.place(x=x + 150, y=y)
+                self.active_popup.append(renew_btn)
+
+        else:
+            # Normal day → show Borrow Book button
+            borrowed_btn = ctk.CTkButton(
+                parent,text="Borrowed Book", width=100, height=25,
+                fg_color="#009688", text_color="white",command=lambda: self.borrow_book(date_clicked)
+            )
+            borrowed_btn.place(x=x + 40, y=y)
+            self.active_popup.append(borrowed_btn)
+
+    def renew_book(self, current_return_date):
+
+        date_key = current_return_date.strftime("%Y-%m-%d")
+        if date_key not in self.borrowed_books:
+            print("No borrowed record found for this date.")
+            return
+
+        book_data = self.borrowed_books[date_key]
+        renew_count = book_data.get("renew_count", 0)
+
+
+        if renew_count >= 2:
+
+            return
+
+        # Calculate new return date (+3 days)
+        new_return_date = current_return_date + timedelta(days=3)
+        if new_return_date.weekday() == 6:  # skip Sunday
+            new_return_date += timedelta(days=1)
+
+        new_key = new_return_date.strftime("%Y-%m-%d")
+
+        # Create new record for renewed return date
+        self.borrowed_books[new_key] = {
+            "borrowed_date": book_data["borrowed_date"],
+            "returned": False,
+            "renew_count": renew_count + 1,
+        }
+
+        # Remove old date (so teal/orange disappears)
+        del self.borrowed_books[date_key]
+
+        print(f"Book renewed! New return date: {new_return_date.date()} (Renewal #{renew_count + 1})")
+
+        # Refresh the calendar to update colors and buttons
+        self.show_calendar()
+
+        # Close popup buttons
+        if self.active_popup:
+            for w in self.active_popup:
+                w.destroy()
+            self.active_popup = None
+
+
+        # Remove the old return date from the calendar (so teal disappears)
+        del self.borrowed_books[date_key]
+
+        print(f"Book renewed! New return date: {new_return_date.date()} (Renewal #{renew_count + 1})")
+
+        # Refresh calendar UI
+        self.show_calendar()
+
+        # Close popup buttons
+        if self.active_popup:
+            for w in self.active_popup:
+                w.destroy()
+            self.active_popup = None
+
+    # def borrow_book(self, borrow_date):
+
+    #     for record in self.borrowed_books.values():
+    #         if not record["returned"]:
+    #             ctk.CTkMessagebox(
+    #                 title="Notice",
+    #                 message="You must return your current book before borrowing another.",
+    #                 icon="warning"
+    #             )
+    #             return
+    #     return_date = borrow_date + timedelta(days=3)
+    #     if return_date.weekday() == 6:
+    #         return_date += timedelta(days=1)
+
+    #     date_key = return_date.strftime("%Y-%m-%d")
+
+    #     self.borrowed_books[date_key] = {
+    #         "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
+    #         "returned": False,
+    #     }
+
+    #     print(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
+
+    #     self.show_calendar()
+
+    #     if self.active_popup:
+    #         for w in self.active_popup:
+    #             w.destroy()
+    #         self.active_popup = None
+

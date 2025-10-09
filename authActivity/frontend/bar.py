@@ -17,7 +17,7 @@ from authActivity.frontend.main_content.show_calendar_page import ShowCalendarPa
 
 
 class Bar(tk.Frame):
-    def __init__(self, master, backend, on_logout):
+    def __init__(self, master, backend, on_logout,):
         super().__init__(master, bg="#f5f5f5")
         self.current_frame = None
         self.on_logout = on_logout
@@ -123,26 +123,82 @@ class Bar(tk.Frame):
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
     def on_settings(self):
-        # Toggle settings frame visibility
+        # If settings frame already visible → hide it
         if hasattr(self, "settings_visible") and self.settings_visible:
-            self.settingsFrame.place_forget()  # hide
+            if hasattr(self, "settingsFrame"):
+                self.settingsFrame.place_forget()
             self.settings_visible = False
-        else:
-            
-            self.settings_visible = True
-            
-            logout_icon = Image.open(resource_path("assets/images/sidebar_icons/logout.png"))
-            logout = ctk.CTkImage(light_image=logout_icon, dark_image=logout_icon, size=(20,20)) 
-            
-            # Create the small settings frame on top of others
-            self.settingsFrame = ctk.CTkFrame(self.backFrame, fg_color="#ffffff", bg_color="#ffffff")
-            self.settingsFrame.place(relx=0.011, rely=0.88, anchor="nw")
-
-            # Add logout button inside the small frame
-            ctk.CTkButton(self.settingsFrame, image=logout,text="    Logout", text_color="black", fg_color="#f5f5f5", border_width=1, corner_radius=10,
-                          font=("Ubuntu", 12, "bold"), anchor="w", cursor="hand2",
-                        hover_color="#E7E7E7", width=180, height=40, command=self.handle_logout).pack(padx=2, pady=5)
+            return
         
+        # Otherwise show it
+        self.settings_visible = True
+
+        # Load icons safely
+        try:
+            logout_icon = Image.open(resource_path("assets/images/sidebar_icons/logout.png"))
+            logout = ctk.CTkImage(light_image=logout_icon, dark_image=logout_icon, size=(20,20))
+
+            settings_icon = Image.open(resource_path("assets/images/sidebar_icons/settings.png"))
+            settings_img = ctk.CTkImage(light_image=settings_icon, dark_image=settings_icon, size=(20,20))
+        except Exception as e:
+            print("⚠️ Icon load error:", e)
+            logout = None
+            settings_img = None
+
+        # Create small white settings box (make sure it's visible)
+        self.settingsFrame = ctk.CTkFrame(self.backFrame, fg_color="#ffffff", bg_color="#ffffff", corner_radius=12)
+        self.settingsFrame.place(relx=0.011, rely=0.83, anchor="nw")
+
+        # Change Password button
+        ctk.CTkButton(
+            self.settingsFrame,
+            image=settings_img,
+            text="    Change Password",
+            text_color="black",
+            fg_color="#f5f5f5",
+            border_width=1,
+            corner_radius=10,
+            font=("Ubuntu", 12, "bold"),
+            anchor="w",
+            cursor="hand2",
+            hover_color="#E7E7E7",
+            width=180,
+            height=40,
+            command=self.open_change_password_window
+        ).pack(padx=2, pady=(6,4))
+
+        # Logout button
+        ctk.CTkButton(
+            self.settingsFrame,
+            image=logout,
+            text="    Logout",
+            text_color="black",
+            fg_color="#f5f5f5",
+            border_width=1,
+            corner_radius=10,
+            font=("Ubuntu", 12, "bold"),
+            anchor="w",
+            cursor="hand2",
+            hover_color="#E7E7E7",
+            width=180,
+            height=40,
+            command=self.handle_logout
+        ).pack(padx=2, pady=(4,8))
+
+
+    def open_change_password_window(self):
+        # change_pw_window = ctk.CTkToplevel(self)
+        # change_pw_window.title("Change Password")
+        # change_pw_window.geometry("300x200")
+        # change_pw_window.grab_set()  # prevent clicking background
+
+        # ctk.CTkLabel(change_pw_window, text="Enter New Password:").pack(pady=10)
+        # new_pw_entry = ctk.CTkEntry(change_pw_window, show="*")
+        # new_pw_entry.pack(pady=5)
+
+        # ctk.CTkButton(change_pw_window, text="Save", command=lambda: print("Password changed")).pack(pady=10)
+        pass
+
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
          
     def bar_topFrame(self):
@@ -165,7 +221,7 @@ class Bar(tk.Frame):
         
         #display page content name
         self.header_title = ctk.CTkLabel(self.topbarFrame, text="|  Dashboard", text_color="black", font=("Ubuntu", 20, "bold"))
-        self.header_title.grid(row=0, column=2, padx=20)
+        self.header_title.grid(row=0, column=2, padx=13)
         
         
         #pencil image
