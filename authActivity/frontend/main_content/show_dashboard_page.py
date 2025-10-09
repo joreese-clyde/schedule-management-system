@@ -64,16 +64,26 @@ class ShowDashboardPage(ctk.CTkFrame):
             anchor="w"
         )
         name_label.grid(row=0, column=1, sticky="s", pady=(20, 70), padx=10)
+       
 
-        # ======== Dashboard Notification Boxes Section ======== #
+        # self.full_name = tk.IntVar(value=0)  
+        # full_name = ctk.CTkLabel(
+        #     profileFrame,
+        #     text=f"ngalan full name",
+        #     text_color="black",
+        #     font=("Times New Roman", 22, "bold"),
+        #     anchor="e"
+        # )
+        # full_name.grid(row=10, column=0, sticky="e", padx=10, pady=(0, 0))
+
+
+          # ======== Dashboard Notification Boxes Section ======== #
         boxes_frame = ctk.CTkFrame(mainFrame, fg_color=main_color)
         boxes_frame.pack(fill="both", expand=True, padx=40, pady=(10, 30))
 
-        # Configure 2x2 layout
         boxes_frame.grid_columnconfigure((0, 1), weight=1)
         boxes_frame.grid_rowconfigure((0, 1), weight=1)
 
-        # Box color
         box_color = "#f5f5f5"
 
         # --- Variables for dynamic messages ---
@@ -82,8 +92,11 @@ class ShowDashboardPage(ctk.CTkFrame):
         self.notice = tk.StringVar(value="You have new notices: 0")
         self.announcement = tk.StringVar(value="You have announcements: 0")
 
+      
+        self.books_borrowed = tk.IntVar(value=0)
+
         # Function to create box with text message
-        def create_box(parent, row, col, title, variable):
+        def create_box(parent, row, col, title, variable, include_books=False):
             frame = ctk.CTkFrame(parent, fg_color=box_color, corner_radius=20)
             frame.grid(row=row, column=col, padx=30, pady=30, sticky="nsew")
 
@@ -93,13 +106,39 @@ class ShowDashboardPage(ctk.CTkFrame):
 
             # Notification message
             message_label = ctk.CTkLabel(frame, textvariable=variable, text_color="#1E90FF", font=("Ubuntu", 20))
-            message_label.pack(pady=(10, 20))
+            message_label.pack(pady=(10, 10))
+
+            # ✅ Books Borrowed under Pending Task only
+            if include_books:
+                self.books_label = ctk.CTkLabel(
+                    frame,
+                    text=f"Books Borrowed: {self.books_borrowed.get()}",
+                    text_color="black",
+                    font=("Ubuntu", 18)
+                )
+                self.books_label.pack(pady=(0, 20))
 
             return frame
 
         # --- Create four dashboard boxes ---
-        box1 = create_box(boxes_frame, 0, 0, "Pending Task", self.pending_task)
+        box1 = create_box(boxes_frame, 0, 0, "Pending Task", self.pending_task, include_books=True)
         box2 = create_box(boxes_frame, 0, 1, "Accomplishment", self.accomplishment)
         box3 = create_box(boxes_frame, 1, 0, "Notice", self.notice)
         box4 = create_box(boxes_frame, 1, 1, "Announcement", self.announcement)
 
+        # ✅ Function to update books borrowed and announcement dynamically
+        def update_books_borrowed(new_value):
+            self.books_borrowed.set(new_value)
+            self.books_label.configure(text=f"Books Borrowed: {self.books_borrowed.get()}")
+
+            # When borrowed books > 20 → update announcement
+            if self.books_borrowed.get() > 20:
+                self.announcement.set("You are done in books!")
+            else:
+                self.announcement.set("You have announcements: 0")
+
+
+        update_books_borrowed(5)    # Initial value for testing
+        update_books_borrowed(25)   # Test value to trigger announcement change
+
+     

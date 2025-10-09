@@ -53,7 +53,11 @@ class ShowToDoPage(ctk.CTkFrame):
                      
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-    def create_task(self, mode, tasks=None):
+    def create_task(self, mode="create", tasks=None):
+        print(f"Creating task for {date.strftime('%Y-%m-%d')}")
+        if date:
+            # You can auto-fill the date in an input field or task list
+            self.add_task_to_list(f"Task for {date.strftime('%B %d, %Y')}")
         color1 = "#ffffff"
         color2 = "#f0f0f0"
         if hasattr(self, "create_task_visible") and self.create_task_visible:
@@ -194,6 +198,20 @@ class ShowToDoPage(ctk.CTkFrame):
                                                 task_id
                                                 )
                                             ))
+   # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    def add_task(self, date):
+        print("Add Task clicked for", date)
+        if self.active_popup:
+            for w in self.active_popup:
+                w.destroy()
+            self.active_popup = None
+
+        if self.show_to_do_page:
+            self.show_to_do_page.tkraise()  # bring to-do page to front
+            self.show_to_do_page.create_task(mode="create", date=date)
+        else:
+            print("show_to_do_page is not connected.")
+
                  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
