@@ -3,14 +3,15 @@ import customtkinter as ctk
 from datetime import datetime, timedelta
 import calendar
 from utils.resource_path import resource_path
-
+from authActivity.frontend.main_content.show_to_do_page import ShowToDoPage 
 
 class ShowCalendarPage(ctk.CTkFrame):
-    def __init__(self, master, backend, show_to_do_page=None):  # Add show_to_do_page param
+    def __init__(self, master, backend,show_to_do_page=None): 
         super().__init__(master, fg_color="#f0f0f0")
         self.current_frame = None
         self.backend = backend
-        self.show_to_do_page = show_to_do_page  # Store reference
+        self.show_to_do_page = show_to_do_page
+
 
         now = datetime.now()
         self.current_year = now.year
@@ -82,6 +83,12 @@ class ShowCalendarPage(ctk.CTkFrame):
         y = btn_widget.winfo_y() - 40  # place above the day
         parent = btn_widget.master
 
+        # Center Add Task button if Sunday
+        if selected_date.weekday() == 6:  # Sunday
+            add_task_x = x + btn_widget.winfo_width() // 2 - 40  # button width = 80
+        else:
+            add_task_x = x - 40  # default left offset
+
         add_task_btn = ctk.CTkButton(
             parent,
             text="Add Task",
@@ -91,20 +98,25 @@ class ShowCalendarPage(ctk.CTkFrame):
             text_color="white",
             command=lambda: self.add_task(selected_date)
         )
-        add_task_btn.place(x=x - 40, y=y)
+        add_task_btn.place(x=add_task_x, y=y)
 
-        borrowed_btn = ctk.CTkButton(
-            parent,
-            text="Borrowed Book",
-            width=120,
-            height=25,
-            fg_color="#007B83",
-            text_color="white",
-            command=lambda: self.borrow_book(selected_date)
-        )
-        borrowed_btn.place(x=x + 50, y=y)
+        self.active_popup = [add_task_btn]
 
-        self.active_popup = [add_task_btn, borrowed_btn]
+        # Only show Borrowed Book button if NOT Sunday
+        if selected_date.weekday() != 6:
+            borrowed_btn = ctk.CTkButton(
+                parent,
+                text="Borrowed Book",
+                width=120,
+                height=25,
+                fg_color="#007B83",
+                text_color="white",
+                command=lambda: self.borrow_book(selected_date)
+            )
+            borrowed_btn.place(x=x + 50, y=y)
+            self.active_popup.append(borrowed_btn)
+
+
 
     # ------------------------------
     def add_task(self, date):
@@ -125,7 +137,7 @@ class ShowCalendarPage(ctk.CTkFrame):
         """Mark date as borrowed and color return date teal"""
         return_date = borrow_date + timedelta(days=3)
 
-        # 🟢 If the return date is Sunday (weekday() == 6), move to Monday (+1 day)
+
         if return_date.weekday() == 6:
             return_date += timedelta(days=1)
 
