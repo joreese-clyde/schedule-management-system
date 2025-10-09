@@ -10,20 +10,29 @@ class ShowCalendarPage(ctk.CTkFrame):
         super().__init__(master, fg_color="#f0f0f0")
         self.current_frame = None
         self.backend = backend
+        
         self.show_to_do_page = show_to_do_page
         now = datetime.now()
+        
         self.current_year = now.year
         self.current_month = now.month
+        
         self.date_entry = ctk.CTkEntry(self)
         self.date_entry.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
+        
         self.popup = None
+        
         self.selected_date = None
         self.date_format = "%m/%d/%Y"
+        
         self.allow_manual_input = True
         self.allow_change_month = True
+        
         self.add_months = 0
         self.subtract_months = 0
+        
         self.borrowed_books = {}
+        
         self.active_popup = None
 
     # ------------------------------

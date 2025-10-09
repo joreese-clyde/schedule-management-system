@@ -11,16 +11,9 @@ class ShowSchedulePage(ctk.CTkFrame):
         self.current_frame = None
         self.backend = backend
         
-        self.weeks = [
-            "Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" ,"Sunday",  
-        ]
-        self.weeks0 = [
-            "Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" ,  
-        ]
-        
-        self.weeks1 = [
-            "Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" , "None (once a week)" 
-        ]
+        self.weeks = ["Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" ,"Sunday",  ]
+        self.weeks0 = ["Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday"  ]
+        self.weeks1 = ["Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" , "None (once a week)" ]
         
         # self.time = [
         #     "07:30 AM - 08:00 AM", "08:00 AM - 08:30 AM", "08:30 AM - 09:00 AM", "09:00 AM - 09:30 AM", "09:30 AM - 10:00 AM",
@@ -82,6 +75,7 @@ class ShowSchedulePage(ctk.CTkFrame):
                 subject_section = s_info
 
         self.backend.save_user_schedule(teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color)
+        self.show_schedule()
         
         
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -242,15 +236,50 @@ class ShowSchedulePage(ctk.CTkFrame):
         widgetFrame = ctk.CTkFrame(scrollFrame, fg_color=color1,)
         widgetFrame.pack()
         
-        ctk.CTkLabel(widgetFrame, text="Time", text_color="black", font=("Calibri", 15, "bold")).grid(row=1, column=0, padx=50, pady=10)
-        
-        for i in range(len(self.weeks)):
+        ctk.CTkLabel(widgetFrame, text="Time", text_color="black", font=("Calibri", 15, "bold")).grid(row=0, column=0, padx=50, pady=0)
+        line_color = "#C0C0C0"  # light gray
+
+        for i in range(len(self.weeks)):  
+            ctk.CTkFrame(widgetFrame, width=1, height=1700, fg_color=line_color, border_width=1).grid(row=0, column=i, rowspan=len(self.time_sched) + 1, sticky="e")
+            
             ctk.CTkLabel(widgetFrame, text=self.weeks[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black", 
-                         ).grid(row=1, column=i + 1, padx=50, pady=10)
+                         ).grid(row=0, column=i + 1, padx=50, pady=0)
             
             
         for i in range(len(self.time_sched)):
+            ctk.CTkFrame(widgetFrame, height=1, width=1300, fg_color=line_color, border_width=1).grid(row=i, column=0, columnspan=len(self.weeks) + 1, sticky="s")
             ctk.CTkLabel(widgetFrame, text=self.time_sched[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black"
-                         ).grid(row=i + 2, column=0, pady=10)
+                         ).grid(row=i+1, column=0, pady=0)
+        subject_data = self.backend.accounts[self.backend.current_user]["subject_info"]
+        #check
+
+        for sub_data in subject_data:
+            sub = subject_data[sub_data]
+             
+            #setting placement
+            rw = int(sub['row'])
+            cl_A = int(sub['columnA'])
+            cl_B = sub['columnB']
+            rwspan = int(sub['rowspan'])
+            height = int(sub['height'])
+            
+            subject = ctk.CTkButton(widgetFrame, text=f"{sub['subject_name']}\n{sub['section']}\n{sub['room']}", font=("Calibri", 15, "bold"), 
+                                    fg_color=sub['sched_color'], text_color="black",
+                                            border_width=0, border_color="#E0B0FF", width=150, height=height)
+            subject.grid(row=rw, column=cl_A, rowspan=rwspan)
+            
+            if cl_B is None:
+                pass
+            else:
+                cl = int(cl_B)
+                subject = ctk.CTkButton(widgetFrame, text=f"{sub['subject_name']}\n{sub['section']}\n{sub['room']}", font=("Calibri", 15, "bold"), 
+                                        fg_color=sub['sched_color'], text_color="black",
+                                            border_width=2, border_color="#E0B0FF", width=150,height=height)
+                subject.grid(row=rw, column=cl, rowspan=rwspan)
+                
+        
+        # display_sched = ctk.CTkButton(widgetFrame, text="Logic Design\nCCS044\nNet Lab", font=("Calibri", 15, "bold"), fg_color="#E0B0FF", text_color="black",
+        #                               border_width=2, border_color="#E0B0FF", height=80)
+        # display_sched.grid(row=6, column=1, rowspan=2)
         
         self.current_frame = self

@@ -28,11 +28,16 @@ class UserAccount:
                         'section': '321',
                         'time_start': '07:30 AM',
                         'time_end': '09:00 AM',
-                        'day1': 'Monday',
-                        'day2': 'Tuesday',
-                        'room': 'CC#',
+                        'day1': 'Tuesday',
+                        'day2': 'Wednesday',
+                        'room': 'CC3',
                         'units': '3',
-                        'sched_color': '#E0B0FF'
+                        'sched_color': '#E0B0FF',
+                        "row": '6',
+                        "columnA": '1',
+                        "columnB": '2',
+                        "rowspan": '2',
+                        "height": '130'
                     }
                 },
                 'schedule': [],
@@ -169,25 +174,77 @@ class UserAccount:
         
     def save_user_schedule(self, teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color):
         
+        weeks = ["Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" , "None (once a week)"]
+
+        time_sched = [
+            "07:30 AM", "08:00 AM", "08:30 AM", "09:00 AM", "09:30 AM",
+            "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM",
+            "12:30 PM", "01:00 PM", "01:30 PM", "02:00 PM", "02:30 PM",
+            "03:00 PM", "03:30 PM", "04:00 PM", "04:30 PM", "05:00 PM",
+            "05:30 PM", "06:00 PM", "06:30 PM", "07:00 PM", "07:30 PM"
+        ]
+        
+        #Conversion for get the value of rows, column, and rowspan
+        if time_start and time_end in time_sched and day1 and day2 in weeks:
+            #To get row
+            index_time1 = time_sched.index(time_start)
+            index_time2 = time_sched.index(time_end)
+            if index_time2 > index_time1:
+                rw = index_time1 + 1
+                print("row", rw)
+                
+                #To get column
+                index_day1 = weeks.index(day1)
+                index_day2 = weeks.index(day2)
+                cl_a = index_day1 + 1
+                cl_b = index_day2 + 1
+                if index_day2 == 6 or index_day1 == index_day2:
+                    index_day2 = None
+                    cl_b = None
+
+                print("column", cl_a,"and column", cl_b)
+        
+                #To get rowspan
+                rowspan = index_time2 - index_time1
+                rspan = rowspan + 1
+                
+                print("rowspan", rspan)
+                
+
+                height = rspan * 65
+
+                print("height", height)
+                sub_num = len(self.accounts[self.current_user]["subject_info"])
+                sub_id = f"subject_{sub_num}"
+                
+                
+                sub_data = {
+                    "teacher_name": teacher_name,
+                    "subject_name": subject_name,
+                    "subject_code": subject_code,
+                    "section": subject_section,
+                    "time_start": time_start,
+                    "time_end": time_end,
+                    "day1": day1,
+                    "day2": day2,
+                    "room": units,
+                    "units": room,
+                    "sched_color": color,
+                    "row": rw,
+                    "columnA": cl_a,
+                    "columnB": cl_b,
+                    "rowspan": rspan,
+                    "height": height
+                }
+                self.accounts[self.current_user]["subject_info"][sub_id] = sub_data
+                #check
+                #print(self.accounts)
+            elif index_time2 == index_time1:
+                print("Invalid timetable. Please check for any mistakes.")
+            elif index_time2 < index_time1:
+                print("Invalid timetable. Please check for any mistakes.")
+        else:
+            print("Invalid timetable. Please check for any mistakes.")
+        
+        
  
-        sub_num = len(self.accounts[self.current_user]["subject_info"])
-        sub_id = f"subject_{sub_num}"
-        
-        sub_data = {
-            "teacher_name": teacher_name,
-            "subject_name": subject_name,
-            "subject_code": subject_code,
-            "section": subject_section,
-            "time_start": time_start,
-            "time_end": time_end,
-            "day1": day1,
-            "day2": day2,
-            "room": units,
-            "units": room,
-            "sched_color": color
-                    
-        }
-        
-        self.accounts[self.current_user]["subject_info"][sub_id] = sub_data
-        #check
-        print(self.accounts)

@@ -11,16 +11,9 @@ class ShowSchedulePage(ctk.CTkFrame):
         self.current_frame = None
         self.backend = backend
         
-        self.weeks = [
-            "Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" ,"Sunday",  
-        ]
-        self.weeks0 = [
-            "Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" ,  
-        ]
-        
-        self.weeks1 = [
-            "Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" , "None (once a week)" 
-        ]
+        self.weeks = ["Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" ,"Sunday",  ]
+        self.weeks0 = ["Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday"  ]
+        self.weeks1 = ["Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" , "None (once a week)" ]
         
         # self.time = [
         #     "07:30 AM - 08:00 AM", "08:00 AM - 08:30 AM", "08:30 AM - 09:00 AM", "09:00 AM - 09:30 AM", "09:30 AM - 10:00 AM",
@@ -266,15 +259,24 @@ class ShowSchedulePage(ctk.CTkFrame):
         widgetFrame = ctk.CTkFrame(scrollFrame, fg_color=color1,)
         widgetFrame.pack()
         
-        ctk.CTkLabel(widgetFrame, text="Time", text_color="black", font=("Calibri", 15, "bold")).grid(row=1, column=0, padx=50, pady=10)
+        ctk.CTkLabel(widgetFrame, text="Time", text_color="black", font=("Calibri", 15, "bold")).grid(row=0, column=0, padx=50, pady=10)
         
         for i in range(len(self.weeks)):
             ctk.CTkLabel(widgetFrame, text=self.weeks[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black", 
                          ).grid(row=1, column=i + 1, padx=50, pady=10)
             
-            
         for i in range(len(self.time_sched)):
             ctk.CTkLabel(widgetFrame, text=self.time_sched[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black"
                          ).grid(row=i + 2, column=0, pady=10)
+            
+        display_sched = ctk.CTkLabel(widgetFrame, text="HAHA", font=("Calibri", 15, "bold"), fg_color="black", text_color="black")
+        display_sched.grid(row=1, column=1)
+            
+            
+        
+        
+        
+        
+        
         
         self.current_frame = self
