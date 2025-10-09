@@ -48,7 +48,8 @@ class Bar(tk.Frame):
         self.show_dashboard_page = ShowDashboardPage(self.contentFrame, backend=backend)
         self.show_schedule_page = ShowSchedulePage(self.contentFrame, backend=backend)
         self.show_to_do_page = ShowToDoPage(self.contentFrame, backend=backend)
-        self.show_calendar_page = ShowCalendarPage(self.contentFrame, backend=backend)
+        self.show_calendar_page = ShowCalendarPage(self.contentFrame,backend=backend,show_notification=self.show_notification)
+
         
         self.active_page = self.show_dashboard_page
         self.active_page.pack(fill="both", expand=True)
@@ -349,4 +350,67 @@ class Bar(tk.Frame):
             self.notification_visible = True
             
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    
+    def show_notification(self, message):
+        # --- Make sure the notification panel exists ---
+        if not hasattr(self, "notificationFrame") or self.notificationFrame is None:
+            # Create the frame if it's not yet created
+            self.notificationFrame = ctk.CTkFrame(
+                self.backFrame,
+                fg_color="#E7E7E7",
+                bg_color="#ffffff",
+                corner_radius=10,
+                border_color="#8B8989",
+                border_width=1,
+            )
+
+            ctk.CTkLabel(
+                self.notificationFrame,
+                text="Notifications",
+                text_color="black",
+                font=("Ubuntu", 15, "bold"),
+                width=350,
+                anchor="w"
+            ).pack(padx=(20, 5), pady=5)
+
+            # Scrollable frame for notifications
+            self.notification_scrl = ctk.CTkScrollableFrame(
+                self.notificationFrame,
+                fg_color="#E7E7E7",
+                width=346,
+                height=400
+            )
+            self.notification_scrl.pack(side="top", expand=True)
+
+            self.notificationFrame.place(relx=1.0, rely=0.0, anchor="ne", y=55, x=-20)
+            self.notification_visible = True
+
+        # --- If notification scroll frame doesn’t exist, create it ---
+        if not hasattr(self, "notification_scrl"):
+            self.notification_scrl = ctk.CTkScrollableFrame(
+                self.notificationFrame, fg_color="#E7E7E7", width=346, height=400
+            )
+            self.notification_scrl.pack(side="top", expand=True)
+
+        # --- Remove "No Notifications" placeholder if it exists ---
+        for child in self.notification_scrl.winfo_children():
+            if isinstance(child, ctk.CTkLabel) and child.cget("text") == "No Notifications":
+                child.destroy()
+
+        # --- Add the actual message ---
+        notif_label = ctk.CTkLabel(
+            self.notification_scrl,
+            text=message,
+            fg_color="#FFFFFF",
+            text_color="#000000",
+            corner_radius=6,
+            wraplength=300,
+            justify="left",
+            anchor="w"
+        )
+        notif_label.pack(pady=5, padx=10, fill="x")
+
+        # --- Auto-show the notification panel if hidden ---
+        if not getattr(self, "notification_visible", False):
+            self.notificationFrame.place(relx=1.0, rely=0.0, anchor="ne", y=55, x=-20)
+            self.notification_visible = True
+

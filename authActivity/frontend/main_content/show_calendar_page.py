@@ -5,8 +5,11 @@ import calendar
 from utils.resource_path import resource_path
 from authActivity.frontend.main_content.show_to_do_page import ShowToDoPage 
 
+
+
 class ShowCalendarPage(ctk.CTkFrame):
-    def __init__(self, master, backend,show_to_do_page=None): 
+    
+    def __init__(self, master, backend,show_to_do_page=None, show_notification=None): 
         super().__init__(master, fg_color="#f0f0f0")
         self.current_frame = None
         self.backend = backend
@@ -25,7 +28,7 @@ class ShowCalendarPage(ctk.CTkFrame):
         self.subtract_months = 0
         self.borrowed_books = {}
         self.active_popup = None
-
+        self.show_notification = show_notification  
     # ------------------------------
     def show_page(self, name):
         if name in "show_calendar":
@@ -109,10 +112,7 @@ class ShowCalendarPage(ctk.CTkFrame):
             self.active_popup = None
 
     def borrow_book(self, borrow_date):
-        """Mark date as borrowed and color return date teal"""
         return_date = borrow_date + timedelta(days=3)
-
-
         if return_date.weekday() == 6:
             return_date += timedelta(days=1)
 
@@ -123,24 +123,37 @@ class ShowCalendarPage(ctk.CTkFrame):
             "returned": False,
         }
 
-        print(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
+        # ✅ show message in bar.py instead of print
+        if self.show_notification:
+            self.show_notification(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
 
-        # refresh calendar to color teal
         self.show_calendar()
-
-        # close popup buttons
         if self.active_popup:
             for w in self.active_popup:
                 w.destroy()
             self.active_popup = None
 
-    def mark_returned(self, date):
-        """Mark teal date as returned"""
-        date_key = date.strftime("%Y-%m-%d")
-        if date_key in self.borrowed_books:
-            self.borrowed_books[date_key]["returned"] = True
-            print(f"Book returned on {date.date()}")
+    def borrow_book(self, borrow_date):
+        return_date = borrow_date + timedelta(days=3)
+        if return_date.weekday() == 6:
+            return_date += timedelta(days=1)
+
+        date_key = return_date.strftime("%Y-%m-%d")
+
+        self.borrowed_books[date_key] = {
+            "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
+            "returned": False,
+        }
+
+        # ✅ show message in bar.py instead of print
+        if self.show_notification:
+            self.show_notification(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
+
         self.show_calendar()
+        if self.active_popup:
+            for w in self.active_popup:
+                w.destroy()
+        self.active_popup = None
 
     # ------------------------------
     def show_calendar(self):
@@ -316,90 +329,102 @@ class ShowCalendarPage(ctk.CTkFrame):
             self.active_popup.append(borrowed_btn)
 
     def renew_book(self, current_return_date):
-
         date_key = current_return_date.strftime("%Y-%m-%d")
         if date_key not in self.borrowed_books:
-            print("No borrowed record found for this date.")
+            if self.show_notification:
+                self.show_notification(" No borrowed record found for this date.")
             return
 
         book_data = self.borrowed_books[date_key]
         renew_count = book_data.get("renew_count", 0)
 
-
         if renew_count >= 2:
-
+            if self.show_notification:
+                self.show_notification(" Maximum renewals reached (2).")
             return
 
-        # Calculate new return date (+3 days)
         new_return_date = current_return_date + timedelta(days=3)
-        if new_return_date.weekday() == 6:  # skip Sunday
+        if new_return_date.weekday() == 6:
             new_return_date += timedelta(days=1)
 
         new_key = new_return_date.strftime("%Y-%m-%d")
-
-        # Create new record for renewed return date
         self.borrowed_books[new_key] = {
             "borrowed_date": book_data["borrowed_date"],
             "returned": False,
             "renew_count": renew_count + 1,
         }
-
-        # Remove old date (so teal/orange disappears)
         del self.borrowed_books[date_key]
 
-        print(f"Book renewed! New return date: {new_return_date.date()} (Renewal #{renew_count + 1})")
+        # show message in notification bar
+        if self.show_notification:
+            self.show_notification(f"Book renewed! New return date: {new_return_date.date()} (Renewal #{renew_count + 1})")
 
-        # Refresh the calendar to update colors and buttons
+        self.show_calendar()
+        if self.active_popup:
+            for w in self.active_popup:
+                w.destroy()
+            self.active_popup = None
+    
+    def mark_returned(self, date_clicked):
+        """Mark book as returned and show notification"""
+        date_key = date_clicked.strftime("%Y-%m-%d")
+
+        # Check if that date is a borrowed book
+        if date_key not in self.borrowed_books:
+            if self.show_notification:
+                self.show_notification("No borrowed record found for this date.")
+            return
+
+        # Mark as returned
+        self.borrowed_books[date_key]["returned"] = True
+
+        # Send notification to bar.py
+        if self.show_notification:
+            self.show_notification(f"Book returned on {date_clicked.date()} — Very Good!")
+
+        # Refresh UI so teal color disappears
         self.show_calendar()
 
-        # Close popup buttons
+        # Destroy popup buttons (return / renew)
         if self.active_popup:
             for w in self.active_popup:
                 w.destroy()
             self.active_popup = None
 
 
-        # Remove the old return date from the calendar (so teal disappears)
-        del self.borrowed_books[date_key]
+    def borrow_book(self, borrow_date):
+        """Borrow a book only if no unreturned book exists"""
+        # Check if there’s any unreturned book
+        for record in self.borrowed_books.values():
+            if not record["returned"]:
 
-        print(f"Book renewed! New return date: {new_return_date.date()} (Renewal #{renew_count + 1})")
+                if self.show_notification:
+                    self.show_notification("You must return your current book before borrowing another.")
+                return  # Stop the function here
 
-        # Refresh calendar UI
+        # Compute return date (+3 days, skip Sunday)
+        return_date = borrow_date + timedelta(days=3)
+        if return_date.weekday() == 6:
+            return_date += timedelta(days=1)
+
+        date_key = return_date.strftime("%Y-%m-%d")
+
+        # Store borrowing record
+        self.borrowed_books[date_key] = {
+            "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
+            "returned": False,
+        }
+
+        if self.show_notification:
+            self.show_notification(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
+
+        # Refresh calendar
         self.show_calendar()
 
-        # Close popup buttons
+        # Destroy any open popups
         if self.active_popup:
             for w in self.active_popup:
                 w.destroy()
             self.active_popup = None
 
-    # def borrow_book(self, borrow_date):
-
-    #     for record in self.borrowed_books.values():
-    #         if not record["returned"]:
-    #             ctk.CTkMessagebox(
-    #                 title="Notice",
-    #                 message="You must return your current book before borrowing another.",
-    #                 icon="warning"
-    #             )
-    #             return
-    #     return_date = borrow_date + timedelta(days=3)
-    #     if return_date.weekday() == 6:
-    #         return_date += timedelta(days=1)
-
-    #     date_key = return_date.strftime("%Y-%m-%d")
-
-    #     self.borrowed_books[date_key] = {
-    #         "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
-    #         "returned": False,
-    #     }
-
-    #     print(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
-
-    #     self.show_calendar()
-
-    #     if self.active_popup:
-    #         for w in self.active_popup:
-    #             w.destroy()
-    #         self.active_popup = None
 
