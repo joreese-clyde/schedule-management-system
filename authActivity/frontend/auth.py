@@ -23,11 +23,11 @@ class Auth(tk.Frame):
 
         self.current_frame = None
     
-        if self.on_login_success:
-            self.after(100, self.on_login_success)  # schedule callback after Tk loop starts
-            self.pack_forget()
-            return
-        # self.show_register()
+        # if self.on_login_success:
+        #     self.after(100, self.on_login_success)  # schedule callback after Tk loop starts
+        #     self.pack_forget()
+        #     return
+        self.show_register()
               
 # initializing ↑ ↑ ↑ ↑ ↑  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
@@ -95,7 +95,8 @@ class Auth(tk.Frame):
             self.new_password_entry.delete(0, "end")
             self.confirm_password_entry.delete(0, "end")
             self.switch_to_login()
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+            
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     
     def show_register(self):
         self.clear_frame()
