@@ -236,7 +236,8 @@ class ShowSchedulePage(ctk.CTkFrame):
             
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     
-    # def button_popup_option(self, button, color):
+    def button_popup_option(self, button, color):
+        pass
     #     color1 = "#ffffff"
     #     color2= "#ECF4FF"
     #     # Check if popup already exists
@@ -277,6 +278,10 @@ class ShowSchedulePage(ctk.CTkFrame):
     #                   ).grid(row=0, column=0)
 
     #     ctk.CTkButton(self.option_frame, text="Edit", text_color="black", fg_color=color2, height=20, width=100, 
+    #                   font=("Ubuntu", 12, "bold"), anchor="w", bg_color=color, hover_color=color2
+    #                   ).grid(row=1, column=0)
+    
+    #     ctk.CTkButton(self.option_frame, text="Delete", text_color="black", fg_color=color2, height=20, width=100, 
     #                   font=("Ubuntu", 12, "bold"), anchor="w", bg_color=color, hover_color=color2
     #                   ).grid(row=1, column=0)
     
