@@ -34,13 +34,30 @@ class ShowToDoPage(ctk.CTkFrame):
         
     def save_task(self, title, month, day, year, hour, minutes, period, description):
         self.backend.save_user_task(title, month, day, year, hour, minutes, period, description)
-        
-   
+        # print(title)
+        # print(month)
+        # print(day)
+        # print(year)
+        # print(hour)
+        # print(minutes)
+        # print(period)
+        # print(description)
+        self.show_to_do()
+
     
     def edit_task(self, title, month, day, year, hour, minutes, period, description, task_id):
+        # print(title)
+        # print(month)
+        # print(day)
+        # print(year)
+        # print(hour)
+        # print(minutes)
+        # print(period)
+        # print(description)
+        # print(task_id)
         self.backend.edit_user_task(title, month, day, year, hour, minutes, period, description, task_id)
         
-
+        self.show_to_do()
         
     def remove_task(self, remove_frame, task_id):
         remove_frame.destroy()
@@ -53,7 +70,7 @@ class ShowToDoPage(ctk.CTkFrame):
                      
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-    def create_task(self, mode="create", tasks=None):
+    def create_task(self, mode="create", tasks=None, task_data=None):
 
         color1 = "#ffffff"
         color2 = "#f0f0f0"
@@ -168,20 +185,21 @@ class ShowToDoPage(ctk.CTkFrame):
                                             ))
             elif mode == "edit" and tasks is not None:
                 label.configure(text="Edit")
-                for task_id in tasks:
-                    task = tasks[task_id]
-                    #check
-                    print(task_id)
-                    title.insert(0, task["title"])                       # For CTkEntry
-                    month_opt.set(task["month"])                         # For CTkOptionMenu
-                    day_opt.set(task["day"])                             # For CTkOptionMenu
-                    year_opt.set(task["year"])                           # For CTkOptionMenu
-                    hour.insert(0, task["hour"])                         # For CTkEntry
-                    minutes.insert(0, task["minutes"])                   # For CTkEntry
-                    period.set(task["period"])                           # For CTkOptionMenu
-                    description.insert("1.0", task["description"])  
-                    
-                save_task.configure(command=lambda: (
+                # for task_id in tasks:
+                #   if task_id == task_data:
+                task = tasks[task_data]
+                #check
+                print(task_data)
+                title.insert(0, task["title"])                       # For CTkEntry
+                month_opt.set(task["month"])                         # For CTkOptionMenu
+                day_opt.set(task["day"])                             # For CTkOptionMenu
+                year_opt.set(task["year"])                           # For CTkOptionMenu
+                hour.insert(0, task["hour"])                         # For CTkEntry
+                minutes.insert(0, task["minutes"])                   # For CTkEntry
+                period.set(task["period"])                           # For CTkOptionMenu
+                description.insert("1.0", task["description"])  
+                
+                save_task.configure(command=lambda t_id=task_data: (
                                             self.create_task("edit"),
                                             self.edit_task(
                                                 title.get(),                        
@@ -192,10 +210,10 @@ class ShowToDoPage(ctk.CTkFrame):
                                                 minutes.get(),                      
                                                 period.get(),                        
                                                 description.get("1.0", "end-1c"),
-                                                task_id
+                                                t_id
                                                 )
                                             ))
-   # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
                  
@@ -230,9 +248,9 @@ class ShowToDoPage(ctk.CTkFrame):
             tasks = self.backend.accounts[self.backend.current_user]["task"]
             # scroll = ctk.CTkScrollableFrame(taskFrame, fg_color=color1, width=700)
             # scroll.grid(row=index + 1, column=0)
-            for task_id in tasks:
-                task = tasks[task_id]
-                # print(task_id)
+            for task_data in tasks:
+                task = tasks[task_data]
+                print(task_data)
                 
                 
                 check_box_frame = ctk.CTkFrame(taskFrame, fg_color=color1, corner_radius=15, width=700)
@@ -241,8 +259,9 @@ class ShowToDoPage(ctk.CTkFrame):
                 width = ctk.CTkFrame(check_box_frame, fg_color=color1, width=690, height=1)
                 width.grid(row=index, column=0, sticky="n")
                 
+                #checkbox (circle)
                 check = ctk.CTkCheckBox(check_box_frame, text="", checkbox_height=18, checkbox_width=18, border_width=2, corner_radius=15,
-                                        command=lambda rm=check_box_frame, tsk=task_id: self.remove_task(rm, tsk))
+                                        command=lambda rm=check_box_frame, tsk=task_data: self.remove_task(rm, tsk))
                 check.grid(row=index, column=0, sticky="w", padx=20, pady=(5, 0))
                 
                 check_task = ctk.CTkLabel(check_box_frame, text=f"{task['title']}", font=("Arial", 15), text_color="black")
@@ -253,7 +272,7 @@ class ShowToDoPage(ctk.CTkFrame):
 
                 
                 edit_btn = ctk.CTkButton(check_box_frame, text="⋮", height=10, width=10, corner_radius=15, font=("Ubuntu", 20), text_color="black",
-                                         fg_color=color1, hover_color="#e1e1e1", command=lambda: self.create_task("edit", tasks))
+                                         fg_color=color1, hover_color="#e1e1e1", command=lambda t=task_data: self.create_task("edit", tasks, t))
                 edit_btn.grid(row=index, column=0, sticky="e", padx=0, pady=(5, 0))
                 
                 index += 1
