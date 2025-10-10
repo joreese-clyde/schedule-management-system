@@ -33,11 +33,11 @@ class UserAccount:
                         'room': 'CC3',
                         'units': '3',
                         'sched_color': '#E0B0FF',
-                        "row": '6',
+                        "row": '1',
                         "columnA": '1',
                         "columnB": '2',
-                        "rowspan": '2',
-                        "height": '130'
+                        "rowspan": '5',
+                        "height": '325'
                     }
                 },
                 'schedule': [],
@@ -79,6 +79,8 @@ class UserAccount:
         }
         self.current_user = 'asd'
 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def register(self, username, password):
         if username == "" or password == "":
             return "Username and Password cannot be empty"
@@ -115,6 +117,8 @@ class UserAccount:
             "task": {}
         }
 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def login(self, username, password):
         if username in self.accounts and self.accounts[username]["u_account"]["password"] == password:
             self.current_user = username
@@ -128,6 +132,8 @@ class UserAccount:
         else:
             return "User not found"
 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def forgot_password(self, username, new_pass, confirm_pass):
         if not username or not new_pass or not confirm_pass:
             return "Please fill in all fields!"
@@ -152,12 +158,15 @@ class UserAccount:
         user_found["u_account"]["password"] = new_pass
         print(f"Password updated for user: {username}") 
         return "Password successfully updated!"
-    
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   
     def logout(self):
             self.current_user = None
             return "Logged out!"
-    
-    
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   
     def save_user_task(self, title, month, day, year, hour, minutes, period, description):
         #Initialize a task ID number
         if "task_counter" not in self.accounts[self.current_user]:
@@ -182,6 +191,8 @@ class UserAccount:
         print(self.accounts[self.current_user])
         print()
         print(self.accounts[self.current_user]["task"])
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
     def edit_user_task(self, title, month, day, year, hour, minutes, period, description, task_id):
         task = self.accounts[self.current_user]["task"][task_id]
@@ -197,8 +208,9 @@ class UserAccount:
         task["description"] = description
         #check
         print(task)
-        
-        
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+     
     def save_user_schedule(self, teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color):
         
         weeks = ["Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" , "None (once a week)"]
@@ -281,6 +293,8 @@ class UserAccount:
                 print("Invalid timetable. Please check for any mistakes.")
         else:
             print("Invalid timetable. Please check for any mistakes.")
-        
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+         
         
  

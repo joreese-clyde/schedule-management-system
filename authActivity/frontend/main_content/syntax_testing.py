@@ -52,7 +52,81 @@ class UserAccount:
 
 
 
-
+            # 'asd': {
+            #     'u_account': {
+            #         'user_id': 1,
+            #         'username': 'asd',
+            #         'password': 'asdasd'
+            #     },
+            #     'personal_info': {
+            #         'status': None,
+            #         'full_name': None,
+            #         'personal_gmail': None
+            #     },
+            #     'student_info': {
+            #         'smc_gmail': None,
+            #         'student_id': None,
+            #         'course': None,
+            #         'year_level': None,
+            #         'days_present': None,
+            #         'days_absent': None
+            #     },
+            #     'subject_info': {
+            #         'subject_0': {
+            #             'teacher_name': 'Justine Cua',
+            #             'subject_name': 'OOP',
+            #             'subject_code': '123',
+            #             'section': '321',
+            #             'time_start': '07:30 AM',
+            #             'time_end': '09:00 AM',
+            #             'day1': 'Tuesday',
+            #             'day2': 'Wednesday',
+            #             'room': 'CC3',
+            #             'units': '3',
+            #             'sched_color': '#E0B0FF',
+            #             "row": '6',
+            #             "columnA": '1',
+            #             "columnB": '2',
+            #             "rowspan": '2',
+            #             "height": '130'
+            #         }
+            #     },
+            #     'schedule': [],
+            #     'to_do_list': [],
+            #     'task': {
+            #         'task_1': {
+            #             'title': 'adsd', 
+            #              'month': 'October', 
+            #              'day': '10', 
+            #              'year': '2025', 
+            #              'hour': 'asd', 
+            #              'minutes': 'as', 
+            #              'period': 'AM', 
+            #              'description': 'dasdas'
+            #              }, 
+            #         'task_2': {
+            #             'title': 'asd', 
+            #              'month': 'October', 
+            #              'day': '10', 
+            #              'year': '2025', 
+            #              'hour': 'asd', 
+            #              'minutes': 'asd', 
+            #              'period': 'AM', 
+            #              'description': 'adsasd'
+            #              }, 
+            #         'task_3': {
+            #             'title': 'NONO', 
+            #             'month': 'October', 
+            #             'day': '10', 
+            #             'year': '2025', 
+            #             'hour': 'asd', 
+            #             'minutes': 'asd', 
+            #             'period': 'AM', 
+            #             'description': 'daadad'
+            #         }
+                    
+            #     }
+            # }
 
 
 

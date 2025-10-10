@@ -38,7 +38,9 @@ class ShowCalendarPage(ctk.CTkFrame):
         
         self.active_popup = None
         self.show_notification = show_notification  
-    # ------------------------------
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def show_page(self, name):
         if name in "show_calendar":
             self.show_calendar()
@@ -64,8 +66,8 @@ class ShowCalendarPage(ctk.CTkFrame):
             self.current_month += 1
         self.show_calendar()
 
-    # ------------------------------
-
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def select_date(self, day):
         # remove existing popup
         if self.active_popup:
@@ -110,9 +112,8 @@ class ShowCalendarPage(ctk.CTkFrame):
             borrowed_btn.place(x=x + 50, y=y)
             self.active_popup.append(borrowed_btn)
 
-
-
-    # ------------------------------
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def add_task(self, date):
         print("Add Task clicked for", date)
         if self.active_popup:
@@ -164,7 +165,9 @@ class ShowCalendarPage(ctk.CTkFrame):
                 w.destroy()
         self.active_popup = None
 
-    # ------------------------------
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def show_calendar(self):
         self.clear_frame()
         color1 = "#ffffff"
@@ -233,7 +236,7 @@ class ShowCalendarPage(ctk.CTkFrame):
                 )
                 lbl.grid(row=1, column=i, padx=70, pady=30)
 
-        # ------------------------------
+        
         month_days = calendar.monthrange(self.current_year, self.current_month)[1]
         start_day = calendar.monthrange(self.current_year, self.current_month)[0]
 
@@ -270,7 +273,8 @@ class ShowCalendarPage(ctk.CTkFrame):
         self.current_frame = self
         return self
 
-    # ------------------------------
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def handle_day_click(self, day):
         date_clicked = datetime(self.current_year, self.current_month, day)
         date_key = date_clicked.strftime("%Y-%m-%d")
@@ -337,6 +341,8 @@ class ShowCalendarPage(ctk.CTkFrame):
             borrowed_btn.place(x=x + 40, y=y)
             self.active_popup.append(borrowed_btn)
 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def renew_book(self, current_return_date):
         date_key = current_return_date.strftime("%Y-%m-%d")
         if date_key not in self.borrowed_books:
@@ -373,7 +379,9 @@ class ShowCalendarPage(ctk.CTkFrame):
             for w in self.active_popup:
                 w.destroy()
             self.active_popup = None
-    
+   
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
     def mark_returned(self, date_clicked):
         """Mark book as returned and show notification"""
         date_key = date_clicked.strftime("%Y-%m-%d")
@@ -401,6 +409,8 @@ class ShowCalendarPage(ctk.CTkFrame):
             self.active_popup = None
 
 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def borrow_book(self, borrow_date):
         """Borrow a book only if no unreturned book exists"""
         # Check if there’s any unreturned book

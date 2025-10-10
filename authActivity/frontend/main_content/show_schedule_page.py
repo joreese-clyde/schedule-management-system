@@ -47,8 +47,7 @@ class ShowSchedulePage(ctk.CTkFrame):
             "#D0D6F0"   # Misty Periwinkle
         ]
         
-              
-# initializing ↑ ↑ ↑ ↑ ↑  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
             
     def show_page(self, name):
         if name in "show_schedule":
@@ -77,10 +76,9 @@ class ShowSchedulePage(ctk.CTkFrame):
         self.backend.save_user_schedule(teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color)
         self.show_schedule()
         
-        
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-    def create_schedule(self):
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
+    def show_popup_schedule(self, mode=None):
         color1 = "#ffffff"
         color2 = "#f0f0f0"
         if hasattr(self, "create_schedule_visible") and self.create_schedule_visible:
@@ -97,22 +95,31 @@ class ShowSchedulePage(ctk.CTkFrame):
 
             # Overlay background (dark transparent frame)
             self.overlay = ctk.CTkFrame(self, fg_color=("transparent"))
-            self.overlay.place(relx=0, rely=0, relwidth=1, relheight=1)
+            self.create_sched = ctk.CTkFrame(self.overlay, fg_color=color1, corner_radius=15)
+            
+            if mode is None:
+                self.overlay.place(relx=0, rely=0, relwidth=1, relheight=1)
+                self.create_sched.pack(pady=20, fill="y", expand=True)
+            elif mode == "view_info":
+                self.overlay.place(relx=0.5, rely=0.5, relwidth=0.32, relheight=0.70, anchor="center")
+                self.create_sched.configure(corner_radius=0, border_width=1, border_color="#CFCFCF")
+                self.create_sched.pack(pady=1, fill="y", expand=True)
             
             # Popup frame
-            self.create_sched = ctk.CTkFrame(self.overlay, fg_color=color1, corner_radius=15)
-            self.create_sched.pack(pady=20, fill="y", expand=True)
+
             
             self.create_sched.rowconfigure(1, weight=1)
             self.create_sched.columnconfigure(0, weight=1)
             
             close = ctk.CTkButton(self.create_sched, text="×", text_color="#8B8989", height=10, width=15, font=("Ubuntu", 20),
                                            fg_color=color1, hover_color="#DADADA", corner_radius=100, anchor="ew",
-                                           command=self.create_schedule)
+                                           command=self.show_popup_schedule)
             close.grid(row=0, column=0, sticky="e", padx=10, pady=(10, 0))
+            
+
 
             scroll = ctk.CTkScrollableFrame(self.create_sched, fg_color=color1, width=430)
-            scroll.grid(row=1, column=0, padx=(0, 10), sticky="ns")
+            scroll.grid(row=1, column=0, padx=(1, 10), sticky="ns")
             
             ctk.CTkFrame(self.create_sched, fg_color="#FFFFFF", height=1, border_width=1).grid(row=2, column=0, pady=10) #gap/spacing
             
@@ -204,26 +211,78 @@ class ShowSchedulePage(ctk.CTkFrame):
                 choose_color.bind("<Enter>", lambda e, b=choose_color: b.configure(height=25, width=25))
                 choose_color.bind("<Leave>", lambda e, b=choose_color: b.configure(height=20, width=20))
             
-            save_schedule = ctk.CTkButton(scroll, text="Save", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
-                                            fg_color="#2068C6", hover_color="#4C82CA", corner_radius=100, anchor="ew",
-                                            command=lambda: (
-                                                        self.create_schedule(),
-                                                        self.save_schedule(
-                                                            teacher_name.get(),                        
-                                                            [s_info.get() for s_info in sub_entries],                   
-                                                            time_start.get(),                      
-                                                            time_end.get(),                     
-                                                            day1.get(),                          
-                                                            day2.get(),
-                                                            room.get(),               
-                                                            units.get(),
-                                                            self.label_color.cget("fg_color")                  
-                                                            )
-                                                        ))  
-            save_schedule.grid(row=18, column=0, padx=20, pady=(0, 15), sticky="e")
+            if mode is None:
+                save_schedule = ctk.CTkButton(scroll, text="Save", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
+                                                fg_color="#2068C6", hover_color="#4C82CA", corner_radius=100, anchor="ew",
+                                                command=lambda: (
+                                                            self.show_popup_schedule(),
+                                                            self.save_schedule(
+                                                                teacher_name.get(),                        
+                                                                [s_info.get() for s_info in sub_entries],                   
+                                                                time_start.get(),                      
+                                                                time_end.get(),                     
+                                                                day1.get(),                          
+                                                                day2.get(),
+                                                                room.get(),               
+                                                                units.get(),
+                                                                self.label_color.cget("fg_color")                  
+                                                                )
+                                                            ))  
+                save_schedule.grid(row=18, column=0, padx=20, pady=(0, 15), sticky="e")
+            elif mode == "view_info":
+                sub_label.configure(text="View Subject Information", height=None, width=None)
+                
+                
             
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    
+    # def button_popup_option(self, button, color):
+    #     color1 = "#ffffff"
+    #     color2= "#ECF4FF"
+    #     # Check if popup already exists
+    #     if hasattr(self, "option_frame"):
+    #         # If popup is visible and same button clicked → hide it
+    #         if getattr(self, "option_popup_visible", False) and getattr(self, "last_button_clicked", None) == button:
+    #             self.option_frame.place_forget()
+    #             self.option_popup_visible = False
+    #             return
+    #         else:
+    #             # Hide popup before moving it
+    #             self.option_frame.place_forget()
+
+    #     # Mark this button as last clicked
+    #     self.last_button_clicked = button
+    #     self.option_popup_visible = True
+
+    #     # Get button position
+    #     bx = button.winfo_rootx() - self.winfo_rootx()  # X relative to parent
+    #     by = button.winfo_rooty() - self.winfo_rooty()
+    #     bw = button.winfo_width()
+    #     bh = button.winfo_height()
+
+    #     # Create popup frame (if not exists yet)
+    #     if not hasattr(self, "option_frame"):
+    #         self.option_frame = ctk.CTkFrame(self, fg_color=color1, corner_radius=12)
+
+    #     # Place it below the button
+    #     self.option_frame.place(x=bx+5, y=by+7)
+
+    #     # Clear old widgets before adding new (optional)
+    #     for widget in self.option_frame.winfo_children():
+    #         widget.destroy()
+
+    #     # Example popup content
+    #     ctk.CTkButton(self.option_frame, text="View Info", text_color="black", fg_color=color2, height=20, width=100, 
+    #                   font=("Ubuntu", 12, "bold"), anchor="w", bg_color=color, hover_color=color2
+    #                   ).grid(row=0, column=0)
+
+    #     ctk.CTkButton(self.option_frame, text="Edit", text_color="black", fg_color=color2, height=20, width=100, 
+    #                   font=("Ubuntu", 12, "bold"), anchor="w", bg_color=color, hover_color=color2
+    #                   ).grid(row=1, column=0)
+    
+            
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   
     def show_schedule(self):
         self.clear_frame()
         color1 = "#ffffff"
@@ -236,20 +295,19 @@ class ShowSchedulePage(ctk.CTkFrame):
         widgetFrame = ctk.CTkFrame(scrollFrame, fg_color=color1,)
         widgetFrame.pack()
         
-        ctk.CTkLabel(widgetFrame, text="Time", text_color="black", font=("Calibri", 15, "bold")).grid(row=0, column=0, padx=50, pady=0)
-        line_color = "#C0C0C0"  # light gray
-
+        ctk.CTkLabel(widgetFrame, text="Time", text_color="black", font=("Ubuntu", 15, "bold")).grid(row=0, column=0, padx=50, pady=0)
+        
+        line_color = "#CFCFCF"  # light gray
         for i in range(len(self.weeks)):  
             ctk.CTkFrame(widgetFrame, width=1, height=1700, fg_color=line_color, border_width=1).grid(row=0, column=i, rowspan=len(self.time_sched) + 1, sticky="e")
-            
-            ctk.CTkLabel(widgetFrame, text=self.weeks[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black", 
-                         ).grid(row=0, column=i + 1, padx=50, pady=0)
+            ctk.CTkLabel(widgetFrame, text=self.weeks[i], font=("Ubuntu", 15, "bold"), fg_color=color1, text_color="black", height=60, width=160,
+                         ).grid(row=0, column=i + 1)
             
             
         for i in range(len(self.time_sched)):
             ctk.CTkFrame(widgetFrame, height=1, width=1300, fg_color=line_color, border_width=1).grid(row=i, column=0, columnspan=len(self.weeks) + 1, sticky="s")
-            ctk.CTkLabel(widgetFrame, text=self.time_sched[i], font=("Calibri", 15, "bold"), fg_color=color1, text_color="black"
-                         ).grid(row=i+1, column=0, pady=0)
+            ctk.CTkLabel(widgetFrame, text=self.time_sched[i], font=("Ubuntu", 15, "bold"), fg_color=color1, text_color="black", height=60, width=160,
+                         ).grid(row=i+1, column=0)
         subject_data = self.backend.accounts[self.backend.current_user]["subject_info"]
         #check
 
@@ -263,22 +321,24 @@ class ShowSchedulePage(ctk.CTkFrame):
             rwspan = int(sub['rowspan'])
             height = int(sub['height'])
             
-            subject = ctk.CTkButton(widgetFrame, text=f"{sub['subject_name']}\n{sub['section']}\n{sub['room']}", font=("Calibri", 15, "bold"), 
-                                    fg_color=sub['sched_color'], text_color="black",
-                                            border_width=0, border_color="#E0B0FF", width=150, height=height)
-            subject.grid(row=rw, column=cl_A, rowspan=rwspan)
+            subject = ctk.CTkButton(widgetFrame, text=f"{sub['subject_name']}\n{sub['section']}\n{sub['room']}", font=("Ubuntu", 14, "bold"), hover_color=sub['sched_color'],
+                                    fg_color=sub['sched_color'], text_color="black", corner_radius=20,
+                                            border_width=1, border_color="#ffffff")
+            subject.configure(command=lambda mode="view_info": self.show_popup_schedule(mode))
+            subject.grid(row=rw, column=cl_A, rowspan=rwspan, sticky="news", padx=1, pady=(0, 1))
             
             if cl_B is None:
                 pass
             else:
                 cl = int(cl_B)
-                subject = ctk.CTkButton(widgetFrame, text=f"{sub['subject_name']}\n{sub['section']}\n{sub['room']}", font=("Calibri", 15, "bold"), 
-                                        fg_color=sub['sched_color'], text_color="black",
-                                            border_width=2, border_color="#E0B0FF", width=150,height=height)
-                subject.grid(row=rw, column=cl, rowspan=rwspan)
+                subject = ctk.CTkButton(widgetFrame, text=f"{sub['subject_name']}\n{sub['section']}\n{sub['room']}", font=("Ubuntu", 14, "bold"), hover_color=sub['sched_color'],
+                                        fg_color=sub['sched_color'], text_color="black", corner_radius=20,
+                                            border_width=1, border_color="#ffffff")
+                subject.configure(command=lambda mode="view_info": self.show_popup_schedule(mode))
+                subject.grid(row=rw, column=cl, rowspan=rwspan, sticky="news", padx=1, pady=(0, 1))
                 
         
-        # display_sched = ctk.CTkButton(widgetFrame, text="Logic Design\nCCS044\nNet Lab", font=("Calibri", 15, "bold"), fg_color="#E0B0FF", text_color="black",
+        # display_sched = ctk.CTkButton(widgetFrame, text="Logic Design\nCCS044\nNet Lab", font=("Ubuntu", 15, "bold"), fg_color="#E0B0FF", text_color="black",
         #                               border_width=2, border_color="#E0B0FF", height=80)
         # display_sched.grid(row=6, column=1, rowspan=2)
         
