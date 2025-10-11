@@ -79,13 +79,11 @@ class ShowSchedulePage(ctk.CTkFrame):
     def remove_schedule(self, rm_data):
         
         
-        if hasattr(self, "delete_subject"):
-            self.delete_subject.pack_forget()
-        if hasattr(self, "delete_frame"):
-            self.delete_frame.place_forget()
-        self.delete_popup_visible = False
-        
-        
+        # if hasattr(self, "delete_subject"):
+        #     self.delete_subject.pack_forget()
+        # if hasattr(self, "delete_frame"):
+        #     self.delete_frame.place_forget()
+        # self.delete_popup_visible = F
         
         del self.backend.accounts[self.backend.current_user]["subject_info"][rm_data]
         
