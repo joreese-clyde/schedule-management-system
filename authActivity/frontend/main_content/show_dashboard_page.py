@@ -5,12 +5,11 @@ from utils.resource_path import resource_path  # Make sure this exists in your p
 
 
 class ShowDashboardPage(ctk.CTkFrame):
-    def __init__(self, master, backend, first_name="", last_name=""):
+    def __init__(self, master, backend):
         super().__init__(master, fg_color="#f0f0f0")
         self.current_frame = None
         self.backend = backend
-        self.first_name = first_name
-        self.last_name = last_name
+        self.user = self.backend.current_user
 
     def show_page(self, name):
         if name == "show_dashboard":
@@ -18,7 +17,8 @@ class ShowDashboardPage(ctk.CTkFrame):
 
     def clear_frame(self):
         for widget in self.winfo_children():
-            widget.destroy()
+            if widget.winfo_exists():
+                widget.destroy()
         self.current_frame = None
 
     def testing_function(self, name):
@@ -28,21 +28,19 @@ class ShowDashboardPage(ctk.CTkFrame):
     def show_dashboard(self):
         # Clear any previous frames
         self.clear_frame()
-
         # Colors
-        main_color = "#ffffff"
         profile_color = "#DBDBDB"
-
+        bg = "#ffffff"
         # Main frame
-        mainFrame = ctk.CTkFrame(self, fg_color=main_color)
-        mainFrame.pack(fill="both", expand=True)  # use 'both' to fill X and Y
+        mainFrame = ctk.CTkFrame(self, fg_color="#ffffff", height=400)
+        mainFrame.pack(fill="y", expand=True)
 
-        # Placeholder label (DO NOT REMOVE)
-        ctk.CTkLabel(mainFrame, text="4", width=1300,corner_radius=20).pack()
+        # width settings (DO NOT REMOVE)
+        ctk.CTkFrame(mainFrame, fg_color="#ffffff", height=1, width=1300, border_width=1).grid(row=0, column=0, sticky="n")
 
         # Profile frame
         profileFrame = ctk.CTkFrame(mainFrame, fg_color=profile_color)
-        profileFrame.pack(fill="x", padx=70, pady=30)
+        profileFrame.grid(row=0, column=0, padx=70, pady=30, sticky="ew")
 
         # Profile picture
         openf_pfp = Image.open(resource_path("assets/images/user.png"))
@@ -50,95 +48,69 @@ class ShowDashboardPage(ctk.CTkFrame):
         pfp_label = ctk.CTkLabel(profileFrame, image=pfp_img, text="")
         pfp_label.grid(row=0, column=0, padx=20, pady=20)
 
-        # Dynamic greeting
-        if hasattr(self, "first_name") and hasattr(self, "last_name") and self.first_name and self.last_name:
-            greeting_text = f"Mabuhay! {self.first_name} {self.last_name}"
-        else:
-            greeting_text = "Mabuhay! Guest"
-
-        name_label = ctk.CTkLabel(
-            profileFrame,
-            text=greeting_text,
-            text_color="black",
-            font=("Ubuntu", 45),
-            anchor="w"
-        )
+        self.user = self.backend.current_user
+        print(self.user)
+        name_label = ctk.CTkLabel(profileFrame, text=f"Mabuhay! {self.user}", text_color="black", font=("Ubuntu", 45), anchor="w")
         name_label.grid(row=0, column=1, sticky="s", pady=(20, 70), padx=10)
-       
+        
+        
+        
+        box_border_color = "#CFCFCF"
 
-        # self.full_name = tk.IntVar(value=0)  
-        # full_name = ctk.CTkLabel(
-        #     profileFrame,
-        #     text=f"ngalan full name",
-        #     text_color="black",
-        #     font=("Times New Roman", 22, "bold"),
-        #     anchor="e"
-        # )
-        # full_name.grid(row=10, column=0, sticky="e", padx=10, pady=(0, 0))
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   
+        display1 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=200, border_color=box_border_color, border_width=1)
+        display1.grid(row=1, column=0, sticky="w", padx=(70, 0), pady=(0, 30))
 
-
-          # ======== Dashboard Notification Boxes Section ======== #
-        boxes_frame = ctk.CTkFrame(mainFrame, fg_color=main_color)
-        boxes_frame.pack(fill="both", expand=True, padx=40, pady=(10, 30))
-
-        boxes_frame.grid_columnconfigure((0, 1), weight=1)
-        boxes_frame.grid_rowconfigure((0, 1), weight=1)
-
-        box_color = "#f5f5f5"
-
-        # --- Variables for dynamic messages ---
-        self.pending_task = tk.StringVar(value="You have a pending task of: 0")
-        self.accomplishment = tk.StringVar(value="You have accomplished: 0")
-        self.notice = tk.StringVar(value="You have new notices: 0")
-        self.announcement = tk.StringVar(value="You have announcements: 0")
-
-      
-        self.books_borrowed = tk.IntVar(value=0)
-
-        # Function to create box with text message
-        def create_box(parent, row, col, title, variable, include_books=False):
-            frame = ctk.CTkFrame(parent, fg_color=box_color, corner_radius=20)
-            frame.grid(row=row, column=col, padx=30, pady=30, sticky="nsew")
-
-            # Box title
-            title_label = ctk.CTkLabel(frame, text=title, text_color="black", font=("Ubuntu", 24, "bold"))
-            title_label.pack(pady=(20, 10))
-
-            # Notification message
-            message_label = ctk.CTkLabel(frame, textvariable=variable, text_color="#1E90FF", font=("Ubuntu", 20))
-            message_label.pack(pady=(10, 10))
-
-            # ✅ Books Borrowed under Pending Task only
-            if include_books:
-                self.books_label = ctk.CTkLabel(
-                    frame,
-                    text=f"Books Borrowed: {self.books_borrowed.get()}",
-                    text_color="black",
-                    font=("Ubuntu", 18)
-                )
-                self.books_label.pack(pady=(0, 20))
-
-            return frame
-
-        # --- Create four dashboard boxes ---
-        box1 = create_box(boxes_frame, 0, 0, "Pending Task", self.pending_task, include_books=True)
-        box2 = create_box(boxes_frame, 0, 1, "Accomplishment", self.accomplishment)
-        box3 = create_box(boxes_frame, 1, 0, "Notice", self.notice)
-        box4 = create_box(boxes_frame, 1, 1, "Announcement", self.announcement)
-
-        # ✅ Function to update books borrowed and announcement dynamically
-        def update_books_borrowed(new_value):
-            self.books_borrowed.set(new_value)
-            self.books_label.configure(text=f"Books Borrowed: {self.books_borrowed.get()}")
-
-            # When borrowed books > 20 → update announcement
-            if self.books_borrowed.get() > 20:
-                self.announcement.set("You are done in books!")
-            else:
-                self.announcement.set("You have announcements: 0")
+        ctk.CTkFrame(display1, fg_color=box_border_color, border_width=1, height=1, width=350).grid(row=0, column=0, sticky="n", padx=5) #width setting (DO NOT REMOVE)
+        
+        ctk.CTkLabel(display1, text=f"Missing Tasks", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(20, 70), padx=10)
 
 
-        update_books_borrowed(5)    # Initial value for testing
-        update_books_borrowed(25)   # Test value to trigger announcement change
 
-     
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   
+        display2 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=200, border_color=box_border_color, border_width=1)
+        display2.grid(row=1, column=0, pady=(0, 30))
+        
+        ctk.CTkFrame(display2, fg_color=box_border_color, border_width=1, height=1, width=350).grid(row=0, column=0, sticky="n", padx=5) #width setting (DO NOT REMOVE)
+        
+        ctk.CTkLabel(display2, text=f"Completed Tasks", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(20, 70), padx=10)
+        
+        
+        
+        
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   
+        display3 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=200, border_color=box_border_color, border_width=1)
+        display3.grid(row=1, column=0, sticky="e", padx=(0, 70), pady=(0, 30))
+        
+        ctk.CTkFrame(display3, fg_color=box_border_color, border_width=1, height=1, width=300).grid(row=0, column=0, sticky="n", padx=5) #width setting (DO NOT REMOVE)
+        
+        ctk.CTkLabel(display3, text=f"Number of Books", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(20, 70), padx=10)
+        
+        
+        
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   
+        display4 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=400, border_color=box_border_color, border_width=1)
+        display4.grid(row=2, column=0, sticky="w", padx=(70, 0), pady=(0, 30))
+        
+        ctk.CTkFrame(display4, fg_color=box_border_color, border_width=1, height=1, width=550).grid(row=0, column=0, sticky="n", padx=5) #width setting (DO NOT REMOVE)
+        
+        ctk.CTkLabel(display4, text=f"Assigned", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(20, 70), padx=10)
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   
+        display5 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=400, border_color=box_border_color, border_width=1)
+        display5.grid(row=2, column=0, sticky="e", padx=(0, 70), pady=(0, 30))
+        
+        ctk.CTkFrame(display5, fg_color=box_border_color, border_width=1, height=1, width=550).grid(row=0, column=0, sticky="n", padx=5) #width setting (DO NOT REMOVE)
+        
+        ctk.CTkLabel(display5, text=f"Tomorrow's Due", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(20, 70), padx=10)
+        
+
+    

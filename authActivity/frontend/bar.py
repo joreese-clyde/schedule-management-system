@@ -121,7 +121,7 @@ class Bar(tk.Frame):
         elif btn_name == "Calendar":
             self.create_btn.configure(image=self.topbar_btn_icons[3], text="Add")
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
     def on_settings(self):
         # If settings frame already visible → hide it
