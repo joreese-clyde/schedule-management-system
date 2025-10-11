@@ -308,8 +308,11 @@ class ShowSchedulePage(ctk.CTkFrame):
         
         ctk.CTkLabel(scroll, text="Teacher name", text_color="#606060", font=("Ubuntu", 12)).grid(row=2, column=0, sticky="w", padx=20)
 
-        teacher_name = ctk.CTkLabel(scroll, text=f"{sub['teacher_name']}", text_color="black", fg_color=color1, font=("Ubuntu", 20, "bold"), 
-                                    width=400, height=20, anchor="w")
+        teacher_name = ctk.CTkEntry(scroll, text_color="black", border_width=1, border_color="#e6e6e6", font=("Arial", 15), 
+                                    width=400, height=45, fg_color=color1
+        )
+        teacher_name.insert(0, sub["teacher_name"])
+        teacher_name.configure(state="readonly")
         teacher_name.grid(row=3, column=0, padx=20, pady=(0, 15), sticky="w")
         
         sub_label_names = ["Subject Name", "Subject Code", "Section"]
@@ -319,8 +322,10 @@ class ShowSchedulePage(ctk.CTkFrame):
             names = sub_info_names[i]
             ctk.CTkLabel(scroll, text=sub_label_names[i], text_color="#606060", font=("Ubuntu", 12)).grid(row=rw_b, column=0, sticky="w", padx=20)
             rw_b += 1
-            subject_info = ctk.CTkLabel(scroll, text=names, text_color="black", fg_color=color1, font=("Ubuntu", 20, "bold"), 
-                                    width=400, height=20, anchor="w")
+            subject_info = ctk.CTkEntry(scroll, text_color="black", fg_color=color1, border_width=1, border_color="#e6e6e6", font=("Arial", 15),
+                                    width=400, height=45)
+            subject_info.insert(0, names)
+            subject_info.configure(state="readonly")
             subject_info.grid(row=rw_b, column=0, padx=20, pady=(0, 15), sticky="w")
             rw_b += 1
 
@@ -328,36 +333,48 @@ class ShowSchedulePage(ctk.CTkFrame):
         #Time
         ctk.CTkLabel(scroll, text="Time", text_color="#606060", font=("Ubuntu", 12)).grid(row=10, column=0, sticky="w", padx=20)
         ctk.CTkLabel(scroll, text="to", text_color="#606060", font=("Ubuntu", 12)).grid(row=11, column=0, padx=(0, 0), sticky="n")
-        time_start = ctk.CTkLabel(scroll, text=f"{sub['time_start']}", text_color="black", fg_color=color1, font=("Ubuntu", 20, "bold"), 
-                                    width=180, height=20, anchor="w")
+        time_start = ctk.CTkEntry(scroll, text_color="black", fg_color=color1, border_width=1, border_color="#e6e6e6", font=("Arial", 15),
+                                    width=180, height=45)
+        time_start.insert(0, sub['time_start'])
+        time_start.configure(state="readonly")
         time_start.grid(row=11, column=0, padx=20, pady=(0, 15), sticky="w")
                         # choose_color.bind("<Enter>", lambda e, b=choose_color: b.configure(height=25, width=25))
             # choose_color.bind("<Leave>", lambda e, b=choose_color: b.configure(height=20, width=20))
-        time_end = ctk.CTkLabel(scroll, text=f"{sub['time_end']}", text_color="black", fg_color=color1, font=("Ubuntu", 20, "bold"), 
-                                    width=180, height=20, anchor="e")
+        time_end = ctk.CTkEntry(scroll, text_color="black", fg_color=color1, border_width=1, border_color="#e6e6e6", font=("Arial", 15),
+                                    width=180, height=45)
+        time_end.insert(0, sub['time_end'])
+        time_end.configure(state="readonly")
         time_end.grid(row=11, column=0, padx=20, pady=(0, 15), sticky="e")
         
         #Day
         ctk.CTkLabel(scroll, text="Day", text_color="#606060", font=("Ubuntu", 12)).grid(row=12, column=0, sticky="w", padx=20)
         ctk.CTkLabel(scroll, text="and", text_color="#606060", font=("Ubuntu", 12)).grid(row=13, column=0, padx=(0, 0), sticky="n")
-        day1 = ctk.CTkLabel(scroll, text=f"{sub['day1']}", text_color="black", fg_color=color1, font=("Ubuntu", 20, "bold"), 
-                                    width=180, height=20, anchor="w")
+        day1 = ctk.CTkEntry(scroll, text_color="black", fg_color=color1, border_width=1, border_color="#e6e6e6", font=("Arial", 15),
+                                    width=180, height=45)
+        day1.insert(0, sub['day1'])
+        day1.configure(state="readonly")
         day1.grid(row=13, column=0, padx=20, pady=(0, 15), sticky="w")
         
-        day2 = ctk.CTkLabel(scroll, text=f"{sub['day2']}", text_color="black", fg_color=color1, font=("Ubuntu", 20, "bold"), 
-                                    width=180, height=20, anchor="e")
+        day2 = ctk.CTkEntry(scroll, text_color="black", fg_color=color1, border_width=1, border_color="#e6e6e6", font=("Arial", 15),
+                                    width=180, height=45)
+        day2.insert(0, sub['day2'])
+        day2.configure(state="readonly")
         day2.grid(row=13, column=0, padx=20, pady=(0, 15), sticky="e")
         
         #Room
         ctk.CTkLabel(scroll, text="Room", text_color="#606060", font=("Ubuntu", 12)).grid(row=14, column=0, sticky="w", padx=20)  
-        room = ctk.CTkLabel(scroll, text=f"{sub['room']}", text_color="black", fg_color=color1, font=("Ubuntu", 20, "bold"), 
-                                    width=200, height=20, anchor="w")
+        room = ctk.CTkEntry(scroll, text_color="black", fg_color=color1, border_width=1, border_color="#e6e6e6", font=("Arial", 15),
+                                    width=200, height=45)
+        room.insert(0, sub['room'])
+        room.configure(state="readonly")
         room.grid(row=15, column=0, padx=20, pady=(0, 15), sticky="w")
 
         #Units
         ctk.CTkLabel(scroll, text="Units", text_color="#606060", font=("Ubuntu", 12)).grid(row=14, column=0, sticky="e", padx=(0, 150))  
-        units = ctk.CTkLabel(scroll, text=f"{sub['units']}", text_color="black", fg_color=color1, font=("Ubuntu", 20, "bold"), 
-                                    width=160, height=20, anchor="e")
+        units = ctk.CTkEntry(scroll, text_color="black", fg_color=color1, border_width=1, border_color="#e6e6e6", font=("Arial", 15),
+                                    width=160, height=45)
+        units.insert(0, sub['units'])
+        units.configure(state="readonly")
         units.grid(row=15, column=0, padx=20, pady=(0, 15), sticky="e")
         
         #Chosen color

@@ -92,6 +92,7 @@ class ShowToDoPage(ctk.CTkFrame):
         if remove_frame is not None and task_id is not None:
             rm_frame = remove_frame
             rm_task = task_id
+            #check
             print(rm_task)
         color1 = "#ffffff"
         color2 = "#f0f0f0"

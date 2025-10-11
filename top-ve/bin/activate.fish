@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV /home/luke/Luke/Schedule-Management-System/top-ve
+set -gx VIRTUAL_ENV /home/luke/Luke/PROGRAMMING/Schedule-Management-System/top-ve
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH
