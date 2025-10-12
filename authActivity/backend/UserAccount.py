@@ -81,8 +81,17 @@ class UserAccount:
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
-    def register(self, username, password):
-        if username == "" or password == "":
+    def register(self, firstname, lastname, username, password):
+        # === VALIDATION ===
+        firstname = firstname.strip()
+        lastname = lastname.strip()
+        username = username.strip()
+        password = password.strip()
+
+        if not firstname or not lastname:
+            return "First Name and Last Name cannot be empty"
+
+        if not username or not password:
             return "Username and Password cannot be empty"
         
         if len(password) < 6:
@@ -91,7 +100,9 @@ class UserAccount:
         if username in self.accounts:
             return "User already exists"
 
+        # === CREATE ACCOUNT ===
         user_id = len(self.accounts) + 1
+
         self.accounts[username] = {
             "u_account": {
                 "user_id": user_id,
@@ -100,7 +111,8 @@ class UserAccount:
             },
             "personal_info": {
                 "status": None,
-                "full_name": None,
+                "firstname": firstname,
+                "lastname": lastname,
                 "personal_gmail": None
             },
             "student_info": {
@@ -116,6 +128,8 @@ class UserAccount:
             "to_do_list": [],
             "task": {}
         }
+
+        return "Registration successful"
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  

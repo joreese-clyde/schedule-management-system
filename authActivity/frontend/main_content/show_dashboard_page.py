@@ -48,6 +48,7 @@ class ShowDashboardPage(ctk.CTkFrame):
         pfp_label = ctk.CTkLabel(profileFrame, image=pfp_img, text="")
         pfp_label.grid(row=0, column=0, padx=20, pady=20)
 
+        # self.firstname = self.backend.firstname
         self.user = self.backend.current_user
         print(self.user)
         name_label = ctk.CTkLabel(profileFrame, text=f"Mabuhay! {self.user}", text_color="black", font=("Ubuntu", 45), anchor="w")
