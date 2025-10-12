@@ -71,6 +71,8 @@ class Bar(tk.Frame):
         self.current_frame = None     
         
     def handle_logout(self):
+        
+        self.backend.logout_user()
         if self.on_logout: # fire callback
             self.on_logout() 
               
@@ -187,7 +189,7 @@ class Bar(tk.Frame):
         ).pack(padx=2, pady=(4,8))
 
 
-    def open_change_password_window(self):
+    def open_change_password_window(self): #username, password
         # change_pw_window = ctk.CTkToplevel(self)
         # change_pw_window.title("Change Password")
         # change_pw_window.geometry("300x200")
@@ -198,6 +200,8 @@ class Bar(tk.Frame):
         # new_pw_entry.pack(pady=5)
 
         # ctk.CTkButton(change_pw_window, text="Save", command=lambda: print("Password changed")).pack(pady=10)
+        
+        #self.backend.change_password(username, password)
         pass
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
