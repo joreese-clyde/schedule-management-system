@@ -1,95 +1,102 @@
+from datetime import datetime
+
+
 class UserAccount:
     def __init__(self):
         self.accounts = {
-        #     'John': {
-        #         'u_account': {
-        #             'user_id': 1,
-        #             'username': 'John',
-        #             'password': 'asdasd'
-        #         },
-        #         'personal_info': {
-        #             'status': None,
-        #             'full_name': None,
-        #             'personal_gmail': None
-        #         },
-        #         'student_info': {
-        #             'smc_gmail': None,
-        #             'student_id': None,
-        #             'course': None,
-        #             'year_level': None,
-        #             'days_present': None,
-        #             'days_absent': None
-        #         },
-        #         'subject_info': {
-        #             'subject_0': {
-        #                 'teacher_name': 'Justine Cua',
-        #                 'subject_name': 'OOP',
-        #                 'subject_code': '123',
-        #                 'section': '321',
-        #                 'time_start': '07:30 AM',
-        #                 'time_end': '09:00 AM',
-        #                 'day1': 'Tuesday',
-        #                 'day2': 'Wednesday',
-        #                 'room': 'CC3',
-        #                 'units': '3',
-        #                 'sched_color': '#E0B0FF',
-        #                 "row": '1',
-        #                 "columnA": '1',
-        #                 "columnB": '2',
-        #                 "rowspan": '5',
-        #                 "height": '325'
-        #             }
-        #         },
-        #         'schedule': [],
-        #         'to_do_list': [],
-        #         'task': {
-        #             'task_1': {
-        #                 'title': 'adsd', 
-        #                  'month': 'October', 
-        #                  'day': '10', 
-        #                  'year': '2025', 
-        #                  'hour': 'asd', 
-        #                  'minutes': 'as', 
-        #                  'period': 'AM', 
-        #                  'description': 'dasdas'
-        #                  }, 
-        #             'task_2': {
-        #                 'title': 'asd', 
-        #                  'month': 'October', 
-        #                  'day': '10', 
-        #                  'year': '2025', 
-        #                  'hour': 'asd', 
-        #                  'minutes': 'asd', 
-        #                  'period': 'AM', 
-        #                  'description': 'adsasd'
-        #                  }, 
-        #             'task_3': {
-        #                 'title': 'NONO', 
-        #                 'month': 'October', 
-        #                 'day': '10', 
-        #                 'year': '2025', 
-        #                 'hour': 'asd', 
-        #                 'minutes': 'asd', 
-        #                 'period': 'AM', 
-        #                 'description': 'daadad'
-        #             }
+            # 'John': {
+            #     'u_account': {
+            #         'user_id': 1,
+            #         'username': 'John',
+            #         'password': 'asdasd'
+            #     },
+            #     "personal_info": {
+            #             "status": None,
+            #             "name": "Mark",
+            #             "email": "John",
+            #             "personal_gmail": None
+            #         },
+            #     'student_info': {
+            #         'smc_gmail': None,
+            #         'student_id': None,
+            #         'course': None,
+            #         'year_level': None,
+            #         'days_present': None,
+            #         'days_absent': None
+            #     },
+            #     'subject_info': {
+            #         'subject_0': {
+            #             'teacher_name': 'Justine Cua',
+            #             'subject_name': 'OOP',
+            #             'subject_code': '123',
+            #             'section': '321',
+            #             'time_start': '07:30 AM',
+            #             'time_end': '09:00 AM',
+            #             'day1': 'Tuesday',
+            #             'day2': 'Wednesday',
+            #             'room': 'CC3',
+            #             'units': '3',
+            #             'sched_color': '#E0B0FF',
+            #             "row": '1',
+            #             "columnA": '1',
+            #             "columnB": '2',
+            #             "rowspan": '5',
+            #             "height": '325'
+            #         }
+            #     },
+            #     'schedule': [],
+            #     'to_do_list': [],
+            #     'task': {
+            #         'task_1': {
+            #             'title': 'adsd', 
+            #              'month': 'October', 
+            #              'day': '10', 
+            #              'year': '2025', 
+            #              'hour': '11', 
+            #              'minutes': '12', 
+            #              'period': 'AM', 
+            #              'description': 'dasdas',
+            #              'status': 'missing'
+            #              }, 
+            #         'task_2': {
+            #             'title': 'asd', 
+            #              'month': 'October', 
+            #              'day': '10', 
+            #              'year': '2025', 
+            #              'hour': '11', 
+            #              'minutes': '13', 
+            #              'period': 'AM', 
+            #              'description': 'adsasd',
+            #              'status': 'incomplete' 
+            #              }, 
+            #         'task_3': {
+            #             'title': 'NONO', 
+            #             'month': 'October', 
+            #             'day': '10', 
+            #             'year': '2025', 
+            #             'hour': '11', 
+            #             'minutes': '14', 
+            #             'period': 'AM', 
+            #             'description': 'daadad',
+            #             'status': 'complete'
+            #         }
                     
-        #         }
-        #     }
+            #     }
+            # }
         }
         self.current_user = None
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
-    def register(self, firstname, lastname, username, password):
+    def register(self, name, email, username, password):
         # === VALIDATION ===
-        firstname = firstname.strip()
-        lastname = lastname.strip()
+        name = name.strip()
+        email = email.strip()
         username = username.strip()
         password = password.strip()
 
-        if not firstname or not lastname:
-            return "First Name and Last Name cannot be empty"
+        if not name or not email:
+            return "Name and Email cannot be empty"
 
         if not username or not password:
             return "Username and Password cannot be empty"
@@ -111,8 +118,8 @@ class UserAccount:
             },
             "personal_info": {
                 "status": None,
-                "firstname": firstname,
-                "lastname": lastname,
+                "name": name,
+                "email": email,
                 "personal_gmail": None
             },
             "student_info": {
@@ -175,7 +182,7 @@ class UserAccount:
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    
-    def logout(self):
+    def logout_user(self):
             self.current_user = None
             return "Logged out!"
 
@@ -198,13 +205,15 @@ class UserAccount:
             "hour": hour,
             "minutes": minutes,
             "period": period,
-            "description": description  
+            "description": description,
+            "status": "incomplete"  
         }
         
         self.accounts[self.current_user]["task"][task_id] = task_data
         print(self.accounts[self.current_user])
         print()
         print(self.accounts[self.current_user]["task"])
+
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
@@ -308,7 +317,36 @@ class UserAccount:
         else:
             print("Invalid timetable. Please check for any mistakes.")
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
          
+    def check_task_due_date(self):
         
- 
+        tasks = self.accounts[self.current_user]['task']
+        
+        for task_data in tasks:
+            task = tasks[task_data]
+        
+            # Convert to 24-hour format
+            hour = int(task['hour'])
+            if task['period'].upper() == 'PM' and hour != 12:
+                hour += 12
+            elif task['period'].upper() == 'AM' and hour == 12:
+                hour = 0
+
+            # Convert to datetime
+            due_date_str = f"{task['day']} {task['month']} {task['year']} {hour}:{task['minutes']}"
+            due_date = datetime.strptime(due_date_str, "%d %B %Y %H:%M")
+
+            # Get current date and time
+            now = datetime.now()
+
+            # Compare
+            if now > due_date and task['status'] == "incomplete":
+                print("Beyond due date!")
+                task['status'] = "missing"
+            else:
+                print("Still on time.")
+        
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
+   

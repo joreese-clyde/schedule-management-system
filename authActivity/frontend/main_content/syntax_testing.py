@@ -336,3 +336,134 @@ class UserAccount:
             #                                 fg_color="#C80909", hover_color="#F63737", corner_radius=100, anchor="ew",
             #                                 command=lambda r=rm_data: self.delete_schedule(r))  
             # option.grid(row=18, column=0, padx=20, pady=(0, 15), sticky="e")
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+#             # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#     # - - - - - - - - - - - - - 
+#         #Pending   | ROW 1
+#     # - - - - - - - - - - - - -
+   
+#         display4 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=400, border_color=box_border_color, border_width=1, corner_radius=15)
+#         display4.grid(row=1, column=0, sticky="w", padx=(70, 0), pady=(0, 30))
+        
+#         ctk.CTkFrame(display4, fg_color=box_border_color, border_width=1, height=1, width=550).grid(row=0, column=0, sticky="n", padx=10) #width setting (DO NOT REMOVE)
+        
+#         ctk.CTkLabel(display4, text=f"Pending", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 70), padx=10)
+        
+        
+        
+        
+        
+        
+        
+        
+
+# # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#     # - - - - - - - - - - - - - - - - 
+#         #Tomorrow's Due   | ROW 1
+#     # - - - - - - - - - - - - - - - - 
+   
+#         display5 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=400, border_color=box_border_color, border_width=1, corner_radius=15)
+#         display5.grid(row=1, column=0, sticky="e", padx=(0, 70), pady=(0, 30))
+        
+#         ctk.CTkFrame(display5, fg_color=box_border_color, border_width=1, height=1, width=550).grid(row=0, column=0, sticky="n", padx=10) #width setting (DO NOT REMOVE)
+        
+#         ctk.CTkLabel(display5, text=f"Tomorrow's Due", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 70), padx=10)
+        
+
+
+
+
+
+
+
+# # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#     # - - - - - - - - - - - - - - - 
+#         #Missing Tasks   | ROW 2
+#     # - - - - - - - - - - - - - - - 
+        
+#         display1 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=200, border_color=box_border_color, border_width=1, corner_radius=15)
+#         display1.grid(row=2, column=0, sticky="w", padx=(70, 0), pady=(0, 30))
+
+#         ctk.CTkFrame(display1, fg_color=box_border_color, border_width=1, height=1, width=250).grid(row=0, column=0, sticky="n", padx=10) #width setting (DO NOT REMOVE)
+        
+#         ctk.CTkLabel(display1, text=f"Missing Tasks", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 70), padx=10)
+
+
+
+
+
+
+
+
+
+# # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#     # - - - - - - - - - - - - - - - - 
+#         #Completed Tasks   | ROW 2
+#     # - - - - - - - - - - - - - - - - 
+   
+#         display2 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=200, border_color=box_border_color, border_width=1, corner_radius=15)
+#         display2.grid(row=2, column=0, sticky="w", padx=(370, 0), pady=(0, 30))
+        
+#         ctk.CTkFrame(display2, fg_color=box_border_color, border_width=1, height=1, width=250).grid(row=0, column=0, sticky="n", padx=10) #width setting (DO NOT REMOVE)
+        
+#         ctk.CTkLabel(display2, text=f"Completed Tasks", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 70), padx=10)
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+# # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#     # - - - - - - - - - - - - - - - - 
+#         #Number of Books   | ROW 2
+#     # - - - - - - - - - - - - - - - - 
+   
+#         display3 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=200, border_color=box_border_color, border_width=1, corner_radius=15)
+#         display3.grid(row=2, column=0, sticky="e", padx=(0, 370), pady=(0, 30))
+        
+#         ctk.CTkFrame(display3, fg_color=box_border_color, border_width=1, height=1, width=250).grid(row=0, column=0, sticky="n", padx=10) #width setting (DO NOT REMOVE)
+        
+#         ctk.CTkLabel(display3, text=f"Number of Books", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 70), padx=10)
+        
+
+    
+    
+    
+# # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#     # - - - - - - - - - - - - - - - - 
+#         #Number of Subjects   | ROW 2
+#     # - - - - - - - - - - - - - - - - 
+   
+#         display3 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=200, border_color=box_border_color, border_width=1, corner_radius=15)
+#         display3.grid(row=2, column=0, sticky="e", padx=(0, 70), pady=(0, 30))
+        
+#         ctk.CTkFrame(display3, fg_color=box_border_color, border_width=1, height=1, width=250).grid(row=0, column=0, sticky="n", padx=10) #width setting (DO NOT REMOVE)
+        
+#         ctk.CTkLabel(display3, text=f"Number of Subjects", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 70), padx=10)

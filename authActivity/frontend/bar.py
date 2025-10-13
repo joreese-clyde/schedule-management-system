@@ -38,7 +38,11 @@ class Bar(tk.Frame):
         self.left_sidebarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", padx=10)
         self.left_sidebarFrame.pack(fill="y", side="left")
         self.left_sidebarFrame.pack_propagate(False)
-
+        
+        # subtle shadow line beside the sidebar
+        self.sidebar_shadow = ctk.CTkFrame(self.backFrame, fg_color="#d9d9d9", width=3, corner_radius=0)
+        self.sidebar_shadow.pack(fill="y", side="left")
+       
         #content frame
         self.contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised")
         self.contentFrame.pack(fill="both", side="right", expand=True)
@@ -71,6 +75,8 @@ class Bar(tk.Frame):
         self.current_frame = None     
         
     def handle_logout(self):
+        
+        self.backend.logout_user()
         if self.on_logout: # fire callback
             self.on_logout() 
               
@@ -187,7 +193,7 @@ class Bar(tk.Frame):
         ).pack(padx=2, pady=(4,8))
 
 
-    def open_change_password_window(self):
+    def open_change_password_window(self): #username, password
         # change_pw_window = ctk.CTkToplevel(self)
         # change_pw_window.title("Change Password")
         # change_pw_window.geometry("300x200")
@@ -198,6 +204,8 @@ class Bar(tk.Frame):
         # new_pw_entry.pack(pady=5)
 
         # ctk.CTkButton(change_pw_window, text="Save", command=lambda: print("Password changed")).pack(pady=10)
+        
+        #self.backend.change_password(username, password)
         pass
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
