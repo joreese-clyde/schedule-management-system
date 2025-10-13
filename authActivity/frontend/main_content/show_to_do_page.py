@@ -12,7 +12,7 @@ from utils.resource_path import resource_path
 
 class ShowToDoPage(ctk.CTkFrame):
     def __init__(self, master, backend):
-        super().__init__(master, fg_color="#f0f0f0")
+        super().__init__(master, fg_color="#F0F0F0")
         self.current_frame = None
         self.backend = backend
                  
@@ -32,6 +32,8 @@ class ShowToDoPage(ctk.CTkFrame):
         #check
         print(name, "button is working!")
         
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+       
     def save_task(self, title, month, day, year, hour, minutes, period, description):
         self.backend.save_user_task(title, month, day, year, hour, minutes, period, description)
         # print(title)
@@ -44,7 +46,8 @@ class ShowToDoPage(ctk.CTkFrame):
         # print(description)
         self.show_to_do()
 
-    
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ 
     def edit_task(self, title, month, day, year, hour, minutes, period, description, task_id):
         # print(title)
         # print(month)
@@ -59,38 +62,44 @@ class ShowToDoPage(ctk.CTkFrame):
         
         self.show_to_do()
         
-    def remove_task(self, remove_frame, task_id):
-        remove_frame.destroy()
-        
-        if getattr(self, "option_popup_visible", False) and getattr(self, "last_button_clicked", None) == button:
-            self.option_frame.place_forget()
-            self.option_popup_visible = False
+ # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+      
+    def pop_up_options(self, mode, task_id):
+    
+        # if getattr(self, "option_popup_visible", False) and getattr(self, "last_button_clicked", None) == button:
+        #     self.option_frame.place_forget()
+        #     self.option_popup_visible = False
         
         if getattr(self, "delete_subject", None) and self.delete_subject.winfo_exists():
             self.delete_subject.destroy()
         if getattr(self, "delete_frame", None) and self.delete_frame.winfo_exists():
             self.delete_frame.destroy()
-        self.delete_popup_visible = False
+        self.delete_popup_visible = False  
         
+        if mode == "remove":
+            del self.backend.accounts[self.backend.current_user]["task"][task_id]
+            #check
+            print(self.backend.accounts)
+        elif mode == "done":
+            self.backend.accounts[self.backend.current_user]["task"][task_id]["status"] = "complete"
+        elif mode == "not done":
+            self.backend.accounts[self.backend.current_user]["task"][task_id]["status"] = "incomplete"
         
-        
-        
-        
-        del self.backend.accounts[self.backend.current_user]["task"][task_id]
-        #check
-        print(self.backend.accounts)
         self.show_to_do()
+        
+ # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
     def _close_option_popup(self):
         if getattr(self, "option_frame", None) and self.option_frame.winfo_exists():
             self.option_frame.destroy()
-        self.option_popup_visible = False                   
+        self.option_popup_visible = False 
+                          
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
-    def delete_task(self, remove_frame=None, task_id=None):
+    def delete_task(self, task_id=None):
 
-        if remove_frame is not None and task_id is not None:
-            rm_frame = remove_frame
+        if task_id is not None:
+
             rm_task = task_id
             #check
             print(rm_task)
@@ -132,14 +141,74 @@ class ShowToDoPage(ctk.CTkFrame):
         
         ctk.CTkButton(self.delete_subject, text="Yes", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
                                         fg_color="#091CC8", hover_color="#374AF6", corner_radius=100, anchor="ew",
-                                        command=lambda: (self.delete_task(), self.remove_task(rm_frame, rm_task), )
+                                        command=lambda: (self.delete_task(), self.pop_up_options("remove", rm_task))
                                         ).grid(row=1, column=0, padx=40, pady=(15, 10), sticky="e")
         ctk.CTkButton(self.delete_subject, text="No", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
                                         fg_color="#C80909", hover_color="#F63737", corner_radius=100, anchor="ew",
                                         command=lambda: self.delete_task()
                                         ).grid(row=1, column=0, padx=40, pady=(15, 10), sticky="w") 
         
-                     
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+    def button_popup_option(self, mode=None, tasks=None, task_data=None, button=None):
+        color1 = "#ffffff"
+        color2= "#ECF4FF"
+        # Check if popup already exists
+        if hasattr(self, "option_frame"):
+            # If popup is visible and same button clicked → hide it
+            if getattr(self, "option_popup_visible", False) and getattr(self, "last_button_clicked", None) == button:
+                self.option_frame.place_forget()
+                self.option_popup_visible = False
+                return
+            else:
+                if self.option_frame.winfo_exists():
+                    self.option_frame.place_forget()
+
+        # Mark this button as last clicked
+        self.last_button_clicked = button
+        self.option_popup_visible = True
+
+        # Get button position
+        if button is not None:
+            btn = button
+            bx = btn.winfo_rootx() - self.winfo_rootx()  # X relative to parent
+            by = btn.winfo_rooty() - self.winfo_rooty()
+            bw = btn.winfo_width()
+            bh = btn.winfo_height()
+
+        # Create popup frame (if not exists yet)
+        if not hasattr(self, "option_frame") or not self.option_frame.winfo_exists():
+            self.option_frame = ctk.CTkFrame(self, fg_color=color1, corner_radius=12)
+
+        # Place it below the button
+        self.option_frame.place(x=bx+25, y=by+25)
+
+        # Clear old widgets before adding new (optional)
+        for widget in self.option_frame.winfo_children():
+            widget.destroy()
+        
+        
+        
+        tsks = tasks
+        tsk_data = task_data
+        print(tsks) #all the task list (inside 'task': {})
+        print(tsk_data) #the one with task_id (task_2)
+        ctk.CTkButton(self.option_frame, text="Edit", text_color="black", fg_color=color2, height=27, width=100, 
+                    font=("Ubuntu", 12, "bold"), anchor="w", bg_color=color1, hover_color="#D7E8FF", command=lambda t=tsk_data:(self.create_task("edit", tsks, t), self._close_option_popup())
+                    ).grid(row=0, column=0)
+
+        ctk.CTkButton(self.option_frame, text="Delete", text_color="black", fg_color=color2, height=27, width=100, 
+                    font=("Ubuntu", 12, "bold"), anchor="w", bg_color=color1, hover_color="#D7E8FF", command=lambda t=tsk_data: (self.delete_task(t), self._close_option_popup())
+                    ).grid(row=1, column=0)
+        opt = ctk.CTkButton(self.option_frame, text="Done", text_color="black", fg_color=color2, height=27, width=100, 
+                    font=("Ubuntu", 12, "bold"), anchor="w", bg_color=color1, hover_color="#D7E8FF", )
+        opt.grid(row=2, column=0)
+        
+        if mode is None:
+            opt.configure(text="Done", command=lambda: self.pop_up_options("done", tsk_data))
+        elif mode == "not done":
+            opt.configure(text="Not Done", command=lambda: self.pop_up_options("not done", tsk_data))
+ 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
     def create_task(self, mode="create", tasks=None, task_data=None):
@@ -210,7 +279,7 @@ class ShowToDoPage(ctk.CTkFrame):
         year_opt.grid(row=4, column=0, padx=(300, 0), pady=(0, 10), sticky="w")
         
         #Time
-        ctk.CTkLabel(self.create_to_do, text="Time", text_color="#606060", font=("Ubuntu", 12)).grid(row=5, column=0, sticky="w", padx=20)
+        ctk.CTkLabel(self.create_to_do, text="Deadline", text_color="#606060", font=("Ubuntu", 12)).grid(row=5, column=0, sticky="w", padx=20)
         
         hour = ctk.CTkEntry(self.create_to_do, placeholder_text="hour", text_color="black", fg_color=color1, border_width=1, 
                             border_color="#e6e6e6", font=("Arial", 15), width=90, height=30)
@@ -290,126 +359,211 @@ class ShowToDoPage(ctk.CTkFrame):
                                             t_id
                                             )
                                         ))
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-    def button_popup_option(self,tasks, task_data, button, rm_frame):
-        pass
-        color1 = "#ffffff"
-        color2= "#ECF4FF"
-        # Check if popup already exists
-        if hasattr(self, "option_frame"):
-            # If popup is visible and same button clicked → hide it
-            if getattr(self, "option_popup_visible", False) and getattr(self, "last_button_clicked", None) == button:
-                self.option_frame.place_forget()
-                self.option_popup_visible = False
-                return
-            else:
-                if self.option_frame.winfo_exists():
-                    self.option_frame.place_forget()
-
-        # Mark this button as last clicked
-        self.last_button_clicked = button
-        self.option_popup_visible = True
-
-        # Get button position
-        bx = button.winfo_rootx() - self.winfo_rootx()  # X relative to parent
-        by = button.winfo_rooty() - self.winfo_rooty()
-        bw = button.winfo_width()
-        bh = button.winfo_height()
-
-        # Create popup frame (if not exists yet)
-        if not hasattr(self, "option_frame") or not self.option_frame.winfo_exists():
-            self.option_frame = ctk.CTkFrame(self, fg_color=color1, corner_radius=12)
-
-        # Place it below the button
-        self.option_frame.place(x=bx+25, y=by+25)
-
-        # Clear old widgets before adding new (optional)
-        for widget in self.option_frame.winfo_children():
-            widget.destroy()
-
-        # Example popup content
-        ctk.CTkButton(self.option_frame, text="Edit", text_color="black", fg_color=color2, height=27, width=100, 
-                      font=("Ubuntu", 12, "bold"), anchor="w", bg_color=color1, hover_color="#D7E8FF", command=lambda t=task_data:(self.create_task("edit", tasks, t), self._close_option_popup())
-                      ).grid(row=0, column=0)
-
-        ctk.CTkButton(self.option_frame, text="Delete", text_color="black", fg_color=color2, height=27, width=100, 
-                      font=("Ubuntu", 12, "bold"), anchor="w", bg_color=color1, hover_color="#D7E8FF", command=lambda r=rm_frame, t=task_data: (self.delete_task(r, t), self._close_option_popup())
-                      ).grid(row=1, column=0)
-    
-
-                 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
     def show_to_do(self):
         self.clear_frame()
+        #Colors
         color1 = "#ffffff"
-
+        fg = "#ffffff"
+        FGlightgrey = "#f0f0f0"
+        BGlightgrey = "#f0f0f0"
+        box_border_color = "#CFCFCF"
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+        #Missing Task     | BOX 1
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
         
-        taskFrame = ctk.CTkFrame(self, fg_color=color1, corner_radius=15)
-        taskFrame.pack(pady=20, fill="y")
+        mainFrame = ctk.CTkFrame(self, fg_color=FGlightgrey)
+        mainFrame.pack()
+
+        tasks = self.backend.accounts[self.backend.current_user]["task"]        #get user task record
+        
+        box1_frame = ctk.CTkFrame(mainFrame, fg_color=color1, bg_color=BGlightgrey, border_color=box_border_color, border_width=1, corner_radius=15)
+        box1_frame.grid(row=0, column=0, rowspan=2, pady=(10, 0))
 
         #Width setting
-        ctk.CTkLabel(taskFrame, text="", width=700, height=1).grid(row=0, column=0)
-        label = ctk.CTkLabel(taskFrame, text="My Tasks", text_color="black", font=("Ubuntu", 18, "bold"))
+        #ctk.CTkLabel(box1_frame, text="", width=500, height=1).grid(row=0, column=0, pady=1)
+        ctk.CTkFrame(box1_frame, fg_color=fg, border_width=1, height=1, width=500).grid(row=0, column=0, sticky="n", pady=5) #width setting (DO NOT REMOVE)
+        label = ctk.CTkLabel(box1_frame, text="My Tasks", text_color="black", font=("Ubuntu", 18, "bold"))
         label.grid(row=0, column=0, sticky="w", padx=(20, 0), pady=15)
         
-        # line = ctk.CTkFrame(taskFrame, fg_color="#BCBCBC", height=1, width=690, border_width=1)
-        # line.grid(row=1, column=0, sticky="s", pady=(0, 5))
         
         if not self.backend.accounts[self.backend.current_user]["task"]:
             openf_icon = Image.open(resource_path("assets/images/main_contents/to_do_icons/no_task.png"))
             icon_img = ctk.CTkImage(light_image=openf_icon, dark_image=openf_icon, size=(100, 100))
-            note = ctk.CTkLabel(taskFrame, image=icon_img, text="        ", compound="right")
+            note = ctk.CTkLabel(box1_frame, image=icon_img, text="        ", compound="right")
             note.grid(row=2, column=0, pady=(50, 5))
             
-            note = ctk.CTkLabel(taskFrame, text="No tasks yet", text_color="#8B8989", font=("Ubuntu", 15))
-            note.grid(row=3, column=0, pady=(10, 100))
+            note = ctk.CTkLabel(box1_frame, text="No tasks yet", text_color="#8B8989", font=("Ubuntu", 15))
+            note.grid(row=3, column=0, pady=(10, 310))
         else:
-            index = 1
-            tasks = self.backend.accounts[self.backend.current_user]["task"]
+            index = 0
             
-            scroll = ctk.CTkScrollableFrame(taskFrame, fg_color=color1, width=700, height=500)
-            scroll.grid(row=index + 1, column=0)
+            scroll = ctk.CTkScrollableFrame(box1_frame, fg_color=color1, width=500, height=480)
+            scroll.grid(row=index + 1, column=0, padx=1)
             
             for task_data in tasks:
                 task = tasks[task_data]
-                print(task_data)
-                
-                
-                check_box_frame = ctk.CTkFrame(scroll, fg_color=color1, corner_radius=15, width=700)
-                check_box_frame.grid(row=index, column=0, sticky="n")
-                
-                width = ctk.CTkFrame(check_box_frame, fg_color=color1, width=690, height=1)
-                width.grid(row=index, column=0, sticky="n")
+                if task['status'] == "incomplete":
+                    print(task_data) #check input
+                    
+                    
+                    check_box_frame = ctk.CTkFrame(scroll, fg_color=color1, corner_radius=15, width=500)
+                    check_box_frame.grid(row=index, column=0, sticky="n")
+                    
+                    width = ctk.CTkFrame(check_box_frame, fg_color=color1, width=490, height=1)
+                    width.grid(row=index, column=0, sticky="n")
+                    
+                    #Three dots
+                    three_dots = ctk.CTkButton(check_box_frame, text="⋮", height=10, width=10, corner_radius=15, font=("Ubuntu", 20), text_color="black",
+                                            fg_color=color1, hover_color="#e1e1e1")
+                    three_dots.configure(command=lambda t=task_data, b=three_dots: self.button_popup_option(None, tasks, t, b))
+                    three_dots.grid(row=index, column=0, sticky="w", padx=20, pady=(10, 0))
+                    
+                    
+                    task_title = ctk.CTkLabel(check_box_frame, text=f"{task['title']}", font=("Arial", 15), text_color="black", wraplength=250)
+                    task_title.grid(row=index, column=0, sticky="w", padx=45, pady=(10, 0))
+                    
+                    date = ctk.CTkLabel(check_box_frame, text=f"{task['month']} {task['day']}, {task['year']}", font=("Arial", 15), text_color="black",)
+                    date.grid(row=index, column=0, sticky="e", padx=25, pady=(5, 0))
+
+                    
+                    
+                    index += 1
+                    
+                    task_description = ctk.CTkLabel(check_box_frame, text=f"{task['description']}", font=("Arial", 15), text_color="#7A7878", height=1,
+                                                    wraplength=250, justify="left")
+                    task_description.grid(row=index, column=0, sticky="w", padx=45, pady=(0, 5))
+
+                    time = ctk.CTkLabel(check_box_frame, text=f"{task['hour']}:{task['minutes']} {task['period']}", font=("Arial", 15), text_color="black", height=1)
+                    time.grid(row=index, column=0, sticky="e", padx=25, pady=(0, 5))
+                    index += 1
+
+                    spacing = ctk.CTkLabel(box1_frame, text="", height=1)
+                    spacing.grid(row=2, column=0)
+        
+    
+    
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -                   
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+        #Missing Task     | BOX 2
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -               
+    
+        box2_frame = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=BGlightgrey, border_color=box_border_color, border_width=1, corner_radius=15)
+        box2_frame.grid(row=0, column=1, sticky="ns", padx=(20, 0), pady=(20, 20))
+        
+        ctk.CTkFrame(box2_frame, fg_color=fg, border_width=1, height=1, width=350).grid(row=0, column=0, sticky="n", pady=5) #width setting (DO NOT REMOVE)
+        
+        ctk.CTkLabel(box2_frame, text=f"Missing", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 10), padx=10)
+        
+        scroll_b2 = ctk.CTkScrollableFrame(box2_frame, height=200, width=350, fg_color=fg)
+        scroll_b2.grid(row=1, column=0, padx=1)
+
+        index_b2 = 0
+        for task_data in tasks:
+            task = tasks[task_data]
+            if task['status'] == "missing":
+                print(task, "missing!")  #check input
+
+                completed_taskframe = ctk.CTkFrame(scroll_b2, fg_color=color1, corner_radius=15, width=350)
+                completed_taskframe.grid(row=index_b2, column=0, sticky="n")
+        
+                ctk.CTkFrame(completed_taskframe, fg_color=color1, width=350, height=1).grid(row=index_b2, column=0, sticky="n")
                 
                 #Three dots
-                three_dots = ctk.CTkButton(check_box_frame, text="⋮", height=10, width=10, corner_radius=15, font=("Ubuntu", 20), text_color="black",
+                three_dots = ctk.CTkButton(completed_taskframe, text="⋮", height=10, width=10, corner_radius=15, font=("Ubuntu", 20), text_color="black",
                                          fg_color=color1, hover_color="#e1e1e1")
-                three_dots.configure(command=lambda t=task_data, b=three_dots, rm=check_box_frame: self.button_popup_option(tasks, t, b, rm))
+                three_dots.configure(command=lambda t=task_data, b=three_dots: self.button_popup_option(None, tasks, t, b))
                 three_dots.grid(row=index, column=0, sticky="w", padx=20, pady=(10, 0))
                 
                 
-                check_task = ctk.CTkLabel(check_box_frame, text=f"{task['title']}", font=("Arial", 15), text_color="black")
-                check_task.grid(row=index, column=0, sticky="w", padx=45, pady=(10, 0))
+                task_title = ctk.CTkLabel(completed_taskframe, text=f"{task['title']}", font=("Arial", 15), text_color="black", wraplength=150)
+                task_title.grid(row=index, column=0, sticky="w", padx=45, pady=(10, 0))
                 
-                date = ctk.CTkLabel(check_box_frame, text=f"{task['month']} {task['day']}, {task['year']}", font=("Arial", 15), text_color="black",)
+                date = ctk.CTkLabel(completed_taskframe, text=f"{task['month']} {task['day']}, {task['year']}", font=("Arial", 15), text_color="black",)
                 date.grid(row=index, column=0, sticky="e", padx=25, pady=(5, 0))
 
                 
                 
                 index += 1
                 
-                task_description = ctk.CTkLabel(check_box_frame, text=f"{task['description']}", font=("Arial", 15), text_color="#7A7878", height=1,
-                                                wraplength=400, justify="left")
+                task_description = ctk.CTkLabel(completed_taskframe, text=f"{task['description']}", font=("Arial", 15), text_color="#7A7878", height=1,
+                                                wraplength=150, justify="left")
                 task_description.grid(row=index, column=0, sticky="w", padx=45, pady=(0, 5))
 
-                time = ctk.CTkLabel(check_box_frame, text=f"{task['hour']}:{task['minutes']} {task['period']}", font=("Arial", 15), text_color="black", height=1)
+                time = ctk.CTkLabel(completed_taskframe, text=f"{task['hour']}:{task['minutes']} {task['period']}", font=("Arial", 15), text_color="black", height=1)
                 time.grid(row=index, column=0, sticky="e", padx=25, pady=(0, 5))
                 index += 1
+                
+                index_b2 += 1
+    
+        
+        ctk.CTkFrame(box2_frame, fg_color=fg, border_width=1, height=1, width=350).grid(row=2, column=0, sticky="n", pady=5) #bottom width setting (DO NOT REMOVE)
+        
+        
+    
+        
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -                 
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+        #Completed Task     | BOX 3
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -               
+    
 
-                spacing = ctk.CTkLabel(taskFrame, text="", height=1)
-                spacing.grid(row=index, column=0)
+        
+        box3_frame = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=BGlightgrey, border_color=box_border_color, border_width=1, corner_radius=15)
+        box3_frame.grid(row=1, column=1, sticky="ns", padx=(20, 0), pady=(0, 20))
+        
+        ctk.CTkFrame(box3_frame, fg_color=fg, border_width=1, height=1, width=350).grid(row=0, column=0, sticky="n", pady=5) #width setting (DO NOT REMOVE)
+        
+        ctk.CTkLabel(box3_frame, text=f"Done ", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 10), padx=10)
+
+        scroll_b3 = ctk.CTkScrollableFrame(box3_frame, height=200, width=350, fg_color=fg)
+        scroll_b3.grid(row=1, column=0, padx=1)
+        
+        index_b3 = 0
+        for task_data in tasks:
+            task = tasks[task_data]
+            if task['status'] == "complete":
+                print(task, "complete!")  #check input
+
+                completed_taskframe = ctk.CTkFrame(scroll_b3, fg_color=color1, corner_radius=15, width=350)
+                completed_taskframe.grid(row=index_b3, column=0, sticky="n")
+        
+                ctk.CTkFrame(completed_taskframe, fg_color=color1, width=350, height=1).grid(row=index_b3, column=0, sticky="n")
+                
+                #Three dots
+                three_dots = ctk.CTkButton(completed_taskframe, text="⋮", height=10, width=10, corner_radius=15, font=("Ubuntu", 20), text_color="black",
+                                         fg_color=color1, hover_color="#e1e1e1")
+                three_dots.configure(command=lambda t=task_data, b=three_dots: self.button_popup_option("not done", tasks, t, b))
+                three_dots.grid(row=index, column=0, sticky="w", padx=20, pady=(10, 0))
+                
+                
+                task_title = ctk.CTkLabel(completed_taskframe, text=f"{task['title']}", font=("Arial", 15), text_color="black", wraplength=120)
+                task_title.grid(row=index, column=0, sticky="w", padx=45, pady=(10, 0))
+                
+                date = ctk.CTkLabel(completed_taskframe, text=f"{task['month']} {task['day']}, {task['year']}", font=("Arial", 15), text_color="black",)
+                date.grid(row=index, column=0, sticky="e", padx=25, pady=(5, 0))
+
+                
+                
+                index += 1
+                
+                task_description = ctk.CTkLabel(completed_taskframe, text=f"{task['description']}", font=("Arial", 15), text_color="#7A7878", height=1,
+                                                wraplength=120, justify="left")
+                task_description.grid(row=index, column=0, sticky="w", padx=45, pady=(0, 5))
+
+                time = ctk.CTkLabel(completed_taskframe, text=f"{task['hour']}:{task['minutes']} {task['period']}", font=("Arial", 15), text_color="black", height=1)
+                time.grid(row=index, column=0, sticky="e", padx=25, pady=(0, 5))
+                index += 1
+                
+                index_b3 += 1
+        
+        
+        
+        ctk.CTkFrame(box3_frame, fg_color=fg, border_width=1, height=1, width=300).grid(row=2, column=0, sticky="n", pady=5) #bottom width setting (DO NOT REMOVE)
         
         self.current_frame = self
         return self
