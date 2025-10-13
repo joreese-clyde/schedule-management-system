@@ -412,14 +412,55 @@ class ShowCalendarPage(ctk.CTkFrame):
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
     def borrow_book(self, borrow_date):
-        """Borrow a book only if no unreturned book exists"""
-        # Check if there’s any unreturned book
+        """Show popup asking how many books to borrow"""
+
+        # ✅ Remove old popups
+        if self.active_popup:
+            for w in self.active_popup:
+                w.destroy()
+            self.active_popup = None
+
+       
+        # Place popup beside the month title (row 0, column 2)
+        popup_frame = ctk.CTkFrame(self.calendar_frame, fg_color="#E8F6F3", corner_radius=10)
+        popup_frame.grid(row=0, column=1, padx=(20, 0), pady=(20, 10), sticky="w")
+
+
+        # Label
+        lbl = ctk.CTkLabel(popup_frame, text="How many books you borrow dawg?", text_color="black")
+        lbl.pack(pady=(8, 4), padx=10)
+
+        # Entry field
+        count_entry = ctk.CTkEntry(popup_frame, placeholder_text="Enter number", width=120)
+        count_entry.pack(pady=4)
+
+        # Confirm button
+        confirm_btn = ctk.CTkButton(
+            popup_frame,
+            text="Confirm",
+            fg_color="#354eab",
+            text_color="white",
+            command=lambda: self.confirm_borrow_book(borrow_date, count_entry.get())
+        )
+        confirm_btn.pack(pady=(6, 8))
+
+    def confirm_borrow_book(self, borrow_date, count_text):
+        """Validate number input then borrow book"""
+        try:
+            count = int(count_text)
+            if count <= 0:
+                raise ValueError
+        except ValueError:
+            if self.show_notification:
+                self.show_notification("Please enter a valid number of books.")
+            return
+
+        # Check if user still has unreturned books
         for record in self.borrowed_books.values():
             if not record["returned"]:
-
                 if self.show_notification:
                     self.show_notification("You must return your current book before borrowing another.")
-                return  # Stop the function here
+                return
 
         # Compute return date (+3 days, skip Sunday)
         return_date = borrow_date + timedelta(days=3)
@@ -427,23 +468,18 @@ class ShowCalendarPage(ctk.CTkFrame):
             return_date += timedelta(days=1)
 
         date_key = return_date.strftime("%Y-%m-%d")
-
-        # Store borrowing record
         self.borrowed_books[date_key] = {
             "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
             "returned": False,
+            "book_count": count,
         }
 
         if self.show_notification:
-            self.show_notification(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
+            self.show_notification(f"Borrowed {count} book(s) on {borrow_date.date()}, return by {return_date.date()}")
 
-        # Refresh calendar
+        # Refresh calendar and close popup
         self.show_calendar()
-
-        # Destroy any open popups
         if self.active_popup:
             for w in self.active_popup:
                 w.destroy()
             self.active_popup = None
-
-
