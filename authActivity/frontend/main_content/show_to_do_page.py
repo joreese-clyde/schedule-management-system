@@ -378,7 +378,8 @@ class ShowToDoPage(ctk.CTkFrame):
         
         mainFrame = ctk.CTkFrame(self, fg_color=FGlightgrey)
         mainFrame.pack()
-
+        
+        self.backend.check_task_due_date()                                      #To check if tasks are beyond due date
         tasks = self.backend.accounts[self.backend.current_user]["task"]        #get user task record
         
         box1_frame = ctk.CTkFrame(mainFrame, fg_color=color1, bg_color=BGlightgrey, border_color=box_border_color, border_width=1, corner_radius=15)
@@ -442,8 +443,8 @@ class ShowToDoPage(ctk.CTkFrame):
                     time.grid(row=index, column=0, sticky="e", padx=25, pady=(0, 5))
                     index += 1
 
-                    spacing = ctk.CTkLabel(box1_frame, text="", height=1)
-                    spacing.grid(row=2, column=0)
+            spacing = ctk.CTkLabel(box1_frame, text="", height=1)
+            spacing.grid(row=2, column=0)
         
     
     
@@ -464,6 +465,7 @@ class ShowToDoPage(ctk.CTkFrame):
 
         index_b2 = 0
         for task_data in tasks:
+            
             task = tasks[task_data]
             if task['status'] == "missing":
                 print(task, "missing!")  #check input
@@ -483,7 +485,7 @@ class ShowToDoPage(ctk.CTkFrame):
                 task_title = ctk.CTkLabel(completed_taskframe, text=f"{task['title']}", font=("Arial", 15), text_color="black", wraplength=150)
                 task_title.grid(row=index, column=0, sticky="w", padx=45, pady=(10, 0))
                 
-                date = ctk.CTkLabel(completed_taskframe, text=f"{task['month']} {task['day']}, {task['year']}", font=("Arial", 15), text_color="black",)
+                date = ctk.CTkLabel(completed_taskframe, text=f"{task['month']} {task['day']}, {task['year']}", font=("Arial", 15), text_color="#950F23",)
                 date.grid(row=index, column=0, sticky="e", padx=25, pady=(5, 0))
 
                 
@@ -494,7 +496,7 @@ class ShowToDoPage(ctk.CTkFrame):
                                                 wraplength=150, justify="left")
                 task_description.grid(row=index, column=0, sticky="w", padx=45, pady=(0, 5))
 
-                time = ctk.CTkLabel(completed_taskframe, text=f"{task['hour']}:{task['minutes']} {task['period']}", font=("Arial", 15), text_color="black", height=1)
+                time = ctk.CTkLabel(completed_taskframe, text=f"{task['hour']}:{task['minutes']} {task['period']}", font=("Arial", 15), text_color="#950F23", height=1)
                 time.grid(row=index, column=0, sticky="e", padx=25, pady=(0, 5))
                 index += 1
                 

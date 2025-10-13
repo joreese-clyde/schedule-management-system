@@ -1,3 +1,6 @@
+from datetime import datetime
+
+
 class UserAccount:
     def __init__(self):
         self.accounts = {
@@ -49,8 +52,8 @@ class UserAccount:
                          'month': 'October', 
                          'day': '10', 
                          'year': '2025', 
-                         'hour': 'asd', 
-                         'minutes': 'as', 
+                         'hour': '11', 
+                         'minutes': '12', 
                          'period': 'AM', 
                          'description': 'dasdas',
                          'status': 'missing'
@@ -60,8 +63,8 @@ class UserAccount:
                          'month': 'October', 
                          'day': '10', 
                          'year': '2025', 
-                         'hour': 'asd', 
-                         'minutes': 'asd', 
+                         'hour': '11', 
+                         'minutes': '13', 
                          'period': 'AM', 
                          'description': 'adsasd',
                          'status': 'incomplete' 
@@ -71,8 +74,8 @@ class UserAccount:
                         'month': 'October', 
                         'day': '10', 
                         'year': '2025', 
-                        'hour': 'asd', 
-                        'minutes': 'asd', 
+                        'hour': '11', 
+                        'minutes': '14', 
                         'period': 'AM', 
                         'description': 'daadad',
                         'status': 'complete'
@@ -314,8 +317,36 @@ class UserAccount:
         else:
             print("Invalid timetable. Please check for any mistakes.")
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
          
+    def check_task_due_date(self):
         
-    # def change_password(self):
-    #     pass
+        tasks = self.accounts[self.current_user]['task']
+        
+        for task_data in tasks:
+            task = tasks[task_data]
+        
+            # Convert to 24-hour format
+            hour = int(task['hour'])
+            if task['period'].upper() == 'PM' and hour != 12:
+                hour += 12
+            elif task['period'].upper() == 'AM' and hour == 12:
+                hour = 0
+
+            # Convert to datetime
+            due_date_str = f"{task['day']} {task['month']} {task['year']} {hour}:{task['minutes']}"
+            due_date = datetime.strptime(due_date_str, "%d %B %Y %H:%M")
+
+            # Get current date and time
+            now = datetime.now()
+
+            # Compare
+            if now > due_date and task['status'] == "incomplete":
+                print("Beyond due date!")
+                task['status'] = "missing"
+            else:
+                print("Still on time.")
+        
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
+   
