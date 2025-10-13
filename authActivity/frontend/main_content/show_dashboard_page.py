@@ -9,7 +9,7 @@ class ShowDashboardPage(ctk.CTkFrame):
         super().__init__(master, fg_color="#f0f0f0")
         self.current_frame = None
         self.backend = backend
-        self.user = self.backend.current_user
+
 
     def show_page(self, name):
         if name == "show_dashboard":
@@ -59,8 +59,8 @@ class ShowDashboardPage(ctk.CTkFrame):
         pfp_label.grid(row=0, column=0, padx=20, pady=20)
 
         # self.firstname = self.backend.firstname
-        firstname = self.backend.accounts[self.user]['personal_info']['firstname']
-        print(self.user)
+        firstname = self.backend.accounts[self.backend.current_user]['personal_info']['firstname']
+        print(firstname) #check input
         name_label = ctk.CTkLabel(profileFrame, text=f"Mabuhay! {firstname}", text_color="black", font=("Ubuntu", 45), anchor="w")
         name_label.grid(row=0, column=1, sticky="s", pady=(20, 70), padx=10)
         
