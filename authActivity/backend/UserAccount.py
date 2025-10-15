@@ -97,6 +97,9 @@ class UserAccount:
 
         if not name or not email:
             return "Name and Email cannot be empty"
+        
+        if "@" not in email or "." not in email:
+            return "Invalid email format"
 
         if not username or not password:
             return "Username and Password cannot be empty"
