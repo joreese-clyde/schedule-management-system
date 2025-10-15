@@ -133,7 +133,7 @@ class ShowCalendarPage(ctk.CTkFrame):
             "returned": False,
         }
 
-        # ✅ show message in bar.py instead of print
+        # show message in bar.py instead of print
         if self.show_notification:
             self.show_notification(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
 
@@ -155,7 +155,7 @@ class ShowCalendarPage(ctk.CTkFrame):
             "returned": False,
         }
 
-        # ✅ show message in bar.py instead of print
+        #
         if self.show_notification:
             self.show_notification(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
 
@@ -483,3 +483,34 @@ class ShowCalendarPage(ctk.CTkFrame):
             for w in self.active_popup:
                 w.destroy()
             self.active_popup = None
+
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    def sum_all_borrowed_books(self):
+        """Return total borrowed and unreturned books count"""
+        total_books = sum(
+            record.get("book_count", 0) for record in self.borrowed_books.values()
+        )
+        unreturned_books = sum(
+            record.get("book_count", 0)
+            for record in self.borrowed_books.values()
+            if not record["returned"]
+        )
+        return total_books, unreturned_books
+
+    def update_borrowed_summary(self):
+        """Show borrowed book totals in the UI"""
+        total, unreturned = self.sum_all_borrowed_books()
+        summary_text = f"Total Borrowed: {total} | Unreturned: {unreturned}"
+
+        # If the label already exists, just update it
+        if hasattr(self.master, "show_dashboard"):
+            self.master.show_dashboard()
+        else:
+            self.borrow_summary_label = ctk.CTkLabel(
+                self.calendar_frame,
+                text=summary_text,
+                font=("Ubuntu", 18, "bold"),
+                text_color="black",
+            )
+            # Place at top right corner of the calendar
+            self.borrow_summary_label.grid(row=0, column=5, columnspan=2, sticky="e", padx=20, pady=10)

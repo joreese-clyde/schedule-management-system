@@ -812,6 +812,234 @@ class Auth(tk.Frame):
 
         self.current_frame = backFrame
 
+
+
             
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
+    # def show_change_password(self):
+    #     self.clear_frame()
+
+    #     # === BACKGROUND FRAME ===
+    #     backFrame = ctk.CTkFrame(self, fg_color="#ECF4FF", width=10, height=520, corner_radius=20)
+    #     backFrame.place(relx=0.97, rely=0.60)
+    #     backFrame.pack(expand=True, fill="both")
+    #     backFrame.pack_propagate(False)
+
+    #     leftFrame = ctk.CTkFrame(backFrame, fg_color="#ECF4FF", corner_radius=0)
+    #     leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, relwidth=0.999, anchor="w")
+
+    #     original_img = Image.open(resource_path("assets/images/bg1.png"))
+    #     bg_image = ctk.CTkImage(light_image=original_img, size=(1500, 900))
+    #     bg_label = ctk.CTkLabel(leftFrame, text="", image=bg_image)
+    #     bg_label.place(relx=0.5, rely=0.5, anchor="center")
+
+    #     def resize_bg(event):
+    #         new_w, new_h = event.width, event.height
+    #         resized = original_img.resize((new_w, new_h))
+    #         new_ctk_img = ctk.CTkImage(light_image=resized, size=(new_w, new_h))
+    #         bg_label.configure(image=new_ctk_img)
+    #         bg_label.image = new_ctk_img
+
+    #     leftFrame.bind("<Configure>", resize_bg)
+
+    #     # === RIGHT FRAME (Change Password) ===
+    #     rightFrame = ctk.CTkFrame(
+    #         backFrame,
+    #         fg_color="#ffffff",
+    #         border_width=2,
+    #         border_color="#9D9D9D",
+    #         corner_radius=45,
+    #     )
+    #     rightFrame.place(relx=0.71, rely=0.60, relheight=1.0, relwidth=0.40, anchor="e")
+
+    #     # === HEADINGS ===
+    #     tk.Label(
+    #         rightFrame,
+    #         text="Change Password",
+    #         bg="#ffffff",
+    #         font=("Ubuntu", 30, "bold"),
+    #         fg="#2d3748",
+    #     ).place(relx=0.20, rely=0.15)
+
+    #     tk.Label(
+    #         rightFrame,
+    #         text="Update your account credentials",
+    #         bg="#ffffff",
+    #         font=("Arial", 15),
+    #         fg="#718096",
+    #     ).place(relx=0.26, rely=0.22)
+
+    #     # === CURRENT PASSWORD ===
+    #     tk.Label(
+    #         rightFrame,
+    #         text="Current Password",
+    #         bg="#ffffff",
+    #         font=("Ubuntu", 12, "bold"),
+    #         fg="#4a5568",
+    #     ).place(relx=0.26, rely=0.30)
+
+    #     current_pw_frame = ctk.CTkFrame(
+    #         rightFrame,
+    #         fg_color="#ffffff",
+    #         border_width=2,
+    #         border_color="#d1d1d1",
+    #         corner_radius=30,
+    #         width=313,
+    #         height=45,
+    #     )
+    #     current_pw_frame.place(relx=0.24, rely=0.33)
+
+    #     self.current_password_entry = ctk.CTkEntry(
+    #         current_pw_frame,
+    #         border_width=0,
+    #         font=("Arial", 14, "italic"),
+    #         placeholder_text="Enter Current Password",
+    #         placeholder_text_color="#a8a8a8",
+    #         text_color="black",
+    #         fg_color="#ffffff",
+    #         show="●",
+    #         width=275,
+    #         height=45,
+    #         corner_radius=30,
+    #     )
+    #     self.current_password_entry.place(x=0, y=0)
+
+    #     self.toggle_btn_current = ctk.CTkButton(
+    #         current_pw_frame,
+    #         text="👁",
+    #         width=30,
+    #         height=30,
+    #         fg_color="#ffffff",
+    #         text_color="#4a5568",
+    #         font=("Arial", 14),
+    #         hover_color="#f0f0f0",
+    #         corner_radius=30,
+    #         command=lambda: self.toggle_password_visibility(self.current_password_entry, self.toggle_btn_current),
+    #     )
+    #     self.toggle_btn_current.place(relx=0.85, rely=0.14)
+
+    #     # === NEW PASSWORD ===
+    #     tk.Label(
+    #         rightFrame,
+    #         text="New Password",
+    #         bg="#ffffff",
+    #         font=("Ubuntu", 12, "bold"),
+    #         fg="#4a5568",
+    #     ).place(relx=0.26, rely=0.42)
+
+    #     new_pw_frame = ctk.CTkFrame(
+    #         rightFrame,
+    #         fg_color="#ffffff",
+    #         border_width=2,
+    #         border_color="#d1d1d1",
+    #         corner_radius=30,
+    #         width=313,
+    #         height=45,
+    #     )
+    #     new_pw_frame.place(relx=0.24, rely=0.45)
+
+    #     self.new_password_entry = ctk.CTkEntry(
+    #         new_pw_frame,
+    #         border_width=0,
+    #         font=("Arial", 14, "italic"),
+    #         placeholder_text="Enter New Password",
+    #         placeholder_text_color="#a8a8a8",
+    #         text_color="black",
+    #         fg_color="#ffffff",
+    #         show="●",
+    #         width=275,
+    #         height=45,
+    #         corner_radius=30,
+    #     )
+    #     self.new_password_entry.place(x=0, y=0)
+
+    #     self.toggle_btn_new = ctk.CTkButton(
+    #         new_pw_frame,
+    #         text="👁",
+    #         width=30,
+    #         height=30,
+    #         fg_color="#ffffff",
+    #         text_color="#4a5568",
+    #         font=("Arial", 14),
+    #         hover_color="#f0f0f0",
+    #         corner_radius=30,
+    #         command=lambda: self.toggle_password_visibility(self.new_password_entry, self.toggle_btn_new),
+    #     )
+    #     self.toggle_btn_new.place(relx=0.85, rely=0.14)
+
+    #     # === CONFIRM NEW PASSWORD ===
+    #     tk.Label(
+    #         rightFrame,
+    #         text="Confirm New Password",
+    #         bg="#ffffff",
+    #         font=("Ubuntu", 12, "bold"),
+    #         fg="#4a5568",
+    #     ).place(relx=0.26, rely=0.54)
+
+    #     confirm_pw_frame = ctk.CTkFrame(
+    #         rightFrame,
+    #         fg_color="#ffffff",
+    #         border_width=2,
+    #         border_color="#d1d1d1",
+    #         corner_radius=30,
+    #         width=313,
+    #         height=45,
+    #     )
+    #     confirm_pw_frame.place(relx=0.24, rely=0.57)
+
+    #     self.confirm_password_entry = ctk.CTkEntry(
+    #         confirm_pw_frame,
+    #         border_width=0,
+    #         font=("Arial", 14, "italic"),
+    #         placeholder_text="Confirm New Password",
+    #         placeholder_text_color="#a8a8a8",
+    #         text_color="black",
+    #         fg_color="#ffffff",
+    #         show="●",
+    #         width=275,
+    #         height=45,
+    #         corner_radius=30,
+    #     )
+    #     self.confirm_password_entry.place(x=0, y=0)
+
+    #     self.toggle_btn_confirm = ctk.CTkButton(
+    #         confirm_pw_frame,
+    #         text="👁",
+    #         width=30,
+    #         height=30,
+    #         fg_color="#ffffff",
+    #         text_color="#4a5568",
+    #         font=("Arial", 14),
+    #         hover_color="#f0f0f0",
+    #         corner_radius=30,
+    #         command=lambda: self.toggle_password_visibility(self.confirm_password_entry, self.toggle_btn_confirm),
+    #     )
+    #     self.toggle_btn_confirm.place(relx=0.85, rely=0.14)
+
+    #     # === SUBMIT BUTTON ===
+    #     ctk.CTkButton(
+    #         rightFrame,
+    #         command=self.handle_change_password,
+    #         text="Update Password",
+    #         text_color="white",
+    #         font=("Arial", 15),
+    #         hover_color="#00145d",
+    #         width=170,
+    #         height=45,
+    #         fg_color="#354eab",
+    #         cursor="hand2",
+    #         corner_radius=35,
+    #     ).place(relx=0.36, rely=0.72)
+
+    #     # === GO BACK TO DASHBOARD OR LOGIN ===
+    #     tk.Label(rightFrame, text="Want to go back?", bg="#ffffff", fg="#718096", font=("Arial", 10)).place(relx=0.34, rely=0.78)
+    #     back_label = tk.Label(rightFrame, text="Cancel", bg="#ffffff", fg="#354eab", font=("Arial", 10, "bold"), cursor="hand2")
+    #     back_label.place(relx=0.54, rely=0.78)
+    #     back_label.bind("<Enter>", lambda e: back_label.config(font=("Arial", 10, "bold", "underline")))
+    #     back_label.bind("<Leave>", lambda e: back_label.config(font=("Arial", 10, "bold")))
+    #     back_label.bind("<Button-1>", self.switch_to_dashboard)
+
+    #     self.confirm_password_entry.bind("<Return>", self.handle_change_password)
+    #     self.master.bind("<Escape>", lambda e: self.switch_to_dashboard())
+
+    #     self.current_frame = backFrame

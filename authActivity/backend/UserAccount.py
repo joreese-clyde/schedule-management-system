@@ -349,4 +349,34 @@ class UserAccount:
         
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
-   
+    def handle_change_password(self, username, current_pass, new_pass, confirm_pass):
+        if not username or not current_pass or not new_pass or not confirm_pass:
+            return "Please fill in all fields!"
+
+        # Look for user account
+        user_found = None
+        for acc_name in self.accounts:
+            acc_data = self.accounts[acc_name]
+            if acc_data["u_account"]["username"] == username:
+                user_found = acc_data
+                break
+
+        if not user_found:
+            return "Username not found!"
+
+        # Check current password
+        if user_found["u_account"]["password"] != current_pass:
+            return "Incorrect current password!"
+
+        # Confirm new password match
+        if new_pass != confirm_pass:
+            return "Passwords do not match!"
+
+        # Check password length
+        if len(new_pass) < 6:
+            return "Password should be at least 6 characters!"
+
+        # Update password
+        user_found["u_account"]["password"] = new_pass
+        print(f"Password updated for user: {username}")
+        return "Password successfully changed!"

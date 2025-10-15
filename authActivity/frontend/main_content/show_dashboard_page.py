@@ -5,11 +5,11 @@ from utils.resource_path import resource_path  # Make sure this exists in your p
 
 
 class ShowDashboardPage(ctk.CTkFrame):
-    def __init__(self, master, backend):
+    def __init__(self, master, backend, calendar_page):
         super().__init__(master, fg_color="#f0f0f0")
         self.current_frame = None
         self.backend = backend
-
+        self.calendar_page = calendar_page
 
     def show_page(self, name):
         if name == "show_dashboard":
@@ -24,12 +24,11 @@ class ShowDashboardPage(ctk.CTkFrame):
     def testing_function(self, name):
         print(name, "button is working!")
 
-
     def show_dashboard(self):
         
-    # - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - 
         #user Profile   | ROW 0
-    # - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - 
         
         # Clear any previous frames
         self.clear_frame()
@@ -65,15 +64,14 @@ class ShowDashboardPage(ctk.CTkFrame):
         name_label.grid(row=0, column=1, sticky="s", pady=(20, 70), padx=10)
         
         
-        
         box_border_color = "#CFCFCF"
         
         
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    # - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - 
         #Announcement   | ROW 1
-    # - - - - - - - - - - - - -
+        # - - - - - - - - - - - - -
    
         display4 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=BGlightgrey, border_color=box_border_color, border_width=1, corner_radius=15)
         display4.grid(row=1, column=0, sticky="ns", padx=(0, 500), pady=(0, 30))
@@ -85,19 +83,15 @@ class ShowDashboardPage(ctk.CTkFrame):
         scroll1 = ctk.CTkScrollableFrame(display4, height=200, width=450, fg_color=fg)
         scroll1.grid(row=1, column=0, padx=1)
         
-        
-        
-        
-        
         ctk.CTkFrame(display4, fg_color=fg, border_width=1, height=1, width=450).grid(row=2, column=0, sticky="n", pady=5) #bottom width setting (DO NOT REMOVE)
         
 
         
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    # - - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - - 
         #Reminder   | ROW 1
-    # - - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - - 
    
         display5 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=BGlightgrey, border_color=box_border_color, border_width=1, corner_radius=15)
         display5.grid(row=1, column=0, sticky="ns", padx=(500, 0), pady=(0, 30),rowspan=2)
@@ -107,13 +101,8 @@ class ShowDashboardPage(ctk.CTkFrame):
         ctk.CTkLabel(display5, text=f"Reminder", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 10), padx=10)
         
 
-
         scroll1 = ctk.CTkScrollableFrame(display5, height=400, width=450, fg_color=fg)
         scroll1.grid(row=1, column=0, padx=1)
-        
-        
-        
-        
         
         ctk.CTkFrame(display5, fg_color=fg, border_width=1, height=1, width=450).grid(row=2, column=0, sticky="n", pady=5) #bottom width setting (DO NOT REMOVE)
 
@@ -121,15 +110,10 @@ class ShowDashboardPage(ctk.CTkFrame):
 
 
 
-
-
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    # - - - - - - - - - - - - - - - 
-# Number of Books   | ROW 2
-# - - - - - - - - - - - - - - - 
-# - - - - - - - - - - - - - - - 
-# Number of Books   | ROW 2
-# - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - 
+        # Number of Books   | ROW 2
+        # - - - - - - - - - - - - - - - 
         display1 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=BGlightgrey,
                                     border_color=box_border_color, border_width=1, corner_radius=15)
         display1.grid(row=2, column=0, sticky="ns", padx=(0, 750), pady=(0, 30))
@@ -139,49 +123,47 @@ class ShowDashboardPage(ctk.CTkFrame):
         ctk.CTkLabel(display1, text="Number of Books", text_color="black",
                         font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 10), padx=10)
 
-            # ✅ Safely pull borrow info from frontend (calendar)
+        # ✅ fixed indentation here
         try:
-                borrowed_books = self.frontend.borrowed_books
-                total_books = sum(record.get("book_count", 0) for record in borrowed_books.values())
-                returned_books = sum(record.get("book_count", 0) for record in borrowed_books.values() if record.get("returned"))
-                unreturned_books = total_books - returned_books
-        except AttributeError:
+            if self.calendar_page:
+                total_books, unreturned_books = self.calendar_page.sum_all_borrowed_books()
+                returned_books = total_books - unreturned_books
+            else:
                 total_books = returned_books = unreturned_books = 0
+        except Exception:
+            total_books = returned_books = unreturned_books = 0
 
-            # ✅ Main count display
+        # Display labels as before
         book_count_label = ctk.CTkLabel(
-                display1,
-                text=f"{total_books}",
-                text_color=("#333333", "#ffffff"),
-                font=("Ubuntu", 30, "bold")
-            )
+            display1,
+            text=f"{total_books}",
+            text_color=("#333333", "#ffffff"),
+            font=("Ubuntu", 30, "bold")
+        )
         book_count_label.grid(row=1, column=0, pady=(10, 5))
 
-            # ✅ Small details
         returned_label = ctk.CTkLabel(
-                display1,
-                text=f"Returned: {returned_books}",
-                text_color=("#008000", "#80ff80"),
-                font=("Ubuntu", 14)
-            )
+            display1,
+            text=f"Returned: {returned_books}",
+            text_color=("#008000", "#80ff80"),
+            font=("Ubuntu", 14)
+        )
         returned_label.grid(row=2, column=0, pady=(2, 0))
 
         unreturned_label = ctk.CTkLabel(
-                display1,
-                text=f"Not returned: {unreturned_books}",
-                text_color=("#a60000", "#ff8080"),
-                font=("Ubuntu", 14)
-            )
+            display1,
+            text=f"Not returned: {unreturned_books}",
+            text_color=("#a60000", "#ff8080"),
+            font=("Ubuntu", 14)
+        )
         unreturned_label.grid(row=3, column=0, pady=(2, 10))
 
 
 
-
-
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    # - - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - - 
         #Accomplishments  | ROW 2
-    # - - - - - - - - - - - - - - - - 
+        # - - - - - - - - - - - - - - - - 
    
         display2 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=BGlightgrey, border_color=box_border_color, border_width=1, corner_radius=15)
         display2.grid(row=2, column=0, sticky="ns", padx=(0, 255), pady=(0, 30))
@@ -190,42 +172,14 @@ class ShowDashboardPage(ctk.CTkFrame):
         
         ctk.CTkLabel(display2, text=f"Accomplishments", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 10), padx=10)
         
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    # # - - - - - - - - - - - - - - - - 
-    #     #Number of Books   | ROW 2
-    # # - - - - - - - - - - - - - - - - 
+        # # - - - - - - - - - - - - - - - - 
+        #     #Number of Books   | ROW 2
+        # # - - - - - - - - - - - - - - - - 
    
-    #     display3 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=200, border_color=box_border_color, border_width=1, corner_radius=15)
-    #     display3.grid(row=2, column=0, sticky="e", padx=(0, 70), pady=(0, 30))
+        #     display3 = ctk.CTkFrame(mainFrame, fg_color="#ffffff", bg_color=bg, height=200, border_color=box_border_color, border_width=1, corner_radius=15)
+        #     display3.grid(row=2, column=0, sticky="e", padx=(0, 70), pady=(0, 30))
         
-    #     ctk.CTkFrame(display3, fg_color=box_border_color, border_width=1, height=1, width=350).grid(row=0, column=0, sticky="n", padx=10) #width setting (DO NOT REMOVE)
+        #     ctk.CTkFrame(display3, fg_color=box_border_color, border_width=1, height=1, width=350).grid(row=0, column=0, sticky="n", padx=10) #width setting (DO NOT REMOVE)
         
-    #     ctk.CTkLabel(display3, text=f"Number of Books", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 70), padx=10)
-        
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+        #     ctk.CTkLabel(display3, text=f"Number of Books", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 70), padx=10)
