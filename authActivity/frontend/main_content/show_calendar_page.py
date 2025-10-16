@@ -9,14 +9,16 @@ from authActivity.frontend.main_content.show_to_do_page import ShowToDoPage
 
 class ShowCalendarPage(ctk.CTkFrame):
     
-    def __init__(self, master, backend,show_to_do_page=None, show_notification=None): 
+    def __init__(self, master, backend, show_to_do_page=None, show_notification=None): 
         super().__init__(master, fg_color="#f0f0f0")
         self.current_frame = None
         self.backend = backend
         
         self.show_to_do_page = show_to_do_page
-        now = datetime.now()
         
+       
+        now = datetime.now()
+
         self.current_year = now.year
         self.current_month = now.month
         
@@ -67,7 +69,7 @@ class ShowCalendarPage(ctk.CTkFrame):
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def select_date(self, day):
-
+        # Destroy any active popup
         if self.active_popup:
             for w in self.active_popup:
                 w.destroy()
@@ -76,13 +78,11 @@ class ShowCalendarPage(ctk.CTkFrame):
         selected_date = datetime(self.current_year, self.current_month, day)
         self.selected_date = selected_date
 
-
         # Find button widget coordinates
         btn_widget = self.day_buttons.get(day)
         if not btn_widget:
             return
 
-        # create frame above button
         x = btn_widget.winfo_x()
         y = btn_widget.winfo_y() - 40  # place above the day
         parent = btn_widget.master
@@ -93,22 +93,36 @@ class ShowCalendarPage(ctk.CTkFrame):
         else:
             add_task_x = x - 40  # default left offset
 
-        add_task_btn = ctk.CTkButton(
-            parent,text="Add Task", width=80,
-            height=25, fg_color="#5CA3FF",text_color="white", command=lambda: self.add_task(selected_date)
-        )
-        add_task_btn.place(x=add_task_x, y=y)
-
-        self.active_popup = [add_task_btn]
+        # Use the existing show_to_do_page instance
+        if self.show_to_do_page:  
+            add_task_btn = ctk.CTkButton(
+                parent,
+                text="Add Task",
+                width=80,
+                height=25,
+                fg_color="#5CA3FF",
+                text_color="white",
+                command=lambda: self.show_to_do_page.create_task("create")
+            )
+            add_task_btn.place(x=add_task_x, y=y)
+            self.active_popup = [add_task_btn]
+        else:
+            self.active_popup = []
 
         # Only show Borrowed Book button if NOT Sunday
         if selected_date.weekday() != 6:
             borrowed_btn = ctk.CTkButton(
-                parent,text="Borrowed Book",width=120,
-                height=25,fg_color="#007B83",text_color="white",command=lambda: self.borrow_book(selected_date)
+                parent,
+                text="Borrowed Book",
+                width=120,
+                height=25,
+                fg_color="#007B83",
+                text_color="white",
+                command=lambda: self.borrow_book(selected_date)
             )
             borrowed_btn.place(x=x + 50, y=y)
             self.active_popup.append(borrowed_btn)
+
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def add_task(self, date):
@@ -360,10 +374,9 @@ class ShowCalendarPage(ctk.CTkFrame):
                 w.destroy()
             self.active_popup = None
 
-        #popup frame
+        # Popup frame
         popup_frame = ctk.CTkFrame(self.calendar_frame, fg_color="#E8F6F3", corner_radius=10)
         popup_frame.place(x=130, y=3)
-
 
         lbl = ctk.CTkLabel(popup_frame, text="How many books you borrow?", text_color="black")
         lbl.grid(row=0, column=0, columnspan=2, pady=(8, 4), padx=10)
@@ -371,45 +384,21 @@ class ShowCalendarPage(ctk.CTkFrame):
         count_entry = ctk.CTkEntry(popup_frame, placeholder_text="Enter number", width=100)
         count_entry.grid(row=1, column=0, columnspan=2, pady=(0, 4), padx=10)
 
-        #confirm button 
+        # Confirm button
         confirm_btn = ctk.CTkButton(
             popup_frame,
             text="Confirm",
             fg_color="#354eab",
             text_color="white",
-            command=lambda: [
-                #validate input
-                (
-                    int(count_entry.get()) if count_entry.get().isdigit() and int(count_entry.get()) > 0 else None
-                ),
-                #calculate return date
-                setattr(
-                    self,
-                    'borrowed_books',
-                    {
-                        **self.borrowed_books,
-                        (borrow_date + timedelta(days=3 if (borrow_date + timedelta(days=3)).weekday() != 6 else 4)).strftime("%Y-%m-%d"): {
-                            "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
-                            "num_books": int(count_entry.get()) if count_entry.get().isdigit() else 0,
-                            "returned": False,
-                        }
-                    }
-                ),
-                #notify user
-                self.show_notification(
-                    f"Borrowed {count_entry.get()} book(s) on {borrow_date.date()}, return by "
-                    f"{(borrow_date + timedelta(days=3 if (borrow_date + timedelta(days=3)).weekday() != 6 else 4)).date()}"
-                ) if self.show_notification else None,
-                # Refresh calendar
-                self.show_calendar(),
-                # Close popup
-                popup_frame.destroy(),
-                setattr(self, 'active_popup', None)
-            ]
+            command=lambda: self.confirm_borrow_book(
+                borrow_date,
+                count_entry.get(),
+                popup_frame
+            )
         )
         confirm_btn.grid(row=2, column=0, pady=(6, 8), padx=(10, 5))
 
-        #cancel button
+        # Cancel button
         cancel_btn = ctk.CTkButton(
             popup_frame,
             text="Cancel",
@@ -422,9 +411,9 @@ class ShowCalendarPage(ctk.CTkFrame):
 
         self.active_popup = [popup_frame]
 
+
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def confirm_borrow_book(self, borrow_date, count_text, popup_frame=None):
-        """Validate number input then borrow book"""
         
         #validate input
         try:

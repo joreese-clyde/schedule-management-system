@@ -14,7 +14,8 @@ class MyApp(tk.Tk):
         # Create both frames, but only show one at a time
         self.auth_frame = Auth(self, user_account=self.user_account, on_login_success=self.show_dashboard)
         self.bar_frame = Bar(self, backend=self.user_account, on_logout=self.show_auth)
-    
+
+
     def show_dashboard(self):
         self.auth_frame.pack_forget()
         self.bar_frame.pack(fill="both", expand=True)

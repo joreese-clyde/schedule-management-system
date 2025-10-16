@@ -6,7 +6,7 @@ from utils.resource_path import resource_path # Make sure this exists in your pr
 class ShowChangePasswordPage(ctk.CTkFrame):
     def __init__(self, master, backend):
         super().__init__(master, fg_color="#f0f0f0")
-        self.current_frame = ShowChangePasswordPage
+        self.current_frame = None
         self.backend = backend
         self.clear_frame() 
 

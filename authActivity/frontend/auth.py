@@ -21,11 +21,11 @@ class Auth(tk.Frame):
 
         self.current_frame = None
     
-        # if self.on_login_success:
-        #     self.after(100, self.on_login_success)  # schedule callback after Tk loop starts
-        #     self.pack_forget()
-        #     return
-        self.show_login()
+        if self.on_login_success:
+            self.after(100, self.on_login_success)  # schedule callback after Tk loop starts
+            self.pack_forget()
+            return
+        # self.show_login()
               
 # initializing ↑ ↑ ↑ ↑ ↑  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         

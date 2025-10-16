@@ -10,11 +10,17 @@ import calendar
 from PIL import Image
 from utils.resource_path import resource_path
 
+
+
 class ShowToDoPage(ctk.CTkFrame):
     def __init__(self, master, backend):
         super().__init__(master, fg_color="#F0F0F0")
         self.current_frame = None
         self.backend = backend
+
+        # # Create calendar page and pass this to it
+        # self.calendar_page = ShowCalendarPage(master=master, backend=backend, show_to_do_page=self)
+
                  
 # initializing ↑ ↑ ↑ ↑ ↑  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
             
