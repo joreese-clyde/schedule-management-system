@@ -40,7 +40,6 @@ class ShowCalendarPage(ctk.CTkFrame):
         self.show_notification = show_notification  
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
     def show_page(self, name):
         if name in "show_calendar":
             self.show_calendar()
@@ -67,9 +66,8 @@ class ShowCalendarPage(ctk.CTkFrame):
         self.show_calendar()
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
     def select_date(self, day):
-        # remove existing popup
+
         if self.active_popup:
             for w in self.active_popup:
                 w.destroy()
@@ -77,7 +75,7 @@ class ShowCalendarPage(ctk.CTkFrame):
 
         selected_date = datetime(self.current_year, self.current_month, day)
         self.selected_date = selected_date
-        print(day, "is selected!")
+
 
         # Find button widget coordinates
         btn_widget = self.day_buttons.get(day)
@@ -113,61 +111,13 @@ class ShowCalendarPage(ctk.CTkFrame):
             self.active_popup.append(borrowed_btn)
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
     def add_task(self, date):
-        print("Add Task clicked for", date)
         if self.active_popup:
             for w in self.active_popup:
                 w.destroy()
             self.active_popup = None
-
-    def borrow_book(self, borrow_date):
-        return_date = borrow_date + timedelta(days=3)
-        if return_date.weekday() == 6:
-            return_date += timedelta(days=1)
-
-        date_key = return_date.strftime("%Y-%m-%d")
-
-        self.borrowed_books[date_key] = {
-            "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
-            "returned": False,
-        }
-        self.backend.borrowed_method("add", title=f"Borrowed on {borrow_date.date()}")
-        # show message in bar.py instead of print
-        if self.show_notification:
-            self.show_notification(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
-
-        self.show_calendar()
-        if self.active_popup:
-            for w in self.active_popup:
-                w.destroy()
-            self.active_popup = None
-
-    def borrow_book(self, borrow_date):
-        return_date = borrow_date + timedelta(days=3)
-        if return_date.weekday() == 6:
-            return_date += timedelta(days=1)
-
-        date_key = return_date.strftime("%Y-%m-%d")
-
-        self.borrowed_books[date_key] = {
-            "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
-            "returned": False,
-        }
-
-        #
-        if self.show_notification:
-            self.show_notification(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
-
-        self.show_calendar()
-        if self.active_popup:
-            for w in self.active_popup:
-                w.destroy()
-        self.active_popup = None
-
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
     def show_calendar(self):
         self.clear_frame()
         color1 = "#ffffff"
@@ -274,7 +224,6 @@ class ShowCalendarPage(ctk.CTkFrame):
         return self
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
     def handle_day_click(self, day):
         date_clicked = datetime(self.current_year, self.current_month, day)
         date_key = date_clicked.strftime("%Y-%m-%d")
@@ -294,12 +243,12 @@ class ShowCalendarPage(ctk.CTkFrame):
         parent = btn_widget.master
         self.active_popup = []
 
-        #if sunday no borrowed book button
+        #if sunday no borrow button
         if date_clicked.weekday() == 6:  # 6 = Sunday
             add_task_btn = ctk.CTkButton(
                 parent,text="Add Task",width=80,
                 height=25,fg_color="#5CA3FF", text_color="white", command=lambda: self.add_task(date_clicked))
-        #center the button
+            #center add task
             add_task_btn.place(
                 x=x + (btn_widget.winfo_width() // 2) - 50, y=y)
             self.active_popup.append(add_task_btn)
@@ -312,7 +261,7 @@ class ShowCalendarPage(ctk.CTkFrame):
         add_task_btn.place(x=x - 40, y=y)
         self.active_popup.append(add_task_btn)
 
-        # --- If borrowed and not returned ---
+        #If borrowed and not returned
         if date_key in self.borrowed_books and not self.borrowed_books[date_key]["returned"]:
             book_data = self.borrowed_books[date_key]
             renew_count = book_data.get("renew_count", 0)
@@ -335,27 +284,27 @@ class ShowCalendarPage(ctk.CTkFrame):
         else:
             # Normal day → show Borrow Book button
             borrowed_btn = ctk.CTkButton(
-                parent,text="Borrowed Book", width=100, height=25,
+                parent,text="Borrowed Book", width=90, height=25,
                 fg_color="#009688", text_color="white",command=lambda: self.borrow_book(date_clicked)
             )
             borrowed_btn.place(x=x + 40, y=y)
             self.active_popup.append(borrowed_btn)
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
     def renew_book(self, current_return_date):
         date_key = current_return_date.strftime("%Y-%m-%d")
         if date_key not in self.borrowed_books:
             if self.show_notification:
-                self.show_notification(" No borrowed record found for this date.")
+                self.show_notification("No borrowed record found for this date.")
             return
 
         book_data = self.borrowed_books[date_key]
         renew_count = book_data.get("renew_count", 0)
+        count = book_data.get("book_count", 1)  # number of books borrowed
 
         if renew_count >= 2:
             if self.show_notification:
-                self.show_notification(" Maximum renewals reached (2).")
+                self.show_notification("Maximum renewals reached (2).")
             return
 
         new_return_date = current_return_date + timedelta(days=3)
@@ -363,89 +312,121 @@ class ShowCalendarPage(ctk.CTkFrame):
             new_return_date += timedelta(days=1)
 
         new_key = new_return_date.strftime("%Y-%m-%d")
-        self.borrowed_books[new_key] = {
-            "borrowed_date": book_data["borrowed_date"],
-            "returned": False,
-            "renew_count": renew_count + 1,
-        }
+
+        # If new return date already has a borrowed record, add counts
+        if new_key in self.borrowed_books:
+            self.borrowed_books[new_key]["book_count"] += count
+            self.borrowed_books[new_key]["renew_count"] += 1
+        else:
+            self.borrowed_books[new_key] = {
+                "borrowed_date": book_data["borrowed_date"],
+                "returned": False,
+                "book_count": count,
+                "renew_count": renew_count + 1
+            }
+
+        # Remove old date record
         del self.borrowed_books[date_key]
 
-        # show message in notification bar
         if self.show_notification:
             self.show_notification(f"Book renewed! New return date: {new_return_date.date()} (Renewal #{renew_count + 1})")
 
         self.show_calendar()
-        if self.active_popup:
-            for w in self.active_popup:
-                w.destroy()
-            self.active_popup = None
    
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  
     def mark_returned(self, date_clicked):
-        """Mark book as returned and show notification"""
         date_key = date_clicked.strftime("%Y-%m-%d")
-
         # Check if that date is a borrowed book
         if date_key not in self.borrowed_books:
             if self.show_notification:
                 self.show_notification("No borrowed record found for this date.")
             return
-
-        # Mark as returned
+        # mark returned
         self.borrowed_books[date_key]["returned"] = True
-
-        # Send notification to bar.py
         if self.show_notification:
             self.show_notification(f"Book returned on {date_clicked.date()} — Very Good!")
-
-        # Refresh UI so teal color disappears
+       #refresh calednar
         self.show_calendar()
-
-        # Destroy popup buttons (return / renew)
         if self.active_popup:
             for w in self.active_popup:
                 w.destroy()
             self.active_popup = None
-
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
     def borrow_book(self, borrow_date):
-        """Show popup asking how many books to borrow"""
-
-        # ✅ Remove old popups
+        # Close any existing popup
         if self.active_popup:
             for w in self.active_popup:
                 w.destroy()
             self.active_popup = None
 
-       
-        # Place popup beside the month title (row 0, column 2)
+        #popup frame
         popup_frame = ctk.CTkFrame(self.calendar_frame, fg_color="#E8F6F3", corner_radius=10)
-        popup_frame.grid(row=0, column=1, padx=(20, 0), pady=(20, 10), sticky="w")
+        popup_frame.place(x=130, y=3)
 
 
-        # Label
-        lbl = ctk.CTkLabel(popup_frame, text="How many books you borrow dawg?", text_color="black")
-        lbl.pack(pady=(8, 4), padx=10)
+        lbl = ctk.CTkLabel(popup_frame, text="How many books you borrow?", text_color="black")
+        lbl.grid(row=0, column=0, columnspan=2, pady=(8, 4), padx=10)
 
-        # Entry field
-        count_entry = ctk.CTkEntry(popup_frame, placeholder_text="Enter number", width=120)
-        count_entry.pack(pady=4)
+        count_entry = ctk.CTkEntry(popup_frame, placeholder_text="Enter number", width=100)
+        count_entry.grid(row=1, column=0, columnspan=2, pady=(0, 4), padx=10)
 
-        # Confirm button
+        #confirm button 
         confirm_btn = ctk.CTkButton(
             popup_frame,
             text="Confirm",
             fg_color="#354eab",
             text_color="white",
-            command=lambda: self.confirm_borrow_book(borrow_date, count_entry.get())
+            command=lambda: [
+                #validate input
+                (
+                    int(count_entry.get()) if count_entry.get().isdigit() and int(count_entry.get()) > 0 else None
+                ),
+                #calculate return date
+                setattr(
+                    self,
+                    'borrowed_books',
+                    {
+                        **self.borrowed_books,
+                        (borrow_date + timedelta(days=3 if (borrow_date + timedelta(days=3)).weekday() != 6 else 4)).strftime("%Y-%m-%d"): {
+                            "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
+                            "num_books": int(count_entry.get()) if count_entry.get().isdigit() else 0,
+                            "returned": False,
+                        }
+                    }
+                ),
+                #notify user
+                self.show_notification(
+                    f"Borrowed {count_entry.get()} book(s) on {borrow_date.date()}, return by "
+                    f"{(borrow_date + timedelta(days=3 if (borrow_date + timedelta(days=3)).weekday() != 6 else 4)).date()}"
+                ) if self.show_notification else None,
+                # Refresh calendar
+                self.show_calendar(),
+                # Close popup
+                popup_frame.destroy(),
+                setattr(self, 'active_popup', None)
+            ]
         )
-        confirm_btn.pack(pady=(6, 8))
+        confirm_btn.grid(row=2, column=0, pady=(6, 8), padx=(10, 5))
 
-    def confirm_borrow_book(self, borrow_date, count_text):
+        #cancel button
+        cancel_btn = ctk.CTkButton(
+            popup_frame,
+            text="Cancel",
+            fg_color="#b0b0b0",
+            text_color="black",
+            hover_color="#999999",
+            command=lambda: self.cancel_borrow(popup_frame)
+        )
+        cancel_btn.grid(row=2, column=1, pady=(6, 8), padx=(5, 10))
+
+        self.active_popup = [popup_frame]
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    def confirm_borrow_book(self, borrow_date, count_text, popup_frame=None):
         """Validate number input then borrow book"""
+        
+        #validate input
         try:
             count = int(count_text)
             if count <= 0:
@@ -454,45 +435,51 @@ class ShowCalendarPage(ctk.CTkFrame):
             if self.show_notification:
                 self.show_notification("Please enter a valid number of books.")
             return
-
-        # Check if user still has unreturned books
+        #check if user has unreturned books
         for record in self.borrowed_books.values():
             if not record["returned"]:
                 if self.show_notification:
                     self.show_notification("You must return your current book before borrowing another.")
                 return
 
-        # Compute return date (+3 days, skip Sunday)
+        #calculate return date (3 days later, skip Sunday)
         return_date = borrow_date + timedelta(days=3)
-        if return_date.weekday() == 6:
+        if return_date.weekday() == 6:  # Sunday
             return_date += timedelta(days=1)
 
+        # store borrow record
         date_key = return_date.strftime("%Y-%m-%d")
         self.borrowed_books[date_key] = {
             "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
             "returned": False,
             "book_count": count,
         }
-        # ✅ Add this
+        #update backend
         self.backend.borrowed_method("add", title=f"Borrowed on {borrow_date.date()}", count=count)
-
 
         if self.show_notification:
             self.show_notification(f"Borrowed {count} book(s) on {borrow_date.date()}, return by {return_date.date()}")
 
-        # Refresh calendar and close popup
+        #close popup and refresh calendar
+        if popup_frame and popup_frame.winfo_exists():
+            popup_frame.destroy()
+        self.active_popup = None
         self.show_calendar()
-        if self.active_popup:
-            for w in self.active_popup:
-                w.destroy()
-            self.active_popup = None
 
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    def cancel_borrow(self, popup_frame):
+        if popup_frame and popup_frame.winfo_exists():
+            popup_frame.destroy()
+        self.active_popup = None
+        if self.show_notification:
+            self.show_notification("Borrowing canceled.")
+    
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def sum_all_borrowed_books(self):
-        """Return total borrowed and unreturned books count"""
-        total_books = sum(
-            record.get("book_count", 0) for record in self.borrowed_books.values()
-        )
+        #total books ever borrowed
+        total_books = sum(record.get("book_count", 0) for record in self.borrowed_books.values())
+        
+        # Books not yet returned
         unreturned_books = sum(
             record.get("book_count", 0)
             for record in self.borrowed_books.values()
@@ -500,20 +487,22 @@ class ShowCalendarPage(ctk.CTkFrame):
         )
         return total_books, unreturned_books
 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def update_borrowed_summary(self):
         """Show borrowed book totals in the UI"""
+        
         total, unreturned = self.sum_all_borrowed_books()
         summary_text = f"Total Borrowed: {total} | Unreturned: {unreturned}"
 
-        # If the label already exists, just update it
+        # Update existing dashboard if available
         if hasattr(self.master, "show_dashboard"):
             self.master.show_dashboard()
         else:
+            # Otherwise, create a label in the calendar
             self.borrow_summary_label = ctk.CTkLabel(
                 self.calendar_frame,
                 text=summary_text,
                 font=("Ubuntu", 18, "bold"),
                 text_color="black",
             )
-            # Place at top right corner of the calendar
             self.borrow_summary_label.grid(row=0, column=5, columnspan=2, sticky="e", padx=20, pady=10)

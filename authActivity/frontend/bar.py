@@ -122,7 +122,7 @@ class Bar(tk.Frame):
             self.active_page = self.show_calendar_page
         elif text == "About Us":
             self.about_us_page.pack(fill="both", expand=True)
-            self.about_us_page.show_page()(method_name)
+            self.about_us_page.show_page(method_name)
             self.active_page = self.about_us_page
         elif text == "Change Password":
             self.show_cpassword_page.pack(fill="both", expand=True)
@@ -209,24 +209,18 @@ class Bar(tk.Frame):
 
 
     def handle_change_password(self):
-      
-        """Switch to the Change Password page."""
-        from authActivity.frontend.main_content.show_cpassword_page import ShowChangePasswordPage
 
-        # Clear the current content area first
+
+        # Clear previous frame in content area
         self.clear_frame()
 
-        # Create the change password page
-        change_password_page = ShowChangePasswordPage(self.contentFrame, self.backend)
+        # Create Change Password page
+        change_pass_page = ShowChangePasswordPage(self.contentFrame, self.backend)
 
         # Display it
-        change_password_page.pack(fill="both", expand=True)
-        change_password_page.show_page("change_password")
-
-        
+        change_pass_page.pack(fill="both", expand=True)
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-         
     def bar_topFrame(self):
         self.clear_all()
         #colors
@@ -280,8 +274,7 @@ class Bar(tk.Frame):
         
         self.bar_leftFrame()
         
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-           
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
     def bar_leftFrame(self):
         #colors
         btn_color = "#ffffff"
@@ -346,9 +339,6 @@ class Bar(tk.Frame):
             ctk.CTkButton(self.left_sidebarFrame, image=sett_icon, text="    Settings", text_color="black", cursor="hand2",
                                 fg_color=btn_color, hover_color=hover, width=180, height=40, anchor="w",
             command=self.on_settings).pack(padx=5, pady=20, side="bottom")
-        
-        
-
     
         self.current_frame = self.backFrame
         
