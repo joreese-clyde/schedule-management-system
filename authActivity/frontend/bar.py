@@ -9,6 +9,7 @@ from utils.resource_path import resource_path
 #local imports
 #from authActivity.frontend.main_content.page_content import PageContent
 
+from authActivity.frontend.main_content.show_cpassword_page import ShowChangePasswordPage
 from authActivity.frontend.main_content.show_dashboard_page import ShowDashboardPage
 from authActivity.frontend.main_content.show_schedule_page import ShowSchedulePage
 from authActivity.frontend.main_content.show_to_do_page import ShowToDoPage
@@ -57,6 +58,8 @@ class Bar(tk.Frame):
         self.show_to_do_page = ShowToDoPage(self.contentFrame, backend=backend)
         self.show_calendar_page = ShowCalendarPage(self.contentFrame,backend=backend,show_notification=self.show_notification)
         self.about_us_page = ShowAboutUsPage(self.contentFrame, backend=backend)
+        self.show_cpassword_page = ShowChangePasswordPage(self.contentFrame, backend=backend)
+        
         
         self.active_page = self.show_dashboard_page
         self.active_page.pack(fill="both", expand=True)
@@ -121,6 +124,10 @@ class Bar(tk.Frame):
             self.about_us_page.pack(fill="both", expand=True)
             self.about_us_page.show_page()(method_name)
             self.active_page = self.about_us_page
+        elif text == "Change Password":
+            self.show_cpassword_page.pack(fill="both", expand=True)
+            self.show_cpassword_page.show_page(method_name)
+            self.active_page = self.show_cpassword_page
     def change_topbar_btn(self, btn_name):
         if btn_name == "Dashboard":
             self.create_btn.configure(image=None, text="")
@@ -156,7 +163,7 @@ class Bar(tk.Frame):
             settings_icon = Image.open(resource_path("assets/images/sidebar_icons/settings.png"))
             settings_img = ctk.CTkImage(light_image=settings_icon, dark_image=settings_icon, size=(20,20))
         except Exception as e:
-            print("⚠️ Icon load error:", e)
+            print("Icon load error:", e)
             logout = None
             settings_img = None
 
@@ -202,100 +209,20 @@ class Bar(tk.Frame):
 
 
     def handle_change_password(self):
-    #     """Opens the Change Password page inside the content area."""
-    #     # Clear content frame only (not the entire app layout)
-    #     self.clear_frame()
+      
+        """Switch to the Change Password page."""
+        from authActivity.frontend.main_content.show_cpassword_page import ShowChangePasswordPage
 
-    #     # === BACKGROUND FRAME (inside content area) ===
-    #     backFrame = ctk.CTkFrame(self.contentFrame, fg_color="#ECF4FF", corner_radius=20)
-    #     backFrame.pack(fill="both", expand=True)
-    #     backFrame.pack_propagate(False)
+        # Clear the current content area first
+        self.clear_frame()
 
-    #     # === TITLE ===
-    #     tk.Label(
-    #         backFrame,
-    #         text="Change Password",
-    #         bg="#ECF4FF",
-    #         font=("Ubuntu", 28, "bold"),
-    #         fg="#2d3748"
-    #     ).pack(pady=(40, 5))
+        # Create the change password page
+        change_password_page = ShowChangePasswordPage(self.contentFrame, self.backend)
 
-    #     tk.Label(
-    #         backFrame,
-    #         text="Update your account credentials below",
-    #         bg="#ECF4FF",
-    #         font=("Arial", 13),
-    #         fg="#4a5568"
-    #     ).pack(pady=(0, 20))
+        # Display it
+        change_password_page.pack(fill="both", expand=True)
+        change_password_page.show_page("change_password")
 
-    #     # === CURRENT PASSWORD ===
-    #     ctk.CTkLabel(backFrame, text="Current Password:", text_color="#000000").pack(pady=(10, 0))
-    #     self.current_password_entry = ctk.CTkEntry(backFrame, placeholder_text="Enter Current Password", show="●", width=300)
-    #     self.current_password_entry.pack(pady=(0, 10))
-
-    #     # === NEW PASSWORD ===
-    #     ctk.CTkLabel(backFrame, text="New Password:", text_color="#000000").pack(pady=(10, 0))
-    #     self.new_password_entry = ctk.CTkEntry(backFrame, placeholder_text="Enter New Password", show="●", width=300)
-    #     self.new_password_entry.pack(pady=(0, 10))
-
-    #     # === CONFIRM NEW PASSWORD ===
-    #     ctk.CTkLabel(backFrame, text="Confirm New Password:", text_color="#000000").pack(pady=(10, 0))
-    #     self.confirm_password_entry = ctk.CTkEntry(backFrame, placeholder_text="Confirm New Password", show="●", width=300)
-    #     self.confirm_password_entry.pack(pady=(0, 20))
-
-    #     # === SUBMIT BUTTON ===
-    #     ctk.CTkButton(
-    #         backFrame,
-    #         text="Update Password",
-    #         fg_color="#354eab",
-    #         hover_color="#00145d",
-    #         text_color="white",
-    #         width=200,
-    #         command=self.update_password_action
-    #     ).pack(pady=(10, 10))
-
-    #     # === CANCEL / BACK BUTTON ===
-    #     back_btn = ctk.CTkButton(
-    #         backFrame,
-    #         text="Cancel",
-    #         fg_color="#a0aec0",
-    #         hover_color="#718096",
-    #         text_color="white",
-    #         width=150,
-    #         command=self.switch_to_dashboard
-    #     )
-    #     back_btn.pack(pady=(5, 30))
-
-    #     self.current_frame = backFrame
-
-
-    # def update_password_action(self):
-    #     """Validates and updates the password (placeholder logic)."""
-    #     old_pw = self.current_password_entry.get()
-    #     new_pw = self.new_password_entry.get()
-    #     confirm_pw = self.confirm_password_entry.get()
-
-    #     if not old_pw or not new_pw or not confirm_pw:
-    #         ctk.CTkLabel(self.current_frame, text="Please fill in all fields.", text_color="red").pack()
-    #         return
-    #     if new_pw != confirm_pw:
-    #         ctk.CTkLabel(self.current_frame, text="Passwords do not match.", text_color="red").pack()
-    #         return
-
-    #     # You can integrate your backend password update logic here
-    #     print(" Password updated successfully!")
-    #     self.show_notification("Password successfully updated!")
-
-    #     # Return to dashboard
-    #     self.switch_to_dashboard()
-
-
-    # def switch_to_dashboard(self, event=None):
-    #     """Returns to the Dashboard."""
-    #     self.clear_frame()
-    #     self.show_dashboard_page.pack(fill="both", expand=True)
-    #     self.active_page = self.show_dashboard_page
-        pass
         
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

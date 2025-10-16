@@ -132,7 +132,7 @@ class ShowCalendarPage(ctk.CTkFrame):
             "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
             "returned": False,
         }
-
+        self.backend.borrowed_method("add", title=f"Borrowed on {borrow_date.date()}")
         # show message in bar.py instead of print
         if self.show_notification:
             self.show_notification(f"Borrowed on {borrow_date.date()}, return by {return_date.date()}")
@@ -473,6 +473,9 @@ class ShowCalendarPage(ctk.CTkFrame):
             "returned": False,
             "book_count": count,
         }
+        # ✅ Add this
+        self.backend.borrowed_method("add", title=f"Borrowed on {borrow_date.date()}", count=count)
+
 
         if self.show_notification:
             self.show_notification(f"Borrowed {count} book(s) on {borrow_date.date()}, return by {return_date.date()}")

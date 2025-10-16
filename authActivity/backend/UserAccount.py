@@ -3,6 +3,7 @@ from datetime import datetime
 
 class UserAccount:
     def __init__(self):
+        self.borrowed_books = {}
         self.accounts = {
             # 'John': {
             #     'u_account': {
@@ -136,7 +137,8 @@ class UserAccount:
             "subject_info": {},
             "schedule": [],
             "to_do_list": [],
-            "task": {}
+            "task": {},
+            "borrowed_books": [],
         }
 
         return "Registration successful"
@@ -383,3 +385,62 @@ class UserAccount:
         user_found["u_account"]["password"] = new_pass
         print(f"Password updated for user: {username}")
         return "Password successfully changed!"
+#--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    def borrowed_method(self, action=None, title=None, count=1, status=None):
+        if not self.current_user:
+            return "No user logged in"
+
+        user_data = self.accounts[self.current_user]
+        if "borrowed_books" not in user_data:
+            user_data["borrowed_books"] = []
+
+        # Add a borrowed book
+        if action == "add" and title:
+            user_data["borrowed_books"].append({
+                "title": title,
+                "count": count,
+                "status": "not returned"
+            })
+            return f"Book '{title}' added."
+
+        # Update a borrowed book
+        elif action == "update" and title and status:
+            for book in user_data["borrowed_books"]:
+                if book["title"] == title:
+                    book["status"] = status
+                    return f"Book '{title}' marked as {status}."
+
+        # Get stats for dashboard
+        elif action == "stats":
+            books = user_data["borrowed_books"]
+            total = sum(b["count"] for b in books)
+            returned = sum(b["count"] for b in books if b["status"] == "returned")
+            not_returned = total - returned
+            return {"total": total, "returned": returned, "not_returned": not_returned}
+
+        return None
+
+    # ===========================
+    # Borrowed books statistics
+    # ===========================
+    def get_borrowed_stats(self, username):
+        """
+        Returns total borrowed books, how many are returned, and not returned.
+        """
+        user = self.accounts.get(username)
+        if not user:
+            return {"borrowed": 0, "returned": 0, "not_returned": 0}
+
+        borrowed_books = user.get("borrowed_books", [])
+
+        borrowed = len(borrowed_books)
+        returned = sum(1 for b in borrowed_books if b.get("status") == "returned")
+        not_returned = borrowed - returned
+
+        return {
+            "borrowed": borrowed,
+            "returned": returned,
+            "not_returned": not_returned
+        }
+
