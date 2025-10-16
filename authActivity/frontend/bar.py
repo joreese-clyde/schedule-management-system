@@ -140,7 +140,7 @@ class Bar(tk.Frame):
         elif btn_name == "Calendar":
             self.create_btn.configure(image=self.topbar_btn_icons[3], text="Add")
         elif btn_name == "About Us":
-            self.create_btn.configure(image=self.topbar_btn_icons[4], text="Add")
+            self.create_btn.configure(image=None, text="")
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
@@ -290,14 +290,14 @@ class Bar(tk.Frame):
             ("Schedule", "show_schedule"),
             ("To Do", "show_to_do"),
             ("Calendar", "show_calendar"),
-            ("About us", "show_about_us"),
+            ("About Us", "show_about_us"),
         ]
         icons = [
             "assets/images/sidebar_icons/home1.png",
             "assets/images/sidebar_icons/schedule2.png",
             "assets/images/sidebar_icons/to-do-list1.png",
             "assets/images/sidebar_icons/calendar1.png",
-             "assets/images/sidebar_icons/about_us.png",
+            "assets/images/sidebar_icons/about_us.png",
         ]
         index = 0
         for text, method_name in button_names:

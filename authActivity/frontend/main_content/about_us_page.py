@@ -11,17 +11,16 @@ class ShowAboutUsPage(ctk.CTkFrame):
 
 
     def show_page(self, name):
-        if name == "about_us":
+        if name == "show_about_us":
             self.show_about_us()
 
     def clear_frame(self):
         for widget in self.winfo_children():
-            if widget.winfo_exists():
-                widget.destroy()
+ 
+            widget.destroy()
         self.current_frame = None
 
-    def testing_function(self, name):
-        print(name, "button is working!")
+
 
 
     def show_about_us(self):
@@ -60,6 +59,6 @@ class ShowAboutUsPage(ctk.CTkFrame):
             "Thank you for choosing our Schedule Management System!"
         )
 
-        info_label = ctk.CTkLabel(aboutUsFrame, text=info_text, font=ctk.CTkFont(size=14), justify="left")
+        info_label = ctk.CTkLabel(aboutUsFrame, text=info_text, font=ctk.CTkFont(size=14), justify="left", text_color="black")
         info_label.grid(row=1, column=0, padx=20, pady=10)
 
