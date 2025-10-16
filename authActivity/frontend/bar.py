@@ -39,16 +39,16 @@ class Bar(tk.Frame):
         self.topbarFrame.pack_propagate(False)
         
         #left sidebar frame
-        self.left_sidebarFrame = tk.Frame(self.backFrame, bg="#ffffff", borderwidth=1, relief="raised", padx=10)
+        self.left_sidebarFrame = tk.Frame(self.backFrame, bg="#ffffff", padx=10)
         self.left_sidebarFrame.pack(fill="y", side="left")
         self.left_sidebarFrame.pack_propagate(False)
         
         # subtle shadow line beside the sidebar
-        self.sidebar_shadow = ctk.CTkFrame(self.backFrame, fg_color="#d9d9d9", width=3, corner_radius=0)
+        self.sidebar_shadow = ctk.CTkFrame(self.backFrame, fg_color="#979797", width=3, corner_radius=0, border_width=3, border_color="#979797")
         self.sidebar_shadow.pack(fill="y", side="left")
        
         #content frame
-        self.contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0", borderwidth=1, relief="raised")
+        self.contentFrame = tk.Frame(self.backFrame, bg="#e0e0e0")
         self.contentFrame.pack(fill="both", side="right", expand=True)
         
         #self.page_content = PageContent(self.contentFrame, backend=backend)
