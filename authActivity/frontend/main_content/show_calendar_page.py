@@ -307,6 +307,7 @@ class ShowCalendarPage(ctk.CTkFrame):
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def renew_book(self, current_return_date):
         date_key = current_return_date.strftime("%Y-%m-%d")
+
         if date_key not in self.borrowed_books:
             if self.show_notification:
                 self.show_notification("No borrowed record found for this date.")
@@ -314,12 +315,16 @@ class ShowCalendarPage(ctk.CTkFrame):
 
         book_data = self.borrowed_books[date_key]
         renew_count = book_data.get("renew_count", 0)
-        count = book_data.get("book_count", 1)  # number of books borrowed
+        current_count = book_data.get("book_count", 1)
+        original_count = book_data.get("original_count", current_count)  # ✅ get original
 
         if renew_count >= 2:
             if self.show_notification:
                 self.show_notification("Maximum renewals reached (2).")
             return
+
+        #math ni clyde
+        new_count = current_count + original_count
 
         new_return_date = current_return_date + timedelta(days=3)
         if new_return_date.weekday() == 6:
@@ -327,25 +332,27 @@ class ShowCalendarPage(ctk.CTkFrame):
 
         new_key = new_return_date.strftime("%Y-%m-%d")
 
-        # If new return date already has a borrowed record, add counts
-        if new_key in self.borrowed_books:
-            self.borrowed_books[new_key]["book_count"] += count
-            self.borrowed_books[new_key]["renew_count"] += 1
-        else:
-            self.borrowed_books[new_key] = {
-                "borrowed_date": book_data["borrowed_date"],
-                "returned": False,
-                "book_count": count,
-                "renew_count": renew_count + 1
-            }
+        # Store new data
+        self.borrowed_books[new_key] = {
+            "borrowed_date": book_data["borrowed_date"],
+            "returned": False,
+            "book_count": new_count,
+            "original_count": original_count,
+            "renew_count": renew_count + 1
+        }
 
-        # Remove old date record
+        # Remove old entry
         del self.borrowed_books[date_key]
 
+        # show notification with current count
         if self.show_notification:
-            self.show_notification(f"Book renewed! New return date: {new_return_date.date()} (Renewal #{renew_count + 1})")
+            self.show_notification(
+                f"The current book is: {new_count}\n"
+                f"New return date: {new_return_date.date()} (Renewal #{renew_count + 1})"
+            )
 
         self.show_calendar()
+
    
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def mark_returned(self, date_clicked):
@@ -414,8 +421,7 @@ class ShowCalendarPage(ctk.CTkFrame):
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def confirm_borrow_book(self, borrow_date, count_text, popup_frame=None):
-        
-        #validate input
+        #Validate input
         try:
             count = int(count_text)
             if count <= 0:
@@ -424,36 +430,50 @@ class ShowCalendarPage(ctk.CTkFrame):
             if self.show_notification:
                 self.show_notification("Please enter a valid number of books.")
             return
-        #check if user has unreturned books
+
+        #Check if user still has unreturned books
         for record in self.borrowed_books.values():
             if not record["returned"]:
                 if self.show_notification:
                     self.show_notification("You must return your current book before borrowing another.")
                 return
 
-        #calculate return date (3 days later, skip Sunday)
+        # Calculate return date
         return_date = borrow_date + timedelta(days=3)
-        if return_date.weekday() == 6:  # Sunday
+        if return_date.weekday() == 6:  # Sunday = 6
             return_date += timedelta(days=1)
 
-        # store borrow record
+        #Get previous total books (after renews)
+        previous_total = self.get_last_book_total()
+
+        #Add new borrowed amount to previous total
+        new_total = previous_total + count
+
+        #  Store new record
         date_key = return_date.strftime("%Y-%m-%d")
         self.borrowed_books[date_key] = {
             "borrowed_date": borrow_date.strftime("%Y-%m-%d"),
             "returned": False,
-            "book_count": count,
+            "book_count": new_total,     # <-- use new_total here
+            "original_count": count,     # new borrow amount
+            "renew_count": 0
         }
-        #update backend
+
+        # Update backend 
         self.backend.borrowed_method("add", title=f"Borrowed on {borrow_date.date()}", count=count)
 
+        #Show notification to user
         if self.show_notification:
+            self.show_notification(f"The current total books is: {new_total}")
             self.show_notification(f"Borrowed {count} book(s) on {borrow_date.date()}, return by {return_date.date()}")
 
-        #close popup and refresh calendar
+        #Close popup and refresh calendar
         if popup_frame and popup_frame.winfo_exists():
             popup_frame.destroy()
+
         self.active_popup = None
         self.show_calendar()
+
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def cancel_borrow(self, popup_frame):
@@ -495,3 +515,11 @@ class ShowCalendarPage(ctk.CTkFrame):
                 text_color="black",
             )
             self.borrow_summary_label.grid(row=0, column=5, columnspan=2, sticky="e", padx=20, pady=10)
+    
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    def get_last_book_total(self):
+        if not self.borrowed_books:
+            return 0
+        # get the record with the latest return date
+        last_key = max(self.borrowed_books.keys())
+        return self.borrowed_books[last_key].get("book_count", 0)

@@ -437,25 +437,17 @@ class UserAccount:
     # ===========================
     # Borrowed books statistics
     # ===========================
-    def get_borrowed_stats(self, username):
-        """
-        Returns total borrowed books, how many are returned, and not returned.
-        """
+    def get_last_borrow_info(self, username):
         user = self.accounts.get(username)
         if not user:
-            return {"borrowed": 0, "returned": 0, "not_returned": 0}
+            return None
 
         borrowed_books = user.get("borrowed_books", [])
+        if not borrowed_books:
+            return None
 
-        borrowed = len(borrowed_books)
-        returned = sum(1 for b in borrowed_books if b.get("status") == "returned")
-        not_returned = borrowed - returned
+        return borrowed_books[-1]  # last record
 
-        return {
-            "borrowed": borrowed,
-            "returned": returned,
-            "not_returned": not_returned
-        }
 
     def renew_book(self, title, count):
         # Check if book already exists in borrowed_books

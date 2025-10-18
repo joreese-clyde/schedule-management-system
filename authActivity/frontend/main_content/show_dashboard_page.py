@@ -7,15 +7,25 @@ from utils.resource_path import resource_path  # Make sure this exists in your p
 class ShowDashboardPage(ctk.CTkFrame):
     def __init__(self, master, backend, calendar_page):
         super().__init__(master, fg_color="#f0f0f0")
-        self.current_frame = None
         self.backend = backend
         self.calendar_page = calendar_page
 
-        # Keep references to labels so they can be updated
+        # ✅ Dedicated frame for dynamic content
+        self.content_frame = ctk.CTkFrame(self, fg_color="#f0f0f0")
+        self.content_frame.pack(fill="both", expand=True)
+
+        # ✅ Example: permanent sidebar or buttons (WILL NOT BE DESTROYED)
+        # sidebar = ctk.CTkFrame(self, width=200)
+        # sidebar.pack(side="left", fill="y")
+        # button1 = ctk.CTkButton(sidebar, text="Dashboard", command=self.show_dashboard)
+        # button1.pack(pady=10)
+
+        # Labels (for later)
         self.book_count_label = None
         self.returned_label = None
         self.unreturned_label = None
         self.notif_label = None
+
 
     def show_page(self, name):
         if name == "show_dashboard":
