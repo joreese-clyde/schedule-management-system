@@ -1,157 +1,112 @@
+import os
+import shlex
 from datetime import datetime
 
 
 class UserAccount:
     def __init__(self):
         self.borrowed_books = {}
-        self.accounts = {
-            'John': {
-                'u_account': {
-                    'user_id': 1,
-                    'username': 'John',
-                    'password': 'asdasd'
-                },
-                "personal_info": {
-                        "status": None,
-                        "name": "Mark",
-                        "email": "John",
-                        "personal_gmail": None
-                    },
-                'student_info': {
-                    'smc_gmail': None,
-                    'student_id': None,
-                    'course': None,
-                    'year_level': None,
-                    'days_present': None,
-                    'days_absent': None
-                },
-                'subject_info': {
-                    'subject_0': {
-                        'teacher_name': 'Justine Cua',
-                        'subject_name': 'OOP',
-                        'subject_code': '123',
-                        'section': '321',
-                        'time_start': '07:30 AM',
-                        'time_end': '09:00 AM',
-                        'day1': 'Tuesday',
-                        'day2': 'Wednesday',
-                        'room': 'CC3',
-                        'units': '3',
-                        'sched_color': '#E0B0FF',
-                        "row": '1',
-                        "columnA": '1',
-                        "columnB": '2',
-                        "rowspan": '5',
-                        "height": '325'
-                    }
-                },
-                'schedule': [],
-                'to_do_list': [],
-                'task': {
-                    'task_1': {
-                        'title': 'adsd', 
-                         'month': 'October', 
-                         'day': '10', 
-                         'year': '2025', 
-                         'hour': '11', 
-                         'minutes': '12', 
-                         'period': 'AM', 
-                         'description': 'dasdas',
-                         'status': 'missing'
-                         }, 
-                    'task_2': {
-                        'title': 'asd', 
-                         'month': 'October', 
-                         'day': '10', 
-                         'year': '2025', 
-                         'hour': '11', 
-                         'minutes': '13', 
-                         'period': 'AM', 
-                         'description': 'adsasd',
-                         'status': 'incomplete' 
-                         }, 
-                    'task_3': {
-                        'title': 'NONO', 
-                        'month': 'October', 
-                        'day': '10', 
-                        'year': '2025', 
-                        'hour': '11', 
-                        'minutes': '14', 
-                        'period': 'AM', 
-                        'description': 'daadad',
-                        'status': 'complete'
-                    }
-                    
-                }
-            }
-        }
-        self.current_user = 'John'
+
+        self.current_user = None
+        self.current_user_id = None
+
+        #initialize .txt file path
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        self.db_all_user_account = os.path.join(base_dir, "db_for_all_user_account.txt")
+        self.db_all_user_schedule = os.path.join(base_dir, "db_for_all_user_schedule.txt")
+        self.db_all_user_task = os.path.join(base_dir, "db_for_all_user_task.txt")
+        self.db_all_id_numbers = os.path.join(base_dir, "db_id_numbers.txt")
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
-    def register(self, name, email, username, password):
+    def register(self, nickname, email, username, password):
         # === VALIDATION ===
-        name = name.strip()
+        nickname = nickname.strip()
         email = email.strip()
         username = username.strip()
         password = password.strip()
-
-        if not name or not email:
-            return "Name and Email cannot be empty"
         
-        if "@" not in email or "." not in email:
+        
+        check_user_exist = None
+        with open(self.db_all_user_account, "r") as file:    #open txt database 
+            lines = file.readlines()
+    
+        for row in lines:   #read rows
+            column = shlex.split(row)    #turning a single column into multiple columns by splitting it using ".split()"
+            
+            if column:
+                if username == column[1]:
+                    check_user_exist = column[1]
+
+        if not nickname or not email:
+            return "Name and Email cannot be empty"
+    
+        elif "@" not in email or "." not in email:
             return "Invalid email format"
 
-        if not username or not password:
+        elif not username or not password:
             return "Username and Password cannot be empty"
         
-        if len(password) < 6:
+        elif len(password) < 6:
             return "Password should be at least 6 characters"
 
-        if username in self.accounts:
+        elif username != check_user_exist:  
+            # === CREATE ACCOUNT ===
+            
+            #To create a unique id for every user
+            with open(self.db_all_id_numbers, "r") as file: #open txt database
+                lines = file.readlines()    #reading all rows
+                user_id = len(lines)    #count all rows and assign the value into a variable
+
+            with open(self.db_all_id_numbers, "a") as file: #open txt database
+                file.write(str(user_id) + "\n")    #append the newly created id
+                
+            print("New user ID:", user_id)   #check the value
+            
+            user_data = [str(user_id), username, password, email, f'"{nickname}"']
+            line = " ".join(user_data)
+            with open(self.db_all_user_account, "a") as file:    #open txt database
+                file.write(line + "\n")     #append data to database
+
+                
+            return "Registration successful"
+        else:
+            print(check_user_exist)
+
             return "User already exists"
 
-        # === CREATE ACCOUNT ===
-        user_id = len(self.accounts) + 1
-
-        self.accounts[username] = {
-            "u_account": {
-                "user_id": user_id,
-                "username": username,
-                "password": password
-            },
-            "personal_info": {
-                "status": None,
-                "name": name,
-                "email": email,
-                "personal_gmail": None
-            },
-            "student_info": {
-                "smc_gmail": None,
-                "student_id": None,
-                "course": None,
-                "year_level": None,
-                "days_present": None,
-                "days_absent": None,
-            },
-            "subject_info": {},
-            "schedule": [],
-            "to_do_list": [],
-            "task": {},
-            "borrowed_books": [],
-        }
-
-        return "Registration successful"
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
     def login(self, username, password):
-        if username in self.accounts and self.accounts[username]["u_account"]["password"] == password:
+        
+        #Initialize
+        get_db_name = None
+        get_db_password = None  #output: "mypassword"
+        get_db_user_id = None
+        with open(self.db_all_user_account, "r") as file: #read txt database
+            lines = file.readlines()    #"line" variable is assigned for getting the value of "file"
+            
+        for row in lines:    #read rows from database
+            column = shlex.split(row)    #turn single column into multiple columns
+
+            if column:
+                if username == column[1]:     #check if username matches with the stored username inside the database
+                    get_db_name = column[1]     #get the username from database
+                    get_db_password = column[2]    #get password and store the value into a variable
+                    get_db_user_id = column[0]    #get user id from database
+                    print(column[4])
+        
+        
+        
+        if username == get_db_name and password == get_db_password:
             self.current_user = username
+            self.current_user_id = get_db_user_id
             #check 
             print(self.current_user)
+            print(self.current_user_id)
             return "Login successful"
-        elif username in self.accounts:
+        elif username == get_db_name and password != get_db_password :
             return "Wrong password"
         elif username == "" or password == "":
             return "Please fill in all fields"
@@ -161,87 +116,138 @@ class UserAccount:
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
     def forgot_password(self, username, new_pass, confirm_pass):
+   
+        username_in_db = None
+        with open(self.db_all_user_account, "r") as file: #read txt database
+            lines = file.readlines()
+            
+        for row in lines:    #read rows from database
+            column = shlex.split(row)    #turn single column into multiple columns
+            
+            if column: 
+                if username == column[1]:
+                    username_in_db = column[1]
+        
+        
         if not username or not new_pass or not confirm_pass:
             return "Please fill in all fields!"
 
-        # Manually check each account
-        user_found = None
-        for acc_name in self.accounts:  
-            acc_data = self.accounts[acc_name]
-            if acc_data["u_account"]["username"] == username: 
-                user_found = acc_data
-                break
 
-        if not user_found:
-            return "Username not found!"
 
         if new_pass != confirm_pass:
             return "Passwords do not match!"
 
-        if len(new_pass) < 6:
+        elif len(new_pass) < 6:
             return "Password should be at least 6 characters!"
+        elif username != username_in_db:
+            return "Username not found!"
+        else:
 
-        user_found["u_account"]["password"] = new_pass
-        print(f"Password updated for user: {username}") 
-        return "Password successfully updated!"
+            with open(self.db_all_user_account, "r") as file:
+                lines = file.readlines()
+
+
+            updated_lines = []
+            for row in lines:
+                column = shlex.split(row)
+                
+                if column: 
+                    if username == column[1]:    #check if data matches with the username
+                        column[2] = new_pass    #overwrite a column
+                        data_list = [column[0], column[1], column[2], column[3], f'"{column[4]}"']
+
+                        row = " ".join(data_list) + "\n"    #stitch all multiple columns and turn it into a single text column
+                        
+                    updated_lines.append(row)
+
+            with open(self.db_all_user_account, "w") as file:    #open txt database
+                file.writelines(updated_lines)    #rewrite a line
+                
+            return "Password successfully updated!"
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    
     def logout_user(self):
-            self.current_user = None
-            return "Logged out!"
+        self.current_user = None
+        self.current_user_id = None
+        
+        return "Logged out!"
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    
     def save_user_task(self, title, month, day, year, hour, minutes, period, description):
-        #Initialize a task ID number
-        if "task_counter" not in self.accounts[self.current_user]:
-            self.accounts[self.current_user]["task_counter"] = 0
 
-        #Keeps increasing by 1
-        self.accounts[self.current_user]["task_counter"] += 1
-        task_id = f"task_{self.accounts[self.current_user]['task_counter']}"
+        task_id = "task_0"
+        with open(self.db_all_user_task, "r") as file:
+            lines = file.readlines()
+            
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column: 
+                pass
         
-        task_data = {
-            "title": title,
-            "month": month,
-            "day": day,
-            "year": year,
-            "hour": hour,
-            "minutes": minutes,
-            "period": period,
-            "description": description,
-            "status": "incomplete"  
-        }
+                    #       user_id        task id      title     month  day  year  hour  minutes  period     status         description        
+        task_list = [self.current_user_id, task_id, f'"{title}"', month, day, year, hour, minutes, period, "incomplete", f'"{description}"']
         
-        self.accounts[self.current_user]["task"][task_id] = task_data
-        print(self.accounts[self.current_user])
-        print()
-        print(self.accounts[self.current_user]["task"])
+        line = " ".join(task_list)  #stitch all columns to turn into a string
+        
+        with open(self.db_all_user_task, "a") as file:
+            file.write(line + "\n")
+            
+        return "Task Added!"
+            
 
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
     def edit_user_task(self, title, month, day, year, hour, minutes, period, description, task_id):
-        task = self.accounts[self.current_user]["task"][task_id]
-        #check
-        print(task)
-        task["title"] = title
-        task["month"] = month
-        task["day"] = day
-        task["year"] = year
-        task["hour"] = hour
-        task["minutes"] = minutes
-        task["period"] = period
-        task["description"] = description
-        #check
-        print(task)
+       
+        with open(self.db_all_user_task, "r") as file:
+            lines = file.readlines()
+            
+        updated_task = []    
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0] and task_id == column[1]:
+                    
+                    print(column[0], column[1], column[2], column[3], column[4], 
+                          column[5], column[6], column[7], column[8], column[9], column[10])
+                    
+                    column[2] = title
+                    column[3] = month
+                    column[4] = day
+                    column[5] = year
+                    column[6] = hour
+                    column[7] = minutes
+                    column[8] = period
+                    column[10] = description
+                    
+                    data_list = [column[0], column[1], f'"{column[2]}"', column[3], column[4], 
+                                 column[5], column[6], column[7], column[8], column[9], f'"{column[10]}"']
+                    row = " ".join(data_list) + "\n"
+                    
+                    
+                    print(column[0], column[1], column[2], column[3], column[4], 
+                          column[5], column[6], column[7], column[8], column[9], column[10])
+                    
+            updated_task.append(row)
+        
+        with open(self.db_all_user_task, "w") as file:
+            file.writelines(updated_task)
+            
+        return "Task Edited!"
+            
+
+            
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
      
     def save_user_schedule(self, teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color):
         
-        weeks = ["Monday" ,"Tuesday" ,"Wednesday" ,"Thursday" ,"Friday" ,"Saturday" , "None (once a week)"]
+        weeks = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "None (once a week)"]
 
         time_sched = [
             "07:30 AM", "08:00 AM", "08:30 AM", "09:00 AM", "09:30 AM",
@@ -251,20 +257,24 @@ class UserAccount:
             "05:30 PM", "06:00 PM", "06:30 PM", "07:00 PM", "07:30 PM"
         ]
         
-        #Conversion for get the value of rows, column, and rowspan
+        #Conversion for getting the value of rows, column, and rowspan
         if time_start in time_sched and time_end in time_sched and day1 in weeks and day2 in weeks:
-            #To get row
-            index_time1 = time_sched.index(time_start)
-            index_time2 = time_sched.index(time_end)
-            if index_time2 > index_time1:
+            
+            #Convert time into row index
+            index_time1 = time_sched.index(time_start)  #ex. output: (index) 5
+            index_time2 = time_sched.index(time_end)  #ex. output: (index) 3
+            
+            if index_time2 > index_time1:    #ex. 11:00 AM should always be greater than the time before it. Otherwise, invalid time format
                 rw = index_time1 + 1
                 print("row", rw)
                 
-                #To get column
+                #Convert a day into column index
                 index_day1 = weeks.index(day1)
                 index_day2 = weeks.index(day2)
+                
                 cl_a = index_day1 + 1
                 cl_b = index_day2 + 1
+                
                 #Set the value to None if schedule is one a weekk
                 if index_day2 == 6 or index_day1 == index_day2:
                     index_day2 = None
@@ -282,75 +292,94 @@ class UserAccount:
 
                 print("height", height)
                 
-                #Initialize a task ID number
-                if "sub_counter" not in self.accounts[self.current_user]:
-                    self.accounts[self.current_user]["sub_counter"] = 0
+                
+                subject_id = "subject_0"
+                
+                with open(self.db_all_user_schedule, "r") as file:
+                    lines = file.readlines()
+                
+                for row in lines:
+                    column = shlex.split(row)
+        
+                    if column:
+                        pass
+                
+                
+                sub_data = [self.current_user_id, subject_id, f'"{teacher_name}"', f'"{teacher_name}"', f'"{subject_name}"', f'"{subject_code}"', f'"{subject_section}"', 
+                            f'"{time_start}"', f'"{time_end}"', day1, day2, str(units), f'"{room}"', color, str(rw), str(cl_a), str(cl_b), str(rspan), str(height)]
+                line = " ".join(sub_data)
+                
+                with open(self.db_all_user_schedule, "a") as file:
+                    file.write(line + "\n")
+                
 
-                #Keeps increasing by 1
-                self.accounts[self.current_user]["sub_counter"] += 1
-                sub_id = f"subject_{self.accounts[self.current_user]['sub_counter']}"
-                
-                # sub_num = len(self.accounts[self.current_user]["subject_info"])
-                # sub_id = f"subject_{sub_num}"
-                
-                
-                sub_data = {
-                    "teacher_name": teacher_name,
-                    "subject_name": subject_name,
-                    "subject_code": subject_code,
-                    "section": subject_section,
-                    "time_start": time_start,
-                    "time_end": time_end,
-                    "day1": day1,
-                    "day2": day2,
-                    "room": room,
-                    "units": units,
-                    "sched_color": color,
-                    "row": rw,
-                    "columnA": cl_a,
-                    "columnB": cl_b,
-                    "rowspan": rspan,
-                    "height": height
-                }
-                self.accounts[self.current_user]["subject_info"][sub_id] = sub_data
-                #check
-                #print(self.accounts)
+                return "Schedule Added!"
             elif index_time2 == index_time1:
-                print("Invalid timetable. Please check for any mistakes.")
+                return "Invalid timetable. Please check for any mistakes."
             elif index_time2 < index_time1:
-                print("Invalid timetable. Please check for any mistakes.")
+                return "Invalid timetable. Please check for any mistakes."
         else:
-            print("Invalid timetable. Please check for any mistakes.")
+            return "Invalid timetable. Please check for any mistakes."
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
          
     def check_task_due_date(self):
         
-        tasks = self.accounts[self.current_user]['task']
+        with open(self.db_all_user_task, "r") as file:
+            lines = file.readlines()
+            
+        updated_lines = []   
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                # print("\n0    user_id",       column[0], 
+                #       "\n1    ask_id",        column[1], 
+                #       "\n2    title",         column[2], 
+                #       "\n3    month",         column[3], 
+                #       "\n4    day",           column[4], 
+                #       "\n5    year",          column[5], 
+                #       "\n6    hour",          column[6], 
+                #       "\n7    minutes",       column[7], 
+                #       "\n8    period",        column[8], 
+                #       "\n9    status",        column[9], 
+                #       "\n10   description",   column[10])
+                
+                #Convert to 24-hour format
+                hour = int(column[6])
+                if column[8].upper() == 'PM' and hour != 12:
+                    hour += 12
+                elif column[8].upper() == 'AM' and hour == 12:
+                    hour = 0
+                    
+                # Convert to datetime
+                due_date_str = f"{column[4]} {column[3]} {column[5]} {hour}:{column[7]}"
+                due_date = datetime.strptime(due_date_str, "%d %B %Y %H:%M")
         
-        for task_data in tasks:
-            task = tasks[task_data]
-        
-            # Convert to 24-hour format
-            hour = int(task['hour'])
-            if task['period'].upper() == 'PM' and hour != 12:
-                hour += 12
-            elif task['period'].upper() == 'AM' and hour == 12:
-                hour = 0
+                # Get current date and time
+                now = datetime.now()
 
-            # Convert to datetime
-            due_date_str = f"{task['day']} {task['month']} {task['year']} {hour}:{task['minutes']}"
-            due_date = datetime.strptime(due_date_str, "%d %B %Y %H:%M")
-
-            # Get current date and time
-            now = datetime.now()
-
-            # Compare
-            if now > due_date and task['status'] == "incomplete":
-                print("Beyond due date!")
-                task['status'] = "missing"
-            else:
-                print("Still on time.")
+                # Compare
+                if now > due_date and column[9] == "incomplete":
+                    print("Beyond due date!")
+                    column[9] = "missing"
+                    
+                # elif column[9] == "complete": 
+                #     print("Task completed!") 
+                # elif column[9] == "missing":
+                #     print("Task missing!") 
+                # else:
+                #     print("Still on time.")
+                    
+                data_list = [column[0], column[1], f'"{column[2]}"', column[3], column[4], 
+                                column[5], column[6], column[7], column[8], column[9], f'"{column[10]}"']
+                
+                row = " ".join(data_list) + "\n"
+    
+            updated_lines.append(row)
+            
+        with open(self.db_all_user_task, "w") as file:
+            file.writelines(updated_lines)
         
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
@@ -462,3 +491,8 @@ class UserAccount:
         if not found:
             # If not found, add it as a new book
             self.borrowed_method("add", title=title, count=count)
+            
+            
+            
+# db = UserAccount() #create the object            
+# print(db.register("John", "John@gmail.com", "Asher", "asdasd"))    #insert data
