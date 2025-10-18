@@ -316,7 +316,7 @@ class ShowCalendarPage(ctk.CTkFrame):
         book_data = self.borrowed_books[date_key]
         renew_count = book_data.get("renew_count", 0)
         current_count = book_data.get("book_count", 1)
-        original_count = book_data.get("original_count", current_count)  # ✅ get original
+        original_count = book_data.get("original_count", current_count)  #get original
 
         if renew_count >= 2:
             if self.show_notification:
@@ -417,7 +417,6 @@ class ShowCalendarPage(ctk.CTkFrame):
         cancel_btn.grid(row=2, column=1, pady=(6, 8), padx=(5, 10))
 
         self.active_popup = [popup_frame]
-
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def confirm_borrow_book(self, borrow_date, count_text, popup_frame=None):
