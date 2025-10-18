@@ -1,34 +1,39 @@
 #standard library
 import tkinter as tk
 
+
 #third-party
 import customtkinter as ctk
 from PIL import Image
 from utils.resource_path import resource_path
 
+
 #local imports
 from authActivity.backend.UserAccount import UserAccount
+
 
 class Auth(tk.Frame):
     def __init__(self, master, user_account, on_login_success):
         super().__init__(master, bg="#f5f5f5")
         self.user = user_account
         self.on_login_success = on_login_success
-        
+       
         self.pack(fill="both", expand=True)
+
 
         self._left_bg_original = None
 
+
         self.current_frame = None
-    
+   
         if self.on_login_success:
             self.after(100, self.on_login_success)  # schedule callback after Tk loop starts
             self.pack_forget()
             return
         # self.show_login()
-              
+             
 # initializing ↑ ↑ ↑ ↑ ↑  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-        
+       
     def show_notif(self, message):
         if message:
             self.notif_label.configure(text=message, fg_color="#ffffff")  
@@ -37,26 +42,33 @@ class Auth(tk.Frame):
         else:
             self.clear_notif()
 
+
     def clear_notif(self):
         self.notif_label.configure(text="", fg_color='transparent')
+
 
     def clear_frame(self):
         if self.current_frame is not None:
             self.current_frame.destroy()
             self.current_frame = None
 
+
     def switch_to_login(self, event=None):
         self.show_login()
 
+
     def switch_to_register(self, event=None):
         self.show_register()
+
 
     def handle_login(self, event=None):
         username = self.username_entry.get().strip()
         password = self.password_entry.get().strip()
 
+
         message = self.user.login(username, password)
         self.show_notif(message)
+
 
         if message == "Login successful":
             self.username_entry.delete(0, "end")
@@ -64,6 +76,7 @@ class Auth(tk.Frame):
             self.pack_forget()
             if self.on_login_success:
                 self.on_login_success()
+
 
     def forgot_password(self, username, new_password, confirm_password):
         if username not in self.accounts:
@@ -78,13 +91,16 @@ class Auth(tk.Frame):
         self.save_accounts()
         return "Password successfully updated!"        
 
+
     def handle_register(self, event=None):
         pname = self.pname_entry.get().strip()
         email = self.email_entry.get().strip()
         username = self.username_entry.get().strip()
         password = self.password_entry.get().strip()
 
+
         result = self.user.register(pname, email, username, password)
+
 
         if result == "Registration successful":
             self.notif_label.configure(text="Account created successfully!", text_color="green")
@@ -92,10 +108,12 @@ class Auth(tk.Frame):
         else:
             self.notif_label.configure(text=result, text_color="red")
 
+
     def handle_forgot_password(self, event=None):
         username = self.forgot_username_entry.get()
         new_pass = self.new_password_entry.get()
         confirm_pass = self.confirm_password_entry.get()
+
 
         message = self.user.forgot_password(username, new_pass, confirm_pass)
         self.show_notif(message)
@@ -105,6 +123,7 @@ class Auth(tk.Frame):
             self.confirm_password_entry.delete(0, "end")
             self.switch_to_login()
 
+
     def toggle_password_visibility(self, entry, btn):
         if entry.cget("show") == "":
             entry.configure(show="●")
@@ -113,10 +132,12 @@ class Auth(tk.Frame):
             entry.configure(show="")
             btn.configure(image=self.show)
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-    
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   
     def show_register(self):
         self.clear_frame()
+
 
         # === MAIN CONTAINER ===
         backFrame = ctk.CTkFrame(
@@ -130,6 +151,7 @@ class Auth(tk.Frame):
         backFrame.pack(expand=True, fill="both")
         backFrame.pack_propagate(False)
 
+
         # === LEFT PANEL ===
         leftFrame = ctk.CTkFrame(
             backFrame,
@@ -138,11 +160,13 @@ class Auth(tk.Frame):
         )
         leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, relwidth=0.999, anchor="w")
 
+
         # Load and show background image
         original_img = Image.open(resource_path("assets/images/bg1.png"))
         bg_image = ctk.CTkImage(light_image=original_img, size=(1500, 900))
         bg_label = ctk.CTkLabel(leftFrame, text="", image=bg_image)
         bg_label.place(relx=0.5, rely=0.5, anchor="center")
+
 
         def resize_bg(event):
             new_w, new_h = event.width, event.height
@@ -151,7 +175,9 @@ class Auth(tk.Frame):
             bg_label.configure(image=new_ctk_img)
             bg_label.image = new_ctk_img
 
+
         leftFrame.bind("<Configure>", resize_bg)
+
 
         # === RIGHT PANEL ===
         rightFrame = ctk.CTkFrame(
@@ -163,19 +189,22 @@ class Auth(tk.Frame):
         )
         rightFrame.place(relx=0.71, rely=0.60, relheight=1.0, relwidth=0.40, anchor="e")
 
+
         logo = ctk.CTkImage(
         light_image=Image.open(resource_path("assets/images/smslogo1.png")),
         size=(287, 110)
         )
 
+
         # Place it inside rightFrame
         img_label = ctk.CTkLabel(
             rightFrame,
-            text="",         
+            text="",        
             image=logo,
             fg_color="transparent"
         )
         img_label.place(relx=0.5, rely=0.11, anchor="center")
+
 
         # === TITLE ===
         tk.Label(
@@ -186,6 +215,7 @@ class Auth(tk.Frame):
             fg="#2d3748",
         ).place(relx=0.30, rely=0.17)
 
+
         tk.Label(
             rightFrame,
             text="Sign up to continue",
@@ -193,6 +223,7 @@ class Auth(tk.Frame):
             font=("Arial", 14),
             fg="#718096",
         ).place(relx=0.36, rely=0.22)
+
 
         self.notif_label = ctk.CTkLabel(
             self,
@@ -203,6 +234,7 @@ class Auth(tk.Frame):
         )
         self.notif_label.place(relx=0.516, rely=0.365, anchor="center", y=10, x=-10)
 
+
         # === Preferred name ===
         tk.Label(
             rightFrame,
@@ -211,6 +243,7 @@ class Auth(tk.Frame):
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
         ).place(relx=0.25, rely=0.30)
+
 
         self.pname_entry = ctk.CTkEntry(
             rightFrame,
@@ -227,6 +260,7 @@ class Auth(tk.Frame):
         )
         self.pname_entry.place(relx=0.24, rely=0.33)
 
+
         # === Email ===
         tk.Label(
             rightFrame,
@@ -235,6 +269,7 @@ class Auth(tk.Frame):
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
         ).place(relx=0.26, rely=0.39)
+
 
         self.email_entry = ctk.CTkEntry(
             rightFrame,
@@ -251,6 +286,7 @@ class Auth(tk.Frame):
         )
         self.email_entry.place(relx=0.24, rely=0.42)
 
+
         # === USERNAME ENTRY ===
         tk.Label(
             rightFrame,
@@ -259,6 +295,7 @@ class Auth(tk.Frame):
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
         ).place(relx=0.26, rely=0.48)
+
 
         self.username_entry = ctk.CTkEntry(
             rightFrame,
@@ -274,6 +311,7 @@ class Auth(tk.Frame):
             corner_radius=30,
         )
         self.username_entry.place(relx=0.24, rely=0.51)
+
 
         # === PASSWORD ENTRY ===
         tk.Label(
@@ -301,9 +339,11 @@ class Auth(tk.Frame):
         )
         self.password_entry.place(relx=0.24, rely=0.60)
 
+
         # --- Eye icon images ---
         self.show = ctk.CTkImage(Image.open(resource_path("assets/images/frontpage_icons/eye.png")), size=(18, 18))
         self.close = ctk.CTkImage(Image.open(resource_path("assets/images/frontpage_icons/hidden.png")), size=(18, 18))
+
 
         # --- Eye icon button ---
         self.toggle_btn_reg = ctk.CTkButton(
@@ -318,6 +358,7 @@ class Auth(tk.Frame):
             command=lambda: self.toggle_password_visibility(self.password_entry, self.toggle_btn_reg),
         )
         self.toggle_btn_reg.place(relx=0.647, rely=0.607)
+
 
         # === REGISTER BUTTON ===
         ctk.CTkButton(
@@ -334,6 +375,7 @@ class Auth(tk.Frame):
             corner_radius=35,
         ).place(relx=0.36, rely=0.70)
 
+
         # === SIGN IN LINK ===
         tk.Label(
             rightFrame,
@@ -342,6 +384,7 @@ class Auth(tk.Frame):
             fg="#718096",
             font=("Arial", 10),
         ).place(relx=0.32, rely=0.78)
+
 
         signuplabel = tk.Label(
             rightFrame,
@@ -356,20 +399,25 @@ class Auth(tk.Frame):
         signuplabel.bind("<Leave>", lambda e: signuplabel.config(font=("Arial", 10, "bold")))
         signuplabel.bind("<Button-1>", self.switch_to_login)
 
+
         # === KEY BINDINGS ===
         self.pname_entry.bind("<Return>", self.handle_register)
         self.email_entry.bind("<Return>", self.handle_register)
         self.username_entry.bind("<Return>", self.handle_register)
         self.password_entry.bind("<Return>", self.handle_register)
 
+
         self.master.bind("<Escape>", lambda e: self.switch_to_login())
 
+
         self.current_frame = backFrame
+
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
     def show_login(self):
         self.clear_frame()
+
 
         # === MAIN CONTAINER ===
         backFrame = ctk.CTkFrame(self,
@@ -380,8 +428,8 @@ class Auth(tk.Frame):
         )
         backFrame.pack(expand=True, fill="both")
         backFrame.pack_propagate(False)
-        
-        
+       
+       
     # === LEFT PANEL ===
         leftFrame = ctk.CTkFrame(
         backFrame,
@@ -389,14 +437,16 @@ class Auth(tk.Frame):
         corner_radius=0,
         )
         leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, relwidth=0.68, anchor="w")
-        
+       
         # background image
         original_img = Image.open(resource_path("assets/images/bg.png"))
         bg_image = ctk.CTkImage(light_image=original_img, size=(1280, 900))
         bg_label = ctk.CTkLabel(leftFrame, text="", image=bg_image)
         bg_label.place(relx=0.5, rely=0.5, anchor="center")
 
+
     # === RIGHT PANEL ===
+
 
         rightFrame = ctk.CTkFrame(
         backFrame,
@@ -407,6 +457,7 @@ class Auth(tk.Frame):
         )
         rightFrame.place(relx=0.97, rely=0.61, relheight=1.0, relwidth=0.33, anchor="e")
 
+
     # === TITLE ===
         tk.Label(
         rightFrame,
@@ -416,6 +467,7 @@ class Auth(tk.Frame):
         fg="#2d3748",
         ).place(relx=0.30, rely=0.12)
 
+
         tk.Label(
         rightFrame,
         text="Sign in to continue",
@@ -424,6 +476,7 @@ class Auth(tk.Frame):
         fg="#718096",
         ).place(relx=0.33, rely=0.19)
 
+
         self.notif_label = ctk.CTkLabel(
         self,text="",
         fg_color='transparent',
@@ -431,7 +484,7 @@ class Auth(tk.Frame):
         font=("Arial", 15, "bold"),
         )
         self.notif_label.place(relx=0.450, rely=0.373, anchor="e", y=10, x=600)
-        
+       
         # === USERNAME ENTRY ===
         tk.Label(
         rightFrame,
@@ -440,6 +493,7 @@ class Auth(tk.Frame):
         font=("Ubuntu", 12, "bold"),
         fg="#4a5568",
          ).place(relx=0.19, rely=0.32)
+
 
         self.username_entry = ctk.CTkEntry(
         rightFrame,
@@ -456,6 +510,7 @@ class Auth(tk.Frame):
         )
         self.username_entry.place(relx=0.19, rely=0.35)
 
+
         # === PASSWORD ENTRY ===
         tk.Label(
         rightFrame,
@@ -464,6 +519,7 @@ class Auth(tk.Frame):
         font=("Ubuntu", 12, "bold"),
         fg="#4a5568",
         ).place(relx=0.19, rely=0.45)
+
 
         self.password_entry = ctk.CTkEntry(
         rightFrame,
@@ -481,8 +537,10 @@ class Auth(tk.Frame):
         )
         self.password_entry.place(relx=0.19, rely=0.48)
 
+
         self.show = ctk.CTkImage(Image.open(resource_path("assets/images/frontpage_icons/eye.png")), size=(18, 18))
         self.close = ctk.CTkImage(Image.open(resource_path("assets/images/frontpage_icons/hidden.png")), size=(18, 18))
+
 
         # --- Eye icon button ---
         self.toggle_btn_reg = ctk.CTkButton(
@@ -498,6 +556,7 @@ class Auth(tk.Frame):
         )
         self.toggle_btn_reg.place(relx=0.68, rely=0.487)
 
+
     # === Forgot Password ===
         forgot_label = tk.Label(
         rightFrame,
@@ -508,10 +567,13 @@ class Auth(tk.Frame):
         cursor="hand2")
         forgot_label.place(relx=0.555, rely=0.537)
 
+
         forgot_label.bind("<Enter>", lambda e: forgot_label.config(font=("Arial", 9, "bold", "underline")))
         forgot_label.bind("<Leave>", lambda e: forgot_label.config(font=("Arial", 9, "bold")))
 
+
         forgot_label.bind("<Button-1>", lambda e: self.show_forgot_password())  
+
 
     # === REGISTER BUTTON ===
         ctk.CTkButton(
@@ -528,6 +590,7 @@ class Auth(tk.Frame):
         corner_radius=35,
         ).place(relx=0.33, rely=0.58)
 
+
         tk.Label(
         rightFrame,
         text="Don't have an account?",
@@ -535,6 +598,7 @@ class Auth(tk.Frame):
         fg="#718096",
         font=("Arial", 10),
         ).place(relx=0.30, rely=0.70)
+
 
         signuplabel = tk.Label(
         rightFrame,
@@ -545,35 +609,45 @@ class Auth(tk.Frame):
         cursor="hand2")
         signuplabel.place(relx=0.58, rely=0.70)
 
+
         signuplabel.bind("<Enter>", lambda e: signuplabel.config(font=("Arial", 9, "bold", "underline")))
         signuplabel.bind("<Leave>", lambda e: signuplabel.config(font=("Arial", 9, "bold")))
 
+
         signuplabel.bind("<Button-1>", self.switch_to_register)
+
 
         self.username_entry.bind("<Return>", self.handle_login)
         self.password_entry.bind("<Return>", self.handle_login)
 
+
         self.master.bind("<Escape>", lambda e: self.switch_to_register())
 
+
         self.current_frame = backFrame
+
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
     def show_forgot_password(self):
         self.clear_frame()
 
+
         backFrame = ctk.CTkFrame(self, fg_color="#ECF4FF", width=10, height=520, corner_radius=20)
         backFrame.place(relx=0.97, rely=0.60)
         backFrame.pack(expand=True, fill="both")
         backFrame.pack_propagate(False)
 
+
         leftFrame = ctk.CTkFrame(backFrame, fg_color="#ECF4FF", corner_radius=0)
         leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, relwidth=0.999, anchor="w")
+
 
         original_img = Image.open(resource_path("assets/images/bg1.png"))
         bg_image = ctk.CTkImage(light_image=original_img, size=(1500, 900))
         bg_label = ctk.CTkLabel(leftFrame, text="", image=bg_image)
         bg_label.place(relx=0.5, rely=0.5, anchor="center")
+
 
         def resize_bg(event):
             new_w, new_h = event.width, event.height
@@ -582,7 +656,9 @@ class Auth(tk.Frame):
             bg_label.configure(image=new_ctk_img)
             bg_label.image = new_ctk_img
 
+
         leftFrame.bind("<Configure>", resize_bg)
+
 
         # === RIGHT FRAME (Forgot Password) ===
         rightFrame = ctk.CTkFrame(
@@ -594,6 +670,7 @@ class Auth(tk.Frame):
         )
         rightFrame.place(relx=0.71, rely=0.60, relheight=1.0, relwidth=0.40, anchor="e")
 
+
         # === HEADINGS ===
         tk.Label(
             rightFrame,
@@ -603,6 +680,7 @@ class Auth(tk.Frame):
             fg="#2d3748",
         ).place(relx=0.20, rely=0.15)
 
+
         tk.Label(
             rightFrame,
             text="Reset your account password",
@@ -610,6 +688,7 @@ class Auth(tk.Frame):
             font=("Arial", 15,),
             fg="#718096",
         ).place(relx=0.26, rely=0.22)
+
 
         # === EMAIL ENTRY ===
         tk.Label(
@@ -619,6 +698,7 @@ class Auth(tk.Frame):
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
         ).place(relx=0.26, rely=0.30)
+
 
         self.forgot_email_entry = ctk.CTkEntry(
             rightFrame,
@@ -635,6 +715,7 @@ class Auth(tk.Frame):
         )
         self.forgot_email_entry.place(relx=0.24, rely=0.33)
 
+
         # === USERNAME ENTRY ===
         tk.Label(
             rightFrame,
@@ -643,6 +724,7 @@ class Auth(tk.Frame):
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
         ).place(relx=0.26, rely=0.42)
+
 
         self.forgot_username_entry = ctk.CTkEntry(
             rightFrame,
@@ -659,6 +741,7 @@ class Auth(tk.Frame):
         )
         self.forgot_username_entry.place(relx=0.24, rely=0.45)
 
+
         # === NEW PASSWORD ENTRY ===
         tk.Label(
             rightFrame,
@@ -667,6 +750,7 @@ class Auth(tk.Frame):
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
         ).place(relx=0.26, rely=0.54)
+
 
         new_pw_frame = ctk.CTkFrame(
             rightFrame,
@@ -678,6 +762,7 @@ class Auth(tk.Frame):
             height=45,
         )
         new_pw_frame.place(relx=0.24, rely=0.57)
+
 
         self.new_password_entry = ctk.CTkEntry(
             new_pw_frame,
@@ -694,6 +779,7 @@ class Auth(tk.Frame):
         )
         self.new_password_entry.place(x=0, y=0)
 
+
         self.toggle_btn_new = ctk.CTkButton(
             new_pw_frame,
             text="👁",
@@ -708,6 +794,7 @@ class Auth(tk.Frame):
         )
         self.toggle_btn_new.place(relx=0.85, rely=0.14)
 
+
         # === CONFIRM PASSWORD ENTRY ===
         tk.Label(
             rightFrame,
@@ -716,6 +803,7 @@ class Auth(tk.Frame):
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
         ).place(relx=0.26, rely=0.66)
+
 
         confirm_pw_frame = ctk.CTkFrame(
             rightFrame,
@@ -727,6 +815,7 @@ class Auth(tk.Frame):
             height=45,
         )
         confirm_pw_frame.place(relx=0.24, rely=0.69)
+
 
         self.confirm_password_entry = ctk.CTkEntry(
             confirm_pw_frame,
@@ -743,6 +832,7 @@ class Auth(tk.Frame):
         )
         self.confirm_password_entry.place(x=0, y=0)
 
+
         self.toggle_btn_confirm = ctk.CTkButton(
             confirm_pw_frame,
             text="👁",
@@ -756,6 +846,7 @@ class Auth(tk.Frame):
             command=lambda: self.toggle_password_visibility(self.confirm_password_entry, self.toggle_btn_confirm),
         )
         self.toggle_btn_confirm.place(relx=0.85, rely=0.14)
+
 
         # === SUBMIT BUTTON ===
         ctk.CTkButton(
@@ -774,6 +865,9 @@ class Auth(tk.Frame):
 
 
 
+
+
+
         tk.Label(rightFrame, text="Remembered your password?", bg="#ffffff", fg="#718096", font=("Arial", 10)).place(relx=0.30, rely=0.84)
         back_to_login = tk.Label(rightFrame, text="Login", bg="#ffffff", fg="#354eab", font=("Arial", 10, "bold"), cursor="hand2")
         back_to_login.place(relx=0.57, rely=0.84)
@@ -781,17 +875,23 @@ class Auth(tk.Frame):
         back_to_login.bind("<Leave>", lambda e: back_to_login.config(font=("Arial", 10, "bold")))
         back_to_login.bind("<Button-1>", self.switch_to_login)
 
+
         self.confirm_password_entry.bind("<Return>", self.handle_forgot_password)
         self.master.bind("<Escape>", lambda e: self.switch_to_login())
+
 
         self.current_frame = backFrame
 
 
 
-            
+
+
+
+           
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     # def show_change_password(self):
     #     self.clear_frame()
+
 
     #     # === BACKGROUND FRAME ===
     #     backFrame = ctk.CTkFrame(self, fg_color="#ECF4FF", width=10, height=520, corner_radius=20)
@@ -799,13 +899,16 @@ class Auth(tk.Frame):
     #     backFrame.pack(expand=True, fill="both")
     #     backFrame.pack_propagate(False)
 
+
     #     leftFrame = ctk.CTkFrame(backFrame, fg_color="#ECF4FF", corner_radius=0)
     #     leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, relwidth=0.999, anchor="w")
+
 
     #     original_img = Image.open(resource_path("assets/images/bg1.png"))
     #     bg_image = ctk.CTkImage(light_image=original_img, size=(1500, 900))
     #     bg_label = ctk.CTkLabel(leftFrame, text="", image=bg_image)
     #     bg_label.place(relx=0.5, rely=0.5, anchor="center")
+
 
     #     def resize_bg(event):
     #         new_w, new_h = event.width, event.height
@@ -814,7 +917,9 @@ class Auth(tk.Frame):
     #         bg_label.configure(image=new_ctk_img)
     #         bg_label.image = new_ctk_img
 
+
     #     leftFrame.bind("<Configure>", resize_bg)
+
 
     #     # === RIGHT FRAME (Change Password) ===
     #     rightFrame = ctk.CTkFrame(
@@ -826,6 +931,7 @@ class Auth(tk.Frame):
     #     )
     #     rightFrame.place(relx=0.71, rely=0.60, relheight=1.0, relwidth=0.40, anchor="e")
 
+
     #     # === HEADINGS ===
     #     tk.Label(
     #         rightFrame,
@@ -835,6 +941,7 @@ class Auth(tk.Frame):
     #         fg="#2d3748",
     #     ).place(relx=0.20, rely=0.15)
 
+
     #     tk.Label(
     #         rightFrame,
     #         text="Update your account credentials",
@@ -842,6 +949,7 @@ class Auth(tk.Frame):
     #         font=("Arial", 15),
     #         fg="#718096",
     #     ).place(relx=0.26, rely=0.22)
+
 
     #     # === CURRENT PASSWORD ===
     #     tk.Label(
@@ -851,6 +959,7 @@ class Auth(tk.Frame):
     #         font=("Ubuntu", 12, "bold"),
     #         fg="#4a5568",
     #     ).place(relx=0.26, rely=0.30)
+
 
     #     current_pw_frame = ctk.CTkFrame(
     #         rightFrame,
@@ -862,6 +971,7 @@ class Auth(tk.Frame):
     #         height=45,
     #     )
     #     current_pw_frame.place(relx=0.24, rely=0.33)
+
 
     #     self.current_password_entry = ctk.CTkEntry(
     #         current_pw_frame,
@@ -878,6 +988,7 @@ class Auth(tk.Frame):
     #     )
     #     self.current_password_entry.place(x=0, y=0)
 
+
     #     self.toggle_btn_current = ctk.CTkButton(
     #         current_pw_frame,
     #         text="👁",
@@ -892,6 +1003,7 @@ class Auth(tk.Frame):
     #     )
     #     self.toggle_btn_current.place(relx=0.85, rely=0.14)
 
+
     #     # === NEW PASSWORD ===
     #     tk.Label(
     #         rightFrame,
@@ -900,6 +1012,7 @@ class Auth(tk.Frame):
     #         font=("Ubuntu", 12, "bold"),
     #         fg="#4a5568",
     #     ).place(relx=0.26, rely=0.42)
+
 
     #     new_pw_frame = ctk.CTkFrame(
     #         rightFrame,
@@ -911,6 +1024,7 @@ class Auth(tk.Frame):
     #         height=45,
     #     )
     #     new_pw_frame.place(relx=0.24, rely=0.45)
+
 
     #     self.new_password_entry = ctk.CTkEntry(
     #         new_pw_frame,
@@ -927,6 +1041,7 @@ class Auth(tk.Frame):
     #     )
     #     self.new_password_entry.place(x=0, y=0)
 
+
     #     self.toggle_btn_new = ctk.CTkButton(
     #         new_pw_frame,
     #         text="👁",
@@ -941,6 +1056,7 @@ class Auth(tk.Frame):
     #     )
     #     self.toggle_btn_new.place(relx=0.85, rely=0.14)
 
+
     #     # === CONFIRM NEW PASSWORD ===
     #     tk.Label(
     #         rightFrame,
@@ -949,6 +1065,7 @@ class Auth(tk.Frame):
     #         font=("Ubuntu", 12, "bold"),
     #         fg="#4a5568",
     #     ).place(relx=0.26, rely=0.54)
+
 
     #     confirm_pw_frame = ctk.CTkFrame(
     #         rightFrame,
@@ -960,6 +1077,7 @@ class Auth(tk.Frame):
     #         height=45,
     #     )
     #     confirm_pw_frame.place(relx=0.24, rely=0.57)
+
 
     #     self.confirm_password_entry = ctk.CTkEntry(
     #         confirm_pw_frame,
@@ -976,6 +1094,7 @@ class Auth(tk.Frame):
     #     )
     #     self.confirm_password_entry.place(x=0, y=0)
 
+
     #     self.toggle_btn_confirm = ctk.CTkButton(
     #         confirm_pw_frame,
     #         text="👁",
@@ -989,6 +1108,7 @@ class Auth(tk.Frame):
     #         command=lambda: self.toggle_password_visibility(self.confirm_password_entry, self.toggle_btn_confirm),
     #     )
     #     self.toggle_btn_confirm.place(relx=0.85, rely=0.14)
+
 
     #     # === SUBMIT BUTTON ===
     #     ctk.CTkButton(
@@ -1005,6 +1125,7 @@ class Auth(tk.Frame):
     #         corner_radius=35,
     #     ).place(relx=0.36, rely=0.72)
 
+
     #     # === GO BACK TO DASHBOARD OR LOGIN ===
     #     tk.Label(rightFrame, text="Want to go back?", bg="#ffffff", fg="#718096", font=("Arial", 10)).place(relx=0.34, rely=0.78)
     #     back_label = tk.Label(rightFrame, text="Cancel", bg="#ffffff", fg="#354eab", font=("Arial", 10, "bold"), cursor="hand2")
@@ -1013,7 +1134,12 @@ class Auth(tk.Frame):
     #     back_label.bind("<Leave>", lambda e: back_label.config(font=("Arial", 10, "bold")))
     #     back_label.bind("<Button-1>", self.switch_to_dashboard)
 
+
     #     self.confirm_password_entry.bind("<Return>", self.handle_change_password)
     #     self.master.bind("<Escape>", lambda e: self.switch_to_dashboard())
 
+
     #     self.current_frame = backFrame
+
+
+	
