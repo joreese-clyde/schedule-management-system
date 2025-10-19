@@ -4,87 +4,87 @@ from datetime import datetime
 class UserAccount:
     def __init__(self):
         self.accounts = {
-            'John': {
-                'u_account': {
-                    'user_id': 1,
-                    'username': 'John',
-                    'password': 'asdasd'
-                },
-                "personal_info": {
-                        "status": None,
-                        "name": "Mark",
-                        "email": "John",
-                        "personal_gmail": None
-                    },
-                'student_info': {
-                    'smc_gmail': None,
-                    'student_id': None,
-                    'course': None,
-                    'year_level': None,
-                    'days_present': None,
-                    'days_absent': None
-                },
-                'subject_info': {
-                    'subject_0': {
-                        'teacher_name': 'Justine Cua',
-                        'subject_name': 'OOP',
-                        'subject_code': '123',
-                        'section': '321',
-                        'time_start': '07:30 AM',
-                        'time_end': '09:00 AM',
-                        'day1': 'Tuesday',
-                        'day2': 'Wednesday',
-                        'room': 'CC3',
-                        'units': '3',
-                        'sched_color': '#E0B0FF',
-                        "row": '1',
-                        "columnA": '1',
-                        "columnB": '2',
-                        "rowspan": '5',
-                        "height": '325'
-                    }
-                },
-                'schedule': [],
-                'to_do_list': [],
-                'task': {
-                    'task_1': {
-                        'title': 'adsd', 
-                         'month': 'October', 
-                         'day': '10', 
-                         'year': '2025', 
-                         'hour': '11', 
-                         'minutes': '12', 
-                         'period': 'AM', 
-                         'description': 'dasdas',
-                         'status': 'missing'
-                         }, 
-                    'task_2': {
-                        'title': 'asd', 
-                         'month': 'October', 
-                         'day': '10', 
-                         'year': '2025', 
-                         'hour': '11', 
-                         'minutes': '13', 
-                         'period': 'AM', 
-                         'description': 'adsasd',
-                         'status': 'incomplete' 
-                         }, 
-                    'task_3': {
-                        'title': 'NONO', 
-                        'month': 'October', 
-                        'day': '10', 
-                        'year': '2025', 
-                        'hour': '11', 
-                        'minutes': '14', 
-                        'period': 'AM', 
-                        'description': 'daadad',
-                        'status': 'complete'
-                    }
+            # 'John': {
+            #     'u_account': {
+            #         'user_id': 1,
+            #         'username': 'John',
+            #         'password': 'asdasd'
+            #     },
+            #     "personal_info": {
+            #             "status": None,
+            #             "name": "Mark",
+            #             "email": "John",
+            #             "personal_gmail": None
+            #         },
+            #     'student_info': {
+            #         'smc_gmail': None,
+            #         'student_id': None,
+            #         'course': None,
+            #         'year_level': None,
+            #         'days_present': None,
+            #         'days_absent': None
+            #     },
+            #     'subject_info': {
+            #         'subject_0': {
+            #             'teacher_name': 'Justine Cua',
+            #             'subject_name': 'OOP',
+            #             'subject_code': '123',
+            #             'section': '321',
+            #             'time_start': '07:30 AM',
+            #             'time_end': '09:00 AM',
+            #             'day1': 'Tuesday',
+            #             'day2': 'Wednesday',
+            #             'room': 'CC3',
+            #             'units': '3',
+            #             'sched_color': '#E0B0FF',
+            #             "row": '1',
+            #             "columnA": '1',
+            #             "columnB": '2',
+            #             "rowspan": '5',
+            #             "height": '325'
+            #         }
+            #     },
+            #     'schedule': [],
+            #     'to_do_list': [],
+            #     'task': {
+            #         'task_1': {
+            #             'title': 'adsd', 
+            #              'month': 'October', 
+            #              'day': '10', 
+            #              'year': '2025', 
+            #              'hour': '11', 
+            #              'minutes': '12', 
+            #              'period': 'AM', 
+            #              'description': 'dasdas',
+            #              'status': 'missing'
+            #              }, 
+            #         'task_2': {
+            #             'title': 'asd', 
+            #              'month': 'October', 
+            #              'day': '10', 
+            #              'year': '2025', 
+            #              'hour': '11', 
+            #              'minutes': '13', 
+            #              'period': 'AM', 
+            #              'description': 'adsasd',
+            #              'status': 'incomplete' 
+            #              }, 
+            #         'task_3': {
+            #             'title': 'NONO', 
+            #             'month': 'October', 
+            #             'day': '10', 
+            #             'year': '2025', 
+            #             'hour': '11', 
+            #             'minutes': '14', 
+            #             'period': 'AM', 
+            #             'description': 'daadad',
+            #             'status': 'complete'
+            #         }
                     
-                }
-            }
+            #     }
+            # }
         }
-        self.current_user = 'John'
+        self.current_user = None
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  
