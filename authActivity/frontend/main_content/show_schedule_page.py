@@ -77,8 +77,7 @@ class ShowSchedulePage(ctk.CTkFrame):
         self.show_schedule()
         
     def remove_schedule(self, rm_data):
-        
-        
+         
         # if hasattr(self, "delete_subject"):
         #     self.delete_subject.pack_forget()
         # if hasattr(self, "delete_frame"):
@@ -86,9 +85,6 @@ class ShowSchedulePage(ctk.CTkFrame):
         # self.delete_popup_visible = F
         
         del self.backend.accounts[self.backend.current_user]["subject_info"][rm_data]
-        
-        
-        
         
         self.clear_frame()
         self.show_schedule()
@@ -135,8 +131,6 @@ class ShowSchedulePage(ctk.CTkFrame):
                                         command=self.show_popup_schedule)
         close.grid(row=0, column=0, sticky="e", padx=10, pady=(10, 0))
         
-
-
         scroll = ctk.CTkScrollableFrame(self.create_sched, fg_color=color1, width=430)
         scroll.grid(row=1, column=0, padx=(1, 10), sticky="ns")
         
@@ -219,13 +213,10 @@ class ShowSchedulePage(ctk.CTkFrame):
                 spacing_X = 30
                 spacing_Y += 50
                 
-
             choose_color = ctk.CTkButton(scroll, text="", height=20, width=20, cursor="hand2", fg_color=color, 
                                 hover_color=color, corner_radius=100, command=lambda c=color: self.selected_color(c))
             choose_color.grid(row=17, column=0, padx=spacing_X, pady=(10, spacing_Y), sticky="w")
-            spacing_X += 30
-
-            
+            spacing_X += 30      
         
             choose_color.bind("<Enter>", lambda e, b=choose_color: b.configure(height=25, width=25))
             choose_color.bind("<Leave>", lambda e, b=choose_color: b.configure(height=20, width=20))
@@ -295,8 +286,6 @@ class ShowSchedulePage(ctk.CTkFrame):
                                         command=self.view_subject_info)
         close.grid(row=0, column=0, sticky="e", padx=10, pady=(10, 0))
         
-
-
         scroll = ctk.CTkScrollableFrame(self.view_subject, fg_color=color1, width=430)
         scroll.grid(row=1, column=0, padx=(1, 10), sticky="ns")
         
@@ -328,8 +317,7 @@ class ShowSchedulePage(ctk.CTkFrame):
             subject_info.configure(state="readonly")
             subject_info.grid(row=rw_b, column=0, padx=20, pady=(0, 15), sticky="w")
             rw_b += 1
-
-        
+   
         #Time
         ctk.CTkLabel(scroll, text="Time", text_color="#606060", font=("Ubuntu", 12)).grid(row=10, column=0, sticky="w", padx=20)
         ctk.CTkLabel(scroll, text="to", text_color="#606060", font=("Ubuntu", 12)).grid(row=11, column=0, padx=(0, 0), sticky="n")
@@ -382,9 +370,7 @@ class ShowSchedulePage(ctk.CTkFrame):
 
         sub_color = ctk.CTkLabel(scroll, text="", fg_color=sub['sched_color'], width=110, height=30, corner_radius=50)
         sub_color.grid(row=17, column=0, sticky="w", padx=20, pady=(0, 15))
-
-        
-
+  
         option = ctk.CTkButton(scroll, text="Delete", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
                                         fg_color="#C80909", hover_color="#F63737", corner_radius=100, anchor="ew",
                                         command=lambda r=rm_data: self.delete_schedule(r))  
@@ -411,7 +397,6 @@ class ShowSchedulePage(ctk.CTkFrame):
             self.delete_popup_visible = False
             return
 
-    
         self.delete_popup_visible = True
 
         # Overlay background (dark transparent frame)
@@ -451,55 +436,54 @@ class ShowSchedulePage(ctk.CTkFrame):
         scrollFrame.pack(fill="y", expand=True, pady=(0, 0))
     
         
-        widgetFrame = ctk.CTkFrame(scrollFrame, fg_color=color1,)
-        widgetFrame.pack()
+        # widgetFrame = ctk.CTkFrame(scrollFrame, fg_color=color1,)
+        # widgetFrame.pack()
         
-        ctk.CTkLabel(widgetFrame, text="Time", text_color="black", font=("Ubuntu", 15, "bold")).grid(row=0, column=0, padx=50, pady=0)
+        # ctk.CTkLabel(widgetFrame, text="Time", text_color="black", font=("Ubuntu", 15, "bold")).grid(row=0, column=0, padx=50, pady=0)
         
-        line_color = "#CFCFCF"  # light gray
-        for i in range(len(self.weeks)):  
-            ctk.CTkFrame(widgetFrame, width=1, height=1700, fg_color=line_color, border_width=1).grid(row=0, column=i, rowspan=len(self.time_sched) + 1, sticky="e")
-            ctk.CTkLabel(widgetFrame, text=self.weeks[i], font=("Ubuntu", 15, "bold"), fg_color=color1, text_color="black", height=60, width=160,
-                         ).grid(row=0, column=i + 1)
+        # line_color = "#CFCFCF"  # light gray
+        # for i in range(len(self.weeks)):  
+        #     ctk.CTkFrame(widgetFrame, width=1, height=1700, fg_color=line_color, border_width=1).grid(row=0, column=i, rowspan=len(self.time_sched) + 1, sticky="e")
+        #     ctk.CTkLabel(widgetFrame, text=self.weeks[i], font=("Ubuntu", 15, "bold"), fg_color=color1, text_color="black", height=60, width=160,
+        #                  ).grid(row=0, column=i + 1)
             
             
-        for i in range(len(self.time_sched)):
-            ctk.CTkFrame(widgetFrame, height=1, width=1300, fg_color=line_color, border_width=1).grid(row=i, column=0, columnspan=len(self.weeks) + 1, sticky="s")
-            ctk.CTkLabel(widgetFrame, text=self.time_sched[i], font=("Ubuntu", 15, "bold"), fg_color=color1, text_color="black", height=60, width=160,
-                         ).grid(row=i+1, column=0)
-        subject_data = self.backend.accounts[self.backend.current_user]["subject_info"]
-        #check
+        # for i in range(len(self.time_sched)):
+        #     ctk.CTkFrame(widgetFrame, height=1, width=1300, fg_color=line_color, border_width=1).grid(row=i, column=0, columnspan=len(self.weeks) + 1, sticky="s")
+        #     ctk.CTkLabel(widgetFrame, text=self.time_sched[i], font=("Ubuntu", 15, "bold"), fg_color=color1, text_color="black", height=60, width=160,
+        #                  ).grid(row=i+1, column=0)
+        # subject_data = self.backend.accounts[self.backend.current_user]["subject_info"]
+        # #check
 
-        for sub_info in subject_data:
+        # for sub_info in subject_data:
 
-            sub = subject_data[sub_info]
+        #     sub = subject_data[sub_info]
              
-            #setting placement
-            rw = int(sub['row'])
-            cl_A = int(sub['columnA'])
-            cl_B = sub['columnB']
-            rwspan = int(sub['rowspan'])
-            height = int(sub['height'])
+        #     #setting placement
+        #     rw = int(sub['row'])
+        #     cl_A = int(sub['columnA'])
+        #     cl_B = sub['columnB']
+        #     rwspan = int(sub['rowspan'])
+        #     height = int(sub['height'])
             
-            subject = ctk.CTkButton(widgetFrame, text=f"{sub['subject_name']}\n{sub['section']}\n{sub['room']}", font=("Ubuntu", 14, "bold"), hover_color=sub['sched_color'],
-                                    fg_color=sub['sched_color'], text_color="black", corner_radius=20,
-                                            border_width=1, border_color="#ffffff", command=lambda s=sub_info: self.view_subject_info(s, subject_data))
-            #subject.configure(command=self.view_subject_info)
-            subject.grid(row=rw, column=cl_A, rowspan=rwspan, sticky="news", padx=1, pady=(0, 1))
+        #     subject = ctk.CTkButton(widgetFrame, text=f"{sub['subject_name']}\n{sub['section']}\n{sub['room']}", font=("Ubuntu", 14, "bold"), hover_color=sub['sched_color'],
+        #                             fg_color=sub['sched_color'], text_color="black", corner_radius=20,
+        #                                     border_width=1, border_color="#ffffff", command=lambda s=sub_info: self.view_subject_info(s, subject_data))
+        #     #subject.configure(command=self.view_subject_info)
+        #     subject.grid(row=rw, column=cl_A, rowspan=rwspan, sticky="news", padx=1, pady=(0, 1))
             
-            if cl_B is None:
-                pass
-            else:
-                cl = int(cl_B)
-                subject = ctk.CTkButton(widgetFrame, text=f"{sub['subject_name']}\n{sub['section']}\n{sub['room']}", font=("Ubuntu", 14, "bold"), hover_color=sub['sched_color'],
-                                        fg_color=sub['sched_color'], text_color="black", corner_radius=20,
-                                            border_width=1, border_color="#ffffff", command=lambda s=sub_info: self.view_subject_info(s, subject_data))
-                #subject.configure(command=self.view_subject_info)
-                subject.grid(row=rw, column=cl, rowspan=rwspan, sticky="news", padx=1, pady=(0, 1))
-                
+        #     if cl_B is None:
+        #         pass
+        #     else:
+        #         cl = int(cl_B)
+        #         subject = ctk.CTkButton(widgetFrame, text=f"{sub['subject_name']}\n{sub['section']}\n{sub['room']}", font=("Ubuntu", 14, "bold"), hover_color=sub['sched_color'],
+        #                                 fg_color=sub['sched_color'], text_color="black", corner_radius=20,
+        #                                     border_width=1, border_color="#ffffff", command=lambda s=sub_info: self.view_subject_info(s, subject_data))
+        #         #subject.configure(command=self.view_subject_info)
+        #         subject.grid(row=rw, column=cl, rowspan=rwspan, sticky="news", padx=1, pady=(0, 1))
+                    
+        # # display_sched = ctk.CTkButton(widgetFrame, text="Logic Design\nCCS044\nNet Lab", font=("Ubuntu", 15, "bold"), fg_color="#E0B0FF", text_color="black",
+        # #                               border_width=2, border_color="#E0B0FF", height=80)
+        # # display_sched.grid(row=6, column=1, rowspan=2)
         
-        # display_sched = ctk.CTkButton(widgetFrame, text="Logic Design\nCCS044\nNet Lab", font=("Ubuntu", 15, "bold"), fg_color="#E0B0FF", text_color="black",
-        #                               border_width=2, border_color="#E0B0FF", height=80)
-        # display_sched.grid(row=6, column=1, rowspan=2)
-        
-        self.current_frame = self
+        # self.current_frame = self

@@ -6,15 +6,16 @@ from utils.resource_path import resource_path  # Make sure this exists in your p
 
 class ShowDashboardPage(ctk.CTkFrame):
     def __init__(self, master, backend, calendar_page):
-        super().__init__(master, fg_color="#f0f0f0")
+        super().__init__(master, fg_color="#ecf4ff")
+        self.current_frame = None
         self.backend = backend
         self.calendar_page = calendar_page
 
-        # ✅ Dedicated frame for dynamic content
+        # Dedicated frame for dynamic content
         self.content_frame = ctk.CTkFrame(self, fg_color="#f0f0f0")
         self.content_frame.pack(fill="both", expand=True)
 
-        # ✅ Example: permanent sidebar or buttons (WILL NOT BE DESTROYED)
+        # Example: permanent sidebar or buttons (WILL NOT BE DESTROYED)
         # sidebar = ctk.CTkFrame(self, width=200)
         # sidebar.pack(side="left", fill="y")
         # button1 = ctk.CTkButton(sidebar, text="Dashboard", command=self.show_dashboard)
@@ -25,6 +26,7 @@ class ShowDashboardPage(ctk.CTkFrame):
         self.returned_label = None
         self.unreturned_label = None
         self.notif_label = None
+        
 
 
     def show_page(self, name):
@@ -40,31 +42,6 @@ class ShowDashboardPage(ctk.CTkFrame):
     def testing_function(self, name):
         print(name, "button is working!")
 
-    def refresh_borrowed_stats(self):
-        """Refresh the book statistics labels"""
-        stats = self.backend.borrowed_method("stats")
-        if stats:
-            total_books = stats["total"]
-            returned_books = stats["returned"]
-            unreturned_books = stats["not_returned"]
-        else:
-            total_books = returned_books = unreturned_books = 0
-
-        if self.book_count_label:
-            self.book_count_label.configure(text=f"{total_books}")
-        if self.returned_label:
-            self.returned_label.configure(text=f"Returned: {returned_books}")
-        if self.unreturned_label:
-            self.unreturned_label.configure(text=f"Not returned: {unreturned_books}")
-
-        # Update borrowed notification
-        try:
-            borrowed_info = self.backend.borrowed_method("recent")
-            if borrowed_info and self.notif_label:
-                self.notif_label.configure(text=borrowed_info)
-        except Exception as e:
-            print("Error getting recent borrowed info:", e)
-
     def show_dashboard(self):
 
         # - - - - - - - - - - - - - - - - 
@@ -74,22 +51,19 @@ class ShowDashboardPage(ctk.CTkFrame):
         # Clear any previous frames
         self.clear_frame()
         # Colors
-        profile_color = "#DBDBDB"
-        bg = "#ffffff"
         fg = "#ffffff"
-        FGlightgrey = "#f0f0f0"
-        BGlightgrey = "#f0f0f0"
+        BGlightgrey = "#ecf4ff"
 
 
         # Main frame
-        mainFrame = ctk.CTkFrame(self, fg_color=FGlightgrey, height=400)
+        mainFrame = ctk.CTkFrame(self, fg_color="#ecf4ff", height=400)
         mainFrame.pack(fill="y", expand=True)
 
         # width settings (DO NOT REMOVE)
-        ctk.CTkFrame(mainFrame, fg_color=FGlightgrey, height=1, width=1100, border_width=1).grid(row=0, column=0, sticky="n")
+        ctk.CTkFrame(mainFrame, fg_color="#ecf4ff", height=1, width=1100, border_width=1).grid(row=0, column=0, sticky="n")
 
         # Profile frame
-        profileFrame = ctk.CTkFrame(mainFrame, fg_color=FGlightgrey)
+        profileFrame = ctk.CTkFrame(mainFrame, fg_color="#ecf4ff")
         profileFrame.grid(row=0, column=0, padx=70, pady=0, sticky="ew")
 
         # Profile picture
@@ -99,8 +73,8 @@ class ShowDashboardPage(ctk.CTkFrame):
         pfp_label.grid(row=0, column=0, padx=20, pady=20)
 
         # Get user info
-        names = self.backend.accounts[self.backend.current_user]['personal_info']['name']
-        emails = self.backend.accounts[self.backend.current_user]['personal_info']['email']
+        names = None
+        emails = None
 
         # Name label
         name_label = ctk.CTkLabel(
@@ -217,3 +191,28 @@ class ShowDashboardPage(ctk.CTkFrame):
         ctk.CTkFrame(display2, fg_color=fg, border_width=1, height=1, width=230).grid(row=0, column=0, sticky="n", pady=5)
 
         ctk.CTkLabel(display2, text=f"Accomplishments", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 10), padx=10)
+    
+    def refresh_borrowed_stats(self):
+        """Refresh the book statistics labels"""
+        stats = self.backend.borrowed_method("stats")
+        if stats:
+            total_books = stats["total"]
+            returned_books = stats["returned"]
+            unreturned_books = stats["not_returned"]
+        else:
+            total_books = returned_books = unreturned_books = 0
+
+        if self.book_count_label:
+            self.book_count_label.configure(text=f"{total_books}")
+        if self.returned_label:
+            self.returned_label.configure(text=f"Returned: {returned_books}")
+        if self.unreturned_label:
+            self.unreturned_label.configure(text=f"Not returned: {unreturned_books}")
+
+        # Update borrowed notification
+        try:
+            borrowed_info = self.backend.borrowed_method("recent")
+            if borrowed_info and self.notif_label:
+                self.notif_label.configure(text=borrowed_info)
+        except Exception as e:
+            print("Error getting recent borrowed info:", e)
