@@ -73,13 +73,13 @@ class ShowDashboardPage(ctk.CTkFrame):
         pfp_label.grid(row=0, column=0, padx=20, pady=20)
 
         # Get user info
-        names = None
-        emails = None
+        nickname = self.backend.get_db_nickname_for_dashboard()
+        email = self.backend.get_db_email_for_dashboard()
 
         # Name label
         name_label = ctk.CTkLabel(
             profileFrame, 
-            text=f"Mabuhay! {names}", 
+            text=f"Mabuhay! {nickname}", 
             text_color="black", 
             font=("Ubuntu", 45), 
             anchor="w"
@@ -89,7 +89,7 @@ class ShowDashboardPage(ctk.CTkFrame):
         # Email label 
         email_label = ctk.CTkLabel(
             profileFrame, 
-            text=f"{emails}", 
+            text=f"{email}", 
             text_color="black", 
             font=("Ubuntu", 14, "italic"), 
             anchor="w"

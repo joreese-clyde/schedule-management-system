@@ -561,12 +561,38 @@ class UserAccount:
         #FUNCTIONS FOR FRONT END
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
 
-
-
+    def get_db_nickname_for_dashboard(self):
+        
+        nickname = None
+        with open(self.db_all_user_account, "r") as file:
+            lines = file.readlines()
+        
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    nickname = column[4]
+                                 
+        return nickname
+        
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
  
- 
+    def get_db_email_for_dashboard(self):
+        
+        email = None
+        with open(self.db_all_user_account, "r") as file:
+            lines = file.readlines()
+        
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    email = column[3]
+                
+        return email
  
  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
