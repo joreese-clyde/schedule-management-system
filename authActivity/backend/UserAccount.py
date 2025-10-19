@@ -46,7 +46,7 @@ class UserAccount:
 
         if not nickname or not email:
             return "Name and Email cannot be empty"
-        elif " " or "" in username:
+        elif " " in username:
             return "Username must not have spaces"
         elif "@" not in email or "." not in email:
             return "Invalid email format"
