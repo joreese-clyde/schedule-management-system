@@ -68,7 +68,9 @@ At the core of the system is the schedule management module, where students can 
 In short, this system is designed to make student life easier, helping them manage responsibilities efficiently while staying motivated and on track.
 
 Made with Love and Care in compliance for the subject:
+
 Object Oriented Programming
+
 Austria Candole Manginsay Connection
 ScheduleManagementSystem © 2025
 """
@@ -83,4 +85,3 @@ ScheduleManagementSystem © 2025
             wraplength=350
         )
         info_label.pack(padx=20, pady=10)
-

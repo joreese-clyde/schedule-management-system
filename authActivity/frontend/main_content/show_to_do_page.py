@@ -14,7 +14,7 @@ from utils.resource_path import resource_path
 
 class ShowToDoPage(ctk.CTkFrame):
     def __init__(self, master, backend):
-        super().__init__(master, fg_color="#F0F0F0")
+        super().__init__(master, fg_color="#ecf4ff")
         self.current_frame = None
         self.backend = backend
 
@@ -366,9 +366,8 @@ class ShowToDoPage(ctk.CTkFrame):
                                             )
                                         ))
 
-        
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  
+
     def show_to_do(self):
         self.clear_frame()
         #Colors
@@ -382,7 +381,7 @@ class ShowToDoPage(ctk.CTkFrame):
         #Missing Task     | BOX 1
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
         
-        mainFrame = ctk.CTkFrame(self, fg_color=FGlightgrey)
+        mainFrame = ctk.CTkFrame(self, fg_color="#ecf4ff")
         mainFrame.pack()
         
         self.backend.check_task_due_date()                                      #To check if tasks are beyond due date

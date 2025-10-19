@@ -6,7 +6,8 @@ from utils.resource_path import resource_path  # Make sure this exists in your p
 
 class ShowDashboardPage(ctk.CTkFrame):
     def __init__(self, master, backend, calendar_page):
-        super().__init__(master, fg_color="#f0f0f0")
+        super().__init__(master, fg_color="#ecf4ff")
+        self.current_frame = None
         self.backend = backend
         self.calendar_page = calendar_page
 
@@ -50,22 +51,19 @@ class ShowDashboardPage(ctk.CTkFrame):
         # Clear any previous frames
         self.clear_frame()
         # Colors
-        profile_color = "#DBDBDB"
-        bg = "#ffffff"
         fg = "#ffffff"
-        FGlightgrey = "#f0f0f0"
-        BGlightgrey = "#f0f0f0"
+        BGlightgrey = "#ecf4ff"
 
 
         # Main frame
-        mainFrame = ctk.CTkFrame(self, fg_color=FGlightgrey, height=400)
+        mainFrame = ctk.CTkFrame(self, fg_color="#ecf4ff", height=400)
         mainFrame.pack(fill="y", expand=True)
 
         # width settings (DO NOT REMOVE)
-        ctk.CTkFrame(mainFrame, fg_color=FGlightgrey, height=1, width=1100, border_width=1).grid(row=0, column=0, sticky="n")
+        ctk.CTkFrame(mainFrame, fg_color="#ecf4ff", height=1, width=1100, border_width=1).grid(row=0, column=0, sticky="n")
 
         # Profile frame
-        profileFrame = ctk.CTkFrame(mainFrame, fg_color=FGlightgrey)
+        profileFrame = ctk.CTkFrame(mainFrame, fg_color="#ecf4ff")
         profileFrame.grid(row=0, column=0, padx=70, pady=0, sticky="ew")
 
         # Profile picture

@@ -10,7 +10,7 @@ from authActivity.frontend.main_content.show_to_do_page import ShowToDoPage
 class ShowCalendarPage(ctk.CTkFrame):
     
     def __init__(self, master, backend, show_to_do_page=None, show_notification=None): 
-        super().__init__(master, fg_color="#f0f0f0")
+        super().__init__(master, fg_color="#ecf4ff")
         self.current_frame = None
         self.backend = backend
         
@@ -100,7 +100,7 @@ class ShowCalendarPage(ctk.CTkFrame):
                 text="Add Task",
                 width=80,
                 height=25,
-                fg_color="#5CA3FF",
+                fg_color="#354eab",
                 text_color="white",
                 command=lambda: self.show_to_do_page.create_task("create")
             )
@@ -135,7 +135,7 @@ class ShowCalendarPage(ctk.CTkFrame):
     def show_calendar(self):
         self.clear_frame()
         color1 = "#ffffff"
-        mainFrame = ctk.CTkFrame(self, fg_color="#f0f0f0")
+        mainFrame = ctk.CTkFrame(self, fg_color="#ecf4ff")
         mainFrame.pack(fill="y", expand=True)
 
         if hasattr(self, "calendar_frame"):
@@ -173,7 +173,7 @@ class ShowCalendarPage(ctk.CTkFrame):
         if self.allow_change_month:
             prev_month_button = ctk.CTkButton(
                 self.calendar_frame,
-                text="<",
+                text="⮜",
                 text_color="white",
                 width=50,
                 command=self.prev_month,
@@ -183,9 +183,14 @@ class ShowCalendarPage(ctk.CTkFrame):
             )
             prev_month_button.grid(row=0, column=0)
 
-            next_month_button = ctk.CTkButton(self.calendar_frame,text=">",
-                text_color="white", width=50,command=self.next_month,
-                font=("Ubuntu", 40, "bold"), fg_color="#0047A3", hover_color="#5CA3FF",
+            next_month_button = ctk.CTkButton(
+                self.calendar_frame,
+                text="⮞",
+                text_color="white",
+                width=50,command=self.next_month,
+                font=("Ubuntu", 40, "bold"),
+                fg_color="#0047A3",
+                hover_color="#5CA3FF",
             )
             next_month_button.grid(row=0, column=6)
 

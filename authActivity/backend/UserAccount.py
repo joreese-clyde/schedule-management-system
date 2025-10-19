@@ -161,7 +161,7 @@ class UserAccount:
  
     def forgot_password(self, username, new_pass, confirm_pass):
         if not username or not new_pass or not confirm_pass:
-            return "Please fill in all fields!"
+            return "Please fill in all fields"
 
         # Manually check each account
         user_found = None

@@ -26,7 +26,6 @@ class ShowChangePasswordPage(ctk.CTkFrame):
 
 
     def handle_change_password(self):
-        """Opens the Change Password page inside the content area."""
         self.clear_frame()
 
         backFrame = ctk.CTkFrame(self.contentFrame, fg_color="#ECF4FF", corner_radius=20)

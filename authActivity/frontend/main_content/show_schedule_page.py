@@ -77,8 +77,7 @@ class ShowSchedulePage(ctk.CTkFrame):
         self.show_schedule()
         
     def remove_schedule(self, rm_data):
-        
-        
+         
         # if hasattr(self, "delete_subject"):
         #     self.delete_subject.pack_forget()
         # if hasattr(self, "delete_frame"):
@@ -86,9 +85,6 @@ class ShowSchedulePage(ctk.CTkFrame):
         # self.delete_popup_visible = F
         
         del self.backend.accounts[self.backend.current_user]["subject_info"][rm_data]
-        
-        
-        
         
         self.clear_frame()
         self.show_schedule()
@@ -135,8 +131,6 @@ class ShowSchedulePage(ctk.CTkFrame):
                                         command=self.show_popup_schedule)
         close.grid(row=0, column=0, sticky="e", padx=10, pady=(10, 0))
         
-
-
         scroll = ctk.CTkScrollableFrame(self.create_sched, fg_color=color1, width=430)
         scroll.grid(row=1, column=0, padx=(1, 10), sticky="ns")
         
@@ -219,13 +213,10 @@ class ShowSchedulePage(ctk.CTkFrame):
                 spacing_X = 30
                 spacing_Y += 50
                 
-
             choose_color = ctk.CTkButton(scroll, text="", height=20, width=20, cursor="hand2", fg_color=color, 
                                 hover_color=color, corner_radius=100, command=lambda c=color: self.selected_color(c))
             choose_color.grid(row=17, column=0, padx=spacing_X, pady=(10, spacing_Y), sticky="w")
-            spacing_X += 30
-
-            
+            spacing_X += 30      
         
             choose_color.bind("<Enter>", lambda e, b=choose_color: b.configure(height=25, width=25))
             choose_color.bind("<Leave>", lambda e, b=choose_color: b.configure(height=20, width=20))
@@ -295,8 +286,6 @@ class ShowSchedulePage(ctk.CTkFrame):
                                         command=self.view_subject_info)
         close.grid(row=0, column=0, sticky="e", padx=10, pady=(10, 0))
         
-
-
         scroll = ctk.CTkScrollableFrame(self.view_subject, fg_color=color1, width=430)
         scroll.grid(row=1, column=0, padx=(1, 10), sticky="ns")
         
@@ -328,8 +317,7 @@ class ShowSchedulePage(ctk.CTkFrame):
             subject_info.configure(state="readonly")
             subject_info.grid(row=rw_b, column=0, padx=20, pady=(0, 15), sticky="w")
             rw_b += 1
-
-        
+   
         #Time
         ctk.CTkLabel(scroll, text="Time", text_color="#606060", font=("Ubuntu", 12)).grid(row=10, column=0, sticky="w", padx=20)
         ctk.CTkLabel(scroll, text="to", text_color="#606060", font=("Ubuntu", 12)).grid(row=11, column=0, padx=(0, 0), sticky="n")
@@ -382,9 +370,7 @@ class ShowSchedulePage(ctk.CTkFrame):
 
         sub_color = ctk.CTkLabel(scroll, text="", fg_color=sub['sched_color'], width=110, height=30, corner_radius=50)
         sub_color.grid(row=17, column=0, sticky="w", padx=20, pady=(0, 15))
-
-        
-
+  
         option = ctk.CTkButton(scroll, text="Delete", text_color="#ffffff", height=40, width=20, font=("Ubuntu", 15),
                                         fg_color="#C80909", hover_color="#F63737", corner_radius=100, anchor="ew",
                                         command=lambda r=rm_data: self.delete_schedule(r))  
@@ -411,7 +397,6 @@ class ShowSchedulePage(ctk.CTkFrame):
             self.delete_popup_visible = False
             return
 
-    
         self.delete_popup_visible = True
 
         # Overlay background (dark transparent frame)
@@ -496,8 +481,7 @@ class ShowSchedulePage(ctk.CTkFrame):
                                             border_width=1, border_color="#ffffff", command=lambda s=sub_info: self.view_subject_info(s, subject_data))
                 #subject.configure(command=self.view_subject_info)
                 subject.grid(row=rw, column=cl, rowspan=rwspan, sticky="news", padx=1, pady=(0, 1))
-                
-        
+                    
         # display_sched = ctk.CTkButton(widgetFrame, text="Logic Design\nCCS044\nNet Lab", font=("Ubuntu", 15, "bold"), fg_color="#E0B0FF", text_color="black",
         #                               border_width=2, border_color="#E0B0FF", height=80)
         # display_sched.grid(row=6, column=1, rowspan=2)
