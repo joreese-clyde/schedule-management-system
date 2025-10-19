@@ -406,7 +406,7 @@ class ShowCalendarPage(ctk.CTkFrame):
 
         # Popup frame
         popup_frame = ctk.CTkFrame(self.calendar_frame, fg_color="#E8F6F3", corner_radius=10)
-        popup_frame.place(x=130, y=3)
+        popup_frame.place(relx=0.5, rely=0.5, anchor="center")
 
         lbl = ctk.CTkLabel(popup_frame, text="How many books you borrow?", text_color="black")
         lbl.grid(row=0, column=0, columnspan=2, pady=(8, 4), padx=10)

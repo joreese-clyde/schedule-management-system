@@ -18,6 +18,7 @@ class UserAccount:
         self.db_all_user_schedule = os.path.join(base_dir, "db_for_all_user_schedule.txt")
         self.db_all_user_task = os.path.join(base_dir, "db_for_all_user_task.txt")
         self.db_all_id_numbers = os.path.join(base_dir, "db_id_numbers.txt")
+        self.db_all_user_books = os.path.join(base_dir, "db_for_all_user_borrowed_books.txt")
 
 
 
@@ -318,10 +319,7 @@ class UserAccount:
                 rspan = rowspan + 1
                 
                 print("rowspan", rspan)
-            
-                height = rspan * 65
 
-                print("height", height)
                 
 
                 
@@ -335,8 +333,8 @@ class UserAccount:
                         pass
                 
                 
-                sub_data = [self.current_user_id, subject_id, f'"{teacher_name}"', f'"{teacher_name}"', f'"{subject_name}"', f'"{subject_code}"', f'"{subject_section}"', 
-                            f'"{time_start}"', f'"{time_end}"', day1, day2, str(units), f'"{room}"', color, str(rw), str(cl_a), str(cl_b), str(rspan), str(height)]
+                sub_data = [self.current_user_id, subject_id, f'"{teacher_name}"', f'"{subject_name}"', f'"{subject_code}"', f'"{subject_section}"', 
+                            f'"{time_start}"', f'"{time_end}"', day1, day2, str(units), f'"{room}"', color, str(rw), str(cl_a), str(cl_b), str(rspan)]
                 line = " ".join(sub_data)
                 
                 with open(self.db_all_user_schedule, "a") as file:
@@ -445,6 +443,7 @@ class UserAccount:
         user_found["u_account"]["password"] = new_pass
         print(f"Password updated for user: {username}")
         return "Password successfully changed!"
+    
 #--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     def borrowed_method(self, action=None, count=1, status=None):
         
@@ -551,7 +550,41 @@ class UserAccount:
             
             
 
+    def save_borrowed_books(self, data_borrowed, borrowed_books):
+        #user_id, current_count, renew_count, total_books, return_count, status
+        
+        # total_borrowed_books = 6
+        # current_cout = 3
+        # renew_count = 2
+        # borrowed_books = 3
+        status = "Not returned"
+        total_borrowed_books = None
+        original_count = None
+        renew_count = 0
+        
+        # with open(self.db_all_user_books, "r") as file:
+        #     lines = file.readlines() 
+            
+        # last_task_id_num = -1
+        # for row in lines:   #read rows
+        #     column = shlex.split(row)    #turning a single column into multiple columns by splitting it using ".split()"
+            
+        #     if column:
+        #         if self.current_user_id == column[0]:
+        #             task_str = column[1]
+        #             task_num = int(task_str.split("_")[1])
+        #             if task_num > last_task_id_num:
+        #                 last_task_id_num = task_num
+                        
 
+        book_data = [str(self.current_user_id), f'"{data_borrowed}"', str(status), str(), f'"{status}"'] 
+        
+        line = " ".join(book_data)  #stitch all columns to turn into a string
+        
+        with open(self.db_all_user_books, "a") as file:
+            file.write(line + "\n")
+            
+        return "Book Added!"  
 
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
@@ -570,8 +603,7 @@ class UserAccount:
             if column:
                 if self.current_user_id == column[0]:
                     nickname = column[4]
- 
-                                      
+                              
         return nickname
         
 
@@ -595,7 +627,41 @@ class UserAccount:
  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
  
- 
+    def get_db_subject_info_for_schedule(self):
+        
+        subject_info = []
+        with open(self.db_all_user_schedule, "r") as file:
+            lines = file.readlines()
+        
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    subject_info.append(column)
+                                   
+        # print(
+        #     f"user_id               {column[0]}\n"
+        #     f"subject_id            {column[1]}\n"
+        #     f"teacher_name          {column[2]}\n"
+        #     f"subject_name          {column[3]}\n"
+        #     f"subject_code          {column[4]}\n"
+        #     f"subject_section       {column[5]}\n"
+        #     f"time_start            {column[6]}\n"
+        #     f"time_end              {column[7]}\n"
+        #     f"day1                  {column[8]}\n"
+        #     f"day2                  {column[9]}\n"
+        #     f"units                 {column[10]}\n"
+        #     f"room                  {column[11]}\n"
+        #     f"color                 {column[12]}\n"
+        #     f"rw                    {column[13]}\n"
+        #     f"cl_a                  {column[14]}\n"
+        #     f"cl_b                  {column[15]}\n"
+        #     f"rspan                 {column[16]}"
+        # )
+        
+        return subject_info
+                    
  
  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
@@ -610,7 +676,7 @@ class UserAccount:
             
 db = UserAccount() #create the object
 #print(db.register("John", "John@gmail.com", "Asher", "asdasd"))    #insert data
-print(db.login("AusCanMan", "asdasd"))
+print(db.login("asd", "asdasd"))
 #print("\n")
 
 
@@ -620,7 +686,8 @@ print(db.login("AusCanMan", "asdasd"))
 #print(db.edit_user_task("My Second Assignment", "October", "10", "2025", "11", "14", "AM", "I don't know the deadline", "task_1"))
 #print(db.save_user_schedule("Cua", "OOP", "CCS123", "CS321", "10:30 AM", "12:00 PM", "Monday", "Saturday", "3", "CC1", "#E0B0FF"))
 #db.check_task_due_date()
-print(db.get_db_nickname_for_dashboard())
-print(db.get_db_email_for_dashboard())
-
+#print(db.get_db_nickname_for_dashboard())
+#print(db.get_db_email_for_dashboard())
+#print(db.get_db_subject_info_for_schedule())
+print(db.save_borrowed_books())
 db.logout_user()

@@ -18,6 +18,7 @@ class UserAccount:
         self.db_all_user_schedule = os.path.join(base_dir, "db_for_all_user_schedule.txt")
         self.db_all_user_task = os.path.join(base_dir, "db_for_all_user_task.txt")
         self.db_all_id_numbers = os.path.join(base_dir, "db_id_numbers.txt")
+        self.db_all_user_books = os.path.join(base_dir, "db_for_all_user_borrowed_books.txt")
 
 
 
@@ -319,10 +320,6 @@ class UserAccount:
                 
                 print("rowspan", rspan)
             
-                height = rspan * 65
-
-                print("height", height)
-                
 
                 
                 with open(self.db_all_user_schedule, "r") as file:
@@ -335,8 +332,8 @@ class UserAccount:
                         pass
                 
                 
-                sub_data = [self.current_user_id, subject_id, f'"{teacher_name}"', f'"{teacher_name}"', f'"{subject_name}"', f'"{subject_code}"', f'"{subject_section}"', 
-                            f'"{time_start}"', f'"{time_end}"', day1, day2, str(units), f'"{room}"', color, str(rw), str(cl_a), str(cl_b), str(rspan), str(height)]
+                sub_data = [self.current_user_id, subject_id, f'"{teacher_name}"', f'"{subject_name}"', f'"{subject_code}"', f'"{subject_section}"', 
+                            f'"{time_start}"', f'"{time_end}"', day1, day2, str(units), f'"{room}"', color, str(rw), str(cl_a), str(cl_b), str(rspan)]
                 line = " ".join(sub_data)
                 
                 with open(self.db_all_user_schedule, "a") as file:
@@ -447,80 +444,81 @@ class UserAccount:
         return "Password successfully changed!"
 #--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     def borrowed_method(self, action=None, count=1, status=None):
-        
         pass
-        # # 1. Make sure a user is logged in
-        # if not self.current_user:
-        #     return "No user logged in"
+    #     # 1. Make sure a user is logged in
+    #     if not self.current_user:
+    #         return "No user logged in"
 
-        # # 2. Get user's data
-        # user_data = self.accounts.setdefault(self.current_user, {})
-        # borrowed_books = user_data.setdefault("borrowed_books", [])
+    #     # 2. Get user's data
+    #     user_data = self.accounts.setdefault(self.current_user, {})
+    #     borrowed_books = user_data.setdefault("borrowed_books", [])
 
-        # # ----------------------------
-        # # ACTION: BORROW BOOKS
-        # # ----------------------------
-        # if action == "add":
-        #     borrowed_books.append({
-        #         "original_count": count,   # fixed borrow amount (for returned / not returned)
-        #         "current_count": count,    # grows when renew
-        #         "renew_count": 0,
-        #         "status": "not returned"
-        #     })
-        #     return "Book borrowed successfully."
+    #     # ----------------------------
+    #     # ACTION: BORROW BOOKS
+    #     # ----------------------------
+    #     if action == "add":
+    #         borrowed_books.append({
+    #             "original_count": count,   # fixed borrow amount (for returned / not returned)
+    #             "current_count": count,    # grows when renew
+    #             "renew_count": 0,
+    #             "status": "not returned"
+    #         })
+    #         return "Book borrowed successfully."
 
-        # # ----------------------------
-        # # ACTION: RETURN BOOK (only original count)
-        # # ----------------------------
-        # elif action == "return":
-        #     for book in borrowed_books:
-        #         if book["status"] == "not returned":
-        #             book["status"] = "returned"
-        #             # store how many were actually returned
-        #             book["returned_count"] = book["original_count"]
-        #             return "Book returned successfully."
-        #     return "No active borrowed book to return."
+    #     # ----------------------------
+    #     # ACTION: RETURN BOOK (only original count)
+    #     # ----------------------------
+    #     elif action == "return":
+    #         for book in borrowed_books:
+    #             if book["status"] == "not returned":
+    #                 book["status"] = "returned"
+    #                 # store how many were actually returned
+    #                 book["returned_count"] = book["original_count"]
+    #                 return "Book returned successfully."
+    #         return "No active borrowed book to return."
 
-        # # ----------------------------
-        # # ACTION: RENEW BOOK
-        # # ----------------------------
-        # elif action == "renew":
-        #     for book in reversed(borrowed_books):
-        #         if book["status"] == "not returned":
-        #             if book["renew_count"] >= 2:
-        #                 return "Maximum renewals reached."
+    #     # ----------------------------
+    #     # ACTION: RENEW BOOK
+    #     # ----------------------------
+    #     elif action == "renew":
+    #         for book in reversed(borrowed_books):
+    #             if book["status"] == "not returned":
+    #                 if book["renew_count"] >= 2:
+    #                     return "Maximum renewals reached."
 
-        #             original = book["original_count"]
-        #             current = book["current_count"]
+    #                 original = book["original_count"]
+    #                 current = book["current_count"]
 
-        #             # add original to current total
-        #             book["current_count"] = current + original
-        #             book["renew_count"] += 1
+    #                 # add original to current total
+    #                 book["current_count"] = current + original
+    #                 book["renew_count"] += 1
 
-        #             return f"Book renewed successfully. New total = {book['current_count']}"
-        #     return "No active borrowed book to renew."
+    #                 return f"Book renewed successfully. New total = {book['current_count']}"
+    #         return "No active borrowed book to renew."
 
-        # # ----------------------------
-        # # ACTION: STATS
-        # # ----------------------------
-        # elif action == "stats":
-        #     total = 0
-        #     returned = 0
-        #     not_returned = 0
+    #     # ----------------------------
+    #     # ACTION: STATS
+    #     # ----------------------------
+    #     elif action == "stats":
+    #         total = 0
+    #         returned = 0
+    #         not_returned = 0
 
-        #     for book in borrowed_books:
-        #         total += book["current_count"]
+    #         for book in borrowed_books:
+    #             total += book["current_count"]
 
-        #         if book["status"] == "returned":
-        #             returned += book.get("returned_count", 0)
-        #         else:
-        #             not_returned += book["original_count"]
+    #             if book["status"] == "returned":
+    #                 returned += book.get("returned_count", 0)
+    #             else:
+    #                 not_returned += book["original_count"]
 
-        #     return {
-        #         "total": total,
-        #         "returned": returned,
-        #         "not_returned": not_returned
-            # }
+    #         return {
+    #             "total": total,
+    #             "returned": returned,
+    #             "not_returned": not_returned
+    #     }
+    
+
 
     def get_last_borrow_info(self, username):
         # Helper function that gets the most recent borrow record for a user.
@@ -551,11 +549,45 @@ class UserAccount:
             
             
             
+    def save_borrowed_books(self):
+        pass
+        # with open(self.db_all_user_books, "r") as file:
+        #     lines = file.readlines() 
+            
+        # last_task_id_num = -1
+        # for row in lines:   #read rows
+        #     column = shlex.split(row)    #turning a single column into multiple columns by splitting it using ".split()"
+            
+        #     if column:
+        #         if self.current_user_id == column[0]:
+        #             task_str = column[1]
+        #             task_num = int(task_str.split("_")[1])
+        #             if task_num > last_task_id_num:
+        #                 last_task_id_num = task_num
+                        
+        # task_id = f"task_{last_task_id_num + 1}"
+        
+        #             #       user_id        task id      title     month  day  year  hour  minutes  period     status         description        
+        # task_list = [self.current_user_id, task_id, f'"{title}"', month, day, year, hour, minutes, period, "incomplete", f'"{description}"']
+        
+        # line = " ".join(task_list)  #stitch all columns to turn into a string
+        
+        # with open(self.db_all_user_task, "a") as file:
+        #     file.write(line + "\n")
+            
+        # return "Task Added!"  
+            
+            
+            
+            
+            
+            
+            
 # db = UserAccount() #create the object            
 # print(db.register("John", "John@gmail.com", "Asher", "asdasd"))    #insert data
 
 
-
+    
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
         #FUNCTIONS FOR FRONT END
@@ -598,7 +630,40 @@ class UserAccount:
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
  
  
- 
+    def get_db_subject_info_for_schedule(self):
+        
+        subject_info = []
+        with open(self.db_all_user_schedule, "r") as file:
+            lines = file.readlines()
+        
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    subject_info.append(column)
+                                   
+        # print(
+        #     f"user_id               {column[0]}\n"
+        #     f"subject_id            {column[1]}\n"
+        #     f"teacher_name          {column[2]}\n"
+        #     f"subject_name          {column[3]}\n"
+        #     f"subject_code          {column[4]}\n"
+        #     f"subject_section       {column[5]}\n"
+        #     f"time_start            {column[6]}\n"
+        #     f"time_end              {column[7]}\n"
+        #     f"day1                  {column[8]}\n"
+        #     f"day2                  {column[9]}\n"
+        #     f"units                 {column[10]}\n"
+        #     f"room                  {column[11]}\n"
+        #     f"color                 {column[12]}\n"
+        #     f"rw                    {column[13]}\n"
+        #     f"cl_a                  {column[14]}\n"
+        #     f"cl_b                  {column[15]}\n"
+        #     f"rspan                 {column[16]}"
+        # )
+        
+        return subject_info
  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
  
@@ -607,4 +672,3 @@ class UserAccount:
  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
  
-
