@@ -551,38 +551,14 @@ class UserAccount:
             
 
     def save_borrowed_books(self, data_borrowed, borrowed_books):
-        #user_id, current_count, renew_count, total_books, return_count, status
+        pass
+                
+        # book_data = [str(self.current_user_id), f'"{data_borrowed}"', str(status), str(), f'"{status}"'] 
         
-        # total_borrowed_books = 6
-        # current_cout = 3
-        # renew_count = 2
-        # borrowed_books = 3
-        status = "Not returned"
-        total_borrowed_books = None
-        original_count = None
-        renew_count = 0
+        # line = " ".join(book_data)  #stitch all columns to turn into a string
         
-        # with open(self.db_all_user_books, "r") as file:
-        #     lines = file.readlines() 
-            
-        # last_task_id_num = -1
-        # for row in lines:   #read rows
-        #     column = shlex.split(row)    #turning a single column into multiple columns by splitting it using ".split()"
-            
-        #     if column:
-        #         if self.current_user_id == column[0]:
-        #             task_str = column[1]
-        #             task_num = int(task_str.split("_")[1])
-        #             if task_num > last_task_id_num:
-        #                 last_task_id_num = task_num
-                        
-
-        book_data = [str(self.current_user_id), f'"{data_borrowed}"', str(status), str(), f'"{status}"'] 
-        
-        line = " ".join(book_data)  #stitch all columns to turn into a string
-        
-        with open(self.db_all_user_books, "a") as file:
-            file.write(line + "\n")
+        # with open(self.db_all_user_books, "a") as file:
+        #     file.write(line + "\n")
             
         return "Book Added!"  
 
