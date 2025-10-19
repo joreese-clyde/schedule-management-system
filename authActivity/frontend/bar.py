@@ -73,7 +73,7 @@ class Bar(tk.Frame):
     def confirm_logout(self):
             
             # Background overlay
-            overlay = tk.Frame(self.backFrame, bg="#354eab", highlightthickness=0)
+            overlay = tk.Frame(self.backFrame, bg="#ecf4ff", highlightthickness=0)
             overlay.place(relx=0, rely=0, relwidth=1, relheight=1)
             overlay.attributes = {"alpha": 0.4}
 

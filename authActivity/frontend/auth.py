@@ -28,7 +28,7 @@ class Auth(tk.Frame):
             self.after(100, self.on_login_success)  # schedule callback after Tk loop starts
             self.pack_forget()
             return
-        # self.show_forgot_password()
+        # self.show_login()
              
 # initializing ↑ ↑ ↑ ↑ ↑  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
        
@@ -217,7 +217,7 @@ class Auth(tk.Frame):
             text="",
             fg_color="#ffffff",
             text_color="red",
-            font=("Arial", 1, "bold"),
+            font=("Arial", 13, "bold"),
         )
         self.notif_label.place(relx=0.516, rely=0.365, anchor="center", y=10, x=-10)
 
