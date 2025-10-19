@@ -3,7 +3,6 @@ from datetime import datetime
 
 class UserAccount:
     def __init__(self):
-        self.borrowed_books = {}
         self.accounts = {
             'John': {
                 'u_account': {
@@ -386,79 +385,86 @@ class UserAccount:
         print(f"Password updated for user: {username}")
         return "Password successfully changed!"
 #--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-    def borrowed_method(self, action=None, title=None, count=1, status=None):
+    def borrowed_method(self, action=None, count=1, status=None):
+        # 1. Make sure a user is logged in
         if not self.current_user:
             return "No user logged in"
 
-        user_data = self.accounts[self.current_user]
-        if "borrowed_books" not in user_data:
-            user_data["borrowed_books"] = []
+        # 2. Get user's data
+        user_data = self.accounts.setdefault(self.current_user, {})
+        borrowed_books = user_data.setdefault("borrowed_books", [])
 
-        # Add or renew a borrowed book
-        if action == "add" and title:
-            # Check if the book already exists
-            for book in user_data["borrowed_books"]:
-                if book["title"] == title:
-                    book["count"] += count  # Add count on renew
-                    book["status"] = "not returned"  # Reset status if needed
-                    return f"Book '{title}' renewed, total now {book['count']}."
-            # If not found, create a new entry
-            user_data["borrowed_books"].append({
-                "title": title,
-                "count": count,
+        # ----------------------------
+        # ACTION: BORROW BOOKS
+        # ----------------------------
+        if action == "add":
+            borrowed_books.append({
+                "original_count": count,   # fixed borrow amount (for returned / not returned)
+                "current_count": count,    # grows when renew
+                "renew_count": 0,
                 "status": "not returned"
             })
-            return f"Book '{title}' added."
+            return "Book borrowed successfully."
 
-        # Update a borrowed book's status
-        if action == "add" and title:
-        # Check if the book already exists
-            for book in user_data["borrowed_books"]:
-                if book["title"] == title:
-                    book["count"] += count  # Add count on renew
-                    # Only reset status if the book is not returned
-                    if book["status"] != "returned":
-                        book["status"] = "not returned"
-                    return f"Book '{title}' renewed, total now {book['count']}."
+        # ----------------------------
+        # ACTION: RETURN BOOK (only original count)
+        # ----------------------------
+        elif action == "return":
+            for book in borrowed_books:
+                if book["status"] == "not returned":
+                    book["status"] = "returned"
+                    # store how many were actually returned
+                    book["returned_count"] = book["original_count"]
+                    return "Book returned successfully."
+            return "No active borrowed book to return."
 
-        # Get stats for dashboard
+        # ----------------------------
+        # ACTION: RENEW BOOK
+        # ----------------------------
+        elif action == "renew":
+            for book in reversed(borrowed_books):
+                if book["status"] == "not returned":
+                    if book["renew_count"] >= 2:
+                        return "Maximum renewals reached."
+
+                    original = book["original_count"]
+                    current = book["current_count"]
+
+                    # add original to current total
+                    book["current_count"] = current + original
+                    book["renew_count"] += 1
+
+                    return f"Book renewed successfully. New total = {book['current_count']}"
+            return "No active borrowed book to renew."
+
+        # ----------------------------
+        # ACTION: STATS
+        # ----------------------------
         elif action == "stats":
-            books = user_data["borrowed_books"]
-            total = sum(b["count"] for b in books)
-            returned = sum(b["count"] for b in books if b["status"] == "returned")
-            not_returned = total - returned
-            return {"total": total, "returned": returned, "not_returned": not_returned}
+            total = 0
+            returned = 0
+            not_returned = 0
 
-    
+            for book in borrowed_books:
+                total += book["current_count"]
 
-        return None
+                if book["status"] == "returned":
+                    returned += book.get("returned_count", 0)
+                else:
+                    not_returned += book["original_count"]
 
-    # ===========================
-    # Borrowed books statistics
-    # ===========================
+            return {
+                "total": total,
+                "returned": returned,
+                "not_returned": not_returned
+            }
+
     def get_last_borrow_info(self, username):
+        # Helper function that gets the most recent borrow record for a user.
         user = self.accounts.get(username)
         if not user:
             return None
-
         borrowed_books = user.get("borrowed_books", [])
-        if not borrowed_books:
-            return None
+        # Return the latest borrowed record if available
+        return borrowed_books[-1] if borrowed_books else None
 
-        return borrowed_books[-1]  # last record
-
-
-    def renew_book(self, title, count):
-        # Check if book already exists in borrowed_books
-        found = False
-        for book in self.accounts[self.current_user]["borrowed_books"]:
-            if book["title"] == title:
-                # Add the renewed count to the existing count
-                book["count"] += count
-                found = True
-                break
-
-        if not found:
-            # If not found, add it as a new book
-            self.borrowed_method("add", title=title, count=count)
