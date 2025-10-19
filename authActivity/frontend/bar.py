@@ -184,7 +184,7 @@ class Bar(tk.Frame):
         elif btn_name == "Schedule":
             self.create_btn.configure(image=self.topbar_btn_icons[1], text="Add", command=lambda: self.show_schedule_page.show_popup_schedule())
         elif btn_name == "To Do":
-            self.create_btn.configure(image=self.topbar_btn_icons[2], text="Task", ) #c ommand=lambda: self.show_to_do_page.create_task("create")
+            self.create_btn.configure(image=self.topbar_btn_icons[2], text="Task", command=lambda: self.show_to_do_page.create_task("create"))
         elif btn_name == "Calendar":
             self.create_btn.configure(image=self.topbar_btn_icons[3], text="Event", ) # command=lambda: self.show_calendar_page.create_add_event()
         elif btn_name == "About Us":

@@ -47,7 +47,7 @@ class UserAccount:
 
         if not nickname or not email:
             return "Name and Email cannot be empty"
-        elif " " or "" in username:
+        elif " " in username:
             return "Username must not have spaces"
         elif "@" not in email or "." not in email:
             return "Invalid email format"
@@ -254,13 +254,10 @@ class UserAccount:
             file.writelines(updated_task)
             
         return "Task Edited!"
-            
-
-            
-
+                   
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
      
-    def save_user_schedule(self, teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color):  
+    def save_user_schedule(self, teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color):
         
         weeks = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "None (once a week)"]
 
@@ -287,11 +284,12 @@ class UserAccount:
                     if subject_num > last_subject_id_num:
                         last_subject_id_num = subject_num
         
+        
         subject_id = f"subject_{last_subject_id_num + 1}"
         #Conversion for getting the value of rows, column, and rowspan
         if time_start in time_sched and time_end in time_sched and day1 in weeks and day2 in weeks:
             
-
+            
             index_time1 = time_sched.index(time_start)  #ex. output: (index) 5
             index_time2 = time_sched.index(time_end)  #ex. output: (index) 3
             
@@ -305,13 +303,11 @@ class UserAccount:
                 
                 cl_a = index_day1 + 1
                 cl_b = index_day2 + 1
-
+                
                 #Set the value to None if schedule is one a weekk
-                if day1 == day2 or day2 == "None (once a week)":
+                if index_day2 == 6 or index_day1 == index_day2:
+                    index_day2 = None
                     cl_b = None
-                    day2 = None
-
-
 
                 print("column", cl_a,"and column", cl_b)
         
@@ -320,19 +316,21 @@ class UserAccount:
                 rspan = rowspan + 1
                 
                 print("rowspan", rspan)
+            
+
                 
-                # with open(self.db_all_user_schedule, "r") as file:
-                #     lines = file.readlines()
+                with open(self.db_all_user_schedule, "r") as file:
+                    lines = file.readlines()
                 
-                # for row in lines:
-                #     column = shlex.split(row)
+                for row in lines:
+                    column = shlex.split(row)
         
-                #     if column:
-                #         pass
+                    if column:
+                        pass
                 
-                print(cl_b)
+                
                 sub_data = [self.current_user_id, subject_id, f'"{teacher_name}"', f'"{subject_name}"', f'"{subject_code}"', f'"{subject_section}"', 
-                            f'"{time_start}"', f'"{time_end}"', str(day1), str(day2), str(units), f'"{room}"', color, str(rw), str(cl_a), str(cl_b), str(rspan)]
+                            f'"{time_start}"', f'"{time_end}"', day1, day2, str(units), f'"{room}"', color, str(rw), str(cl_a), str(cl_b), str(rspan)]
                 line = " ".join(sub_data)
                 
                 with open(self.db_all_user_schedule, "a") as file:
@@ -346,7 +344,30 @@ class UserAccount:
                 return "Invalid timetable. Please check for any mistakes."
         else:
             return "Invalid timetable. Please check for any mistakes."
+        
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+    def delete_user_schedule(self, schedule_data):
+        
+        with open(self.db_all_user_schedule, "r") as file:
+            lines = file.readlines()
 
+        update_data = []
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0] and schedule_data[1] == column[1]:
+                    continue
+                else:
+                    update_data.append(row)
+        
+        with open(self.db_all_user_schedule, "w") as file:
+            file.writelines(update_data)
+            
+        return "Subject Deleted!"        
+        
+        
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
          
     def check_task_due_date(self):
@@ -441,83 +462,83 @@ class UserAccount:
         user_found["u_account"]["password"] = new_pass
         print(f"Password updated for user: {username}")
         return "Password successfully changed!"
-    
 #--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     def borrowed_method(self, action=None, count=1, status=None):
-        
         pass
-        # # 1. Make sure a user is logged in
-        # if not self.current_user:
-        #     return "No user logged in"
+    #     # 1. Make sure a user is logged in
+    #     if not self.current_user:
+    #         return "No user logged in"
 
-        # # 2. Get user's data
-        # user_data = self.accounts.setdefault(self.current_user, {})
-        # borrowed_books = user_data.setdefault("borrowed_books", [])
+    #     # 2. Get user's data
+    #     user_data = self.accounts.setdefault(self.current_user, {})
+    #     borrowed_books = user_data.setdefault("borrowed_books", [])
 
-        # # ----------------------------
-        # # ACTION: BORROW BOOKS
-        # # ----------------------------
-        # if action == "add":
-        #     borrowed_books.append({
-        #         "original_count": count,   # fixed borrow amount (for returned / not returned)
-        #         "current_count": count,    # grows when renew
-        #         "renew_count": 0,
-        #         "status": "not returned"
-        #     })
-        #     return "Book borrowed successfully."
+    #     # ----------------------------
+    #     # ACTION: BORROW BOOKS
+    #     # ----------------------------
+    #     if action == "add":
+    #         borrowed_books.append({
+    #             "original_count": count,   # fixed borrow amount (for returned / not returned)
+    #             "current_count": count,    # grows when renew
+    #             "renew_count": 0,
+    #             "status": "not returned"
+    #         })
+    #         return "Book borrowed successfully."
 
-        # # ----------------------------
-        # # ACTION: RETURN BOOK (only original count)
-        # # ----------------------------
-        # elif action == "return":
-        #     for book in borrowed_books:
-        #         if book["status"] == "not returned":
-        #             book["status"] = "returned"
-        #             # store how many were actually returned
-        #             book["returned_count"] = book["original_count"]
-        #             return "Book returned successfully."
-        #     return "No active borrowed book to return."
+    #     # ----------------------------
+    #     # ACTION: RETURN BOOK (only original count)
+    #     # ----------------------------
+    #     elif action == "return":
+    #         for book in borrowed_books:
+    #             if book["status"] == "not returned":
+    #                 book["status"] = "returned"
+    #                 # store how many were actually returned
+    #                 book["returned_count"] = book["original_count"]
+    #                 return "Book returned successfully."
+    #         return "No active borrowed book to return."
 
-        # # ----------------------------
-        # # ACTION: RENEW BOOK
-        # # ----------------------------
-        # elif action == "renew":
-        #     for book in reversed(borrowed_books):
-        #         if book["status"] == "not returned":
-        #             if book["renew_count"] >= 2:
-        #                 return "Maximum renewals reached."
+    #     # ----------------------------
+    #     # ACTION: RENEW BOOK
+    #     # ----------------------------
+    #     elif action == "renew":
+    #         for book in reversed(borrowed_books):
+    #             if book["status"] == "not returned":
+    #                 if book["renew_count"] >= 2:
+    #                     return "Maximum renewals reached."
 
-        #             original = book["original_count"]
-        #             current = book["current_count"]
+    #                 original = book["original_count"]
+    #                 current = book["current_count"]
 
-        #             # add original to current total
-        #             book["current_count"] = current + original
-        #             book["renew_count"] += 1
+    #                 # add original to current total
+    #                 book["current_count"] = current + original
+    #                 book["renew_count"] += 1
 
-        #             return f"Book renewed successfully. New total = {book['current_count']}"
-        #     return "No active borrowed book to renew."
+    #                 return f"Book renewed successfully. New total = {book['current_count']}"
+    #         return "No active borrowed book to renew."
 
-        # # ----------------------------
-        # # ACTION: STATS
-        # # ----------------------------
-        # elif action == "stats":
-        #     total = 0
-        #     returned = 0
-        #     not_returned = 0
+    #     # ----------------------------
+    #     # ACTION: STATS
+    #     # ----------------------------
+    #     elif action == "stats":
+    #         total = 0
+    #         returned = 0
+    #         not_returned = 0
 
-        #     for book in borrowed_books:
-        #         total += book["current_count"]
+    #         for book in borrowed_books:
+    #             total += book["current_count"]
 
-        #         if book["status"] == "returned":
-        #             returned += book.get("returned_count", 0)
-        #         else:
-        #             not_returned += book["original_count"]
+    #             if book["status"] == "returned":
+    #                 returned += book.get("returned_count", 0)
+    #             else:
+    #                 not_returned += book["original_count"]
 
-        #     return {
-        #         "total": total,
-        #         "returned": returned,
-        #         "not_returned": not_returned
-            # }
+    #         return {
+    #             "total": total,
+    #             "returned": returned,
+    #             "not_returned": not_returned
+    #     }
+    
+
 
     def get_last_borrow_info(self, username):
         # Helper function that gets the most recent borrow record for a user.
@@ -547,19 +568,46 @@ class UserAccount:
             self.borrowed_method("add", title=title, count=count)
             
             
-
-    def save_borrowed_books(self, data_borrowed, borrowed_books):
+            
+    def save_borrowed_books(self):
         pass
-                
-        # book_data = [str(self.current_user_id), f'"{data_borrowed}"', str(status), str(), f'"{status}"'] 
+        # with open(self.db_all_user_books, "r") as file:
+        #     lines = file.readlines() 
+            
+        # last_task_id_num = -1
+        # for row in lines:   #read rows
+        #     column = shlex.split(row)    #turning a single column into multiple columns by splitting it using ".split()"
+            
+        #     if column:
+        #         if self.current_user_id == column[0]:
+        #             task_str = column[1]
+        #             task_num = int(task_str.split("_")[1])
+        #             if task_num > last_task_id_num:
+        #                 last_task_id_num = task_num
+                        
+        # task_id = f"task_{last_task_id_num + 1}"
         
-        # line = " ".join(book_data)  #stitch all columns to turn into a string
+        #             #       user_id        task id      title     month  day  year  hour  minutes  period     status         description        
+        # task_list = [self.current_user_id, task_id, f'"{title}"', month, day, year, hour, minutes, period, "incomplete", f'"{description}"']
         
-        # with open(self.db_all_user_books, "a") as file:
+        # line = " ".join(task_list)  #stitch all columns to turn into a string
+        
+        # with open(self.db_all_user_task, "a") as file:
         #     file.write(line + "\n")
             
-        return "Book Added!"  
+        # return "Task Added!"  
+            
+            
+            
+            
+            
+            
+            
+# db = UserAccount() #create the object            
+# print(db.register("John", "John@gmail.com", "Asher", "asdasd"))    #insert data
 
+
+    
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
         #FUNCTIONS FOR FRONT END
@@ -577,7 +625,7 @@ class UserAccount:
             if column:
                 if self.current_user_id == column[0]:
                     nickname = column[4]
-                              
+                                 
         return nickname
         
 
@@ -600,6 +648,7 @@ class UserAccount:
  
  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
  
     def get_db_subject_info_for_schedule(self):
         
@@ -635,18 +684,32 @@ class UserAccount:
         # )
         
         return subject_info
-                    
  
- 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+    
+    def get_db_task_for_to_do(self):
+        
+        with open(self.db_all_user_task, "r") as file:
+            lines = file.readlines()
+            
+        task_data = []
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    task_data.append(column)
+                else:
+                    task_data.append(None)
+                       
+        return task_data      
+
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
  
  
  
  
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
  
-
-
             
 db = UserAccount() #create the object
 #print(db.register("John", "John@gmail.com", "Asher", "asdasd"))    #insert data
@@ -658,10 +721,11 @@ print(db.login("asd", "asdasd"))
 #print(db.save_user_task("Testing Task", "October", "10", "2025", "11", "14", "AM", "I don't know the deadline"))
                             #teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color
 #print(db.edit_user_task("My Second Assignment", "October", "10", "2025", "11", "14", "AM", "I don't know the deadline", "task_1"))
-print(db.save_user_schedule("Cua", "OOP", "CCS123", "CS321", "10:30 AM", "12:00 PM", "Monday", "None (once a week)", "3", "CC1", "#E0B0FF"))
+#print(db.save_user_schedule("Cua", "OOP", "CCS123", "CS321", "10:30 AM", "12:00 PM", "Monday", "None (once a week)", "3", "CC1", "#E0B0FF"))
 #db.check_task_due_date()
 #print(db.get_db_nickname_for_dashboard())
 #print(db.get_db_email_for_dashboard())
 #print(db.get_db_subject_info_for_schedule())
+print(db.get_db_task_for_to_do())
 #print(db.save_borrowed_books())
 db.logout_user()

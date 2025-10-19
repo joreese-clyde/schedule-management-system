@@ -216,7 +216,7 @@ class UserAccount:
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         
-    def edit_user_task(self, title, month, day, year, hour, minutes, period, description, task_id):
+    def edit_user_task(self, title, month, day, year, hour, minutes, period, description, task_data):
        
         with open(self.db_all_user_task, "r") as file:
             lines = file.readlines()
@@ -226,7 +226,7 @@ class UserAccount:
             column = shlex.split(row)
             
             if column:
-                if self.current_user_id == column[0] and task_id == column[1]:
+                if self.current_user_id == column[0] and task_data == column[1]:
                     
                     print(column[0], column[1], column[2], column[3], column[4], 
                           column[5], column[6], column[7], column[8], column[9], column[10])
@@ -238,6 +238,7 @@ class UserAccount:
                     column[6] = hour
                     column[7] = minutes
                     column[8] = period
+                    column[9] = "incomplete"
                     column[10] = description
                     
                     data_list = [column[0], column[1], f'"{column[2]}"', column[3], column[4], 
@@ -365,9 +366,29 @@ class UserAccount:
         with open(self.db_all_user_schedule, "w") as file:
             file.writelines(update_data)
             
-        return "Subject Deleted!"        
+        return "Subject Deleted!"   
+         
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+    def delete_user_task(self, task_data):
         
+        with open(self.db_all_user_task, "r") as file:
+            lines = file.readlines()
+
+        update_data = []
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0] and task_data[1] == column[1]:
+                    continue
+                else:
+                    update_data.append(row)
         
+        with open(self.db_all_user_task, "w") as file:
+            file.writelines(update_data)
+            
+        return "Task Deleted!"   
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
          
     def check_task_due_date(self):
@@ -381,7 +402,7 @@ class UserAccount:
             
             if column:
                 # print("\n0    user_id",       column[0], 
-                #       "\n1    ask_id",        column[1], 
+                #       "\n1    task_id",       column[1], 
                 #       "\n2    title",         column[2], 
                 #       "\n3    month",         column[3], 
                 #       "\n4    day",           column[4], 
@@ -424,6 +445,32 @@ class UserAccount:
                 row = " ".join(data_list) + "\n"
     
             updated_lines.append(row)
+            
+        with open(self.db_all_user_task, "w") as file:
+            file.writelines(updated_lines)
+    
+    def change_task_status(self, mode, task_data):
+        
+        with open(self.db_all_user_task, "r") as file:
+            lines = file.readlines()
+            
+        updated_lines = [] 
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0] and task_data[1] == column[1]:
+                    if mode == "done":
+                        column[9] = "complete"
+                    elif mode == "not done":
+                        column[9] = "incomplete"
+                        
+                    data_list = [column[0], column[1], f'"{column[2]}"', column[3], column[4], 
+                        column[5], column[6], column[7], column[8], column[9], f'"{column[10]}"']
+                
+                    row = " ".join(data_list) + "\n"
+    
+                updated_lines.append(row)
             
         with open(self.db_all_user_task, "w") as file:
             file.writelines(updated_lines)
@@ -652,17 +699,6 @@ class UserAccount:
  
     def get_db_subject_info_for_schedule(self):
         
-        subject_info = []
-        with open(self.db_all_user_schedule, "r") as file:
-            lines = file.readlines()
-        
-        for row in lines:
-            column = shlex.split(row)
-            
-            if column:
-                if self.current_user_id == column[0]:
-                    subject_info.append(column)
-                                   
         # print(
         #     f"user_id               {column[0]}\n"
         #     f"subject_id            {column[1]}\n"
@@ -683,12 +719,77 @@ class UserAccount:
         #     f"rspan                 {column[16]}"
         # )
         
+        subject_info = []
+        with open(self.db_all_user_schedule, "r") as file:
+            lines = file.readlines()
+        
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    subject_info.append(column)
+                                   
+        
         return subject_info
  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+
+    def get_db_task_for_to_do(self):
+        
+        # print("\n0    user_id",       column[0], 
+        #       "\n1    task_id",        column[1], 
+        #       "\n2    title",         column[2], 
+        #       "\n3    month",         column[3], 
+        #       "\n4    day",           column[4], 
+        #       "\n5    year",          column[5], 
+        #       "\n6    hour",          column[6], 
+        #       "\n7    minutes",       column[7], 
+        #       "\n8    period",        column[8], 
+        #       "\n9    status",        column[9], 
+        #       "\n10   description",   column[10])
+        
+        with open(self.db_all_user_task, "r") as file:
+            lines = file.readlines()
+            
+        task_data = []
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    task_data.append(column)
+            
+        return task_data
  
- 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+
  
  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+ 
+ 
+ 
+  
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+  
+  
+  
+  
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+ 
+ 
+ 
+  
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+ 
+ 
+ 
+  
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
  
