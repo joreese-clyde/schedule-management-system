@@ -177,15 +177,22 @@ class UserAccount:
    
     def save_user_task(self, title, month, day, year, hour, minutes, period, description):
 
-        task_id = "task_0"
+
         with open(self.db_all_user_task, "r") as file:
             lines = file.readlines()
             
-        for row in lines:
-            column = shlex.split(row)
+        last_task_id_num = -1
+        for row in lines:   #read rows
+            column = shlex.split(row)    #turning a single column into multiple columns by splitting it using ".split()"
             
-            if column: 
-                pass
+            if column:
+                if self.current_user_id == column[0]:
+                    task_str = column[1]
+                    task_num = int(task_str.split("_")[1])
+                    if task_num > last_task_id_num:
+                        last_task_id_num = task_num
+                        
+        task_id = f"task_{last_task_id_num + 1}"
         
                     #       user_id        task id      title     month  day  year  hour  minutes  period     status         description        
         task_list = [self.current_user_id, task_id, f'"{title}"', month, day, year, hour, minutes, period, "incomplete", f'"{description}"']
@@ -257,6 +264,23 @@ class UserAccount:
             "05:30 PM", "06:00 PM", "06:30 PM", "07:00 PM", "07:30 PM"
         ]
         
+        #create unique user subject id
+        with open(self.db_all_user_schedule, "r") as file:
+            lines = file.readlines()
+        
+        last_subject_id_num = -1
+        for row in lines:   #read rows
+            column = shlex.split(row)    #turning a single column into multiple columns by splitting it using ".split()"
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    subject_str = column[1]
+                    subject_num = int(subject_str.split("_")[1])
+                    if subject_num > last_subject_id_num:
+                        last_subject_id_num = subject_num
+        
+        
+        subject_id = f"subject_{last_subject_id_num + 1}"
         #Conversion for getting the value of rows, column, and rowspan
         if time_start in time_sched and time_end in time_sched and day1 in weeks and day2 in weeks:
             
@@ -292,8 +316,7 @@ class UserAccount:
 
                 print("height", height)
                 
-                
-                subject_id = "subject_0"
+
                 
                 with open(self.db_all_user_schedule, "r") as file:
                     lines = file.readlines()
@@ -382,7 +405,8 @@ class UserAccount:
             file.writelines(updated_lines)
         
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
     def handle_change_password(self, username, current_pass, new_pass, confirm_pass):
         if not username or not current_pass or not new_pass or not confirm_pass:
             return "Please fill in all fields!"
@@ -496,3 +520,31 @@ class UserAccount:
             
 # db = UserAccount() #create the object            
 # print(db.register("John", "John@gmail.com", "Asher", "asdasd"))    #insert data
+
+
+
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+        #FUNCTIONS FOR FRONT END
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+
+
+
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+ 
+ 
+ 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+ 
+ 
+ 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+ 
+ 
+ 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
