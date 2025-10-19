@@ -260,7 +260,7 @@ class UserAccount:
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
      
-    def save_user_schedule(self, teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color):
+    def save_user_schedule(self, teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color):  
         
         weeks = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "None (once a week)"]
 
@@ -287,12 +287,11 @@ class UserAccount:
                     if subject_num > last_subject_id_num:
                         last_subject_id_num = subject_num
         
-        
         subject_id = f"subject_{last_subject_id_num + 1}"
         #Conversion for getting the value of rows, column, and rowspan
         if time_start in time_sched and time_end in time_sched and day1 in weeks and day2 in weeks:
             
-            #Convert time into row index
+
             index_time1 = time_sched.index(time_start)  #ex. output: (index) 5
             index_time2 = time_sched.index(time_end)  #ex. output: (index) 3
             
@@ -306,11 +305,13 @@ class UserAccount:
                 
                 cl_a = index_day1 + 1
                 cl_b = index_day2 + 1
-                
+
                 #Set the value to None if schedule is one a weekk
-                if index_day2 == 6 or index_day1 == index_day2:
-                    index_day2 = None
+                if day1 == day2 or day2 == "None (once a week)":
                     cl_b = None
+                    day2 = None
+
+
 
                 print("column", cl_a,"and column", cl_b)
         
@@ -319,22 +320,19 @@ class UserAccount:
                 rspan = rowspan + 1
                 
                 print("rowspan", rspan)
-
                 
-
+                # with open(self.db_all_user_schedule, "r") as file:
+                #     lines = file.readlines()
                 
-                with open(self.db_all_user_schedule, "r") as file:
-                    lines = file.readlines()
-                
-                for row in lines:
-                    column = shlex.split(row)
+                # for row in lines:
+                #     column = shlex.split(row)
         
-                    if column:
-                        pass
+                #     if column:
+                #         pass
                 
-                
+                print(cl_b)
                 sub_data = [self.current_user_id, subject_id, f'"{teacher_name}"', f'"{subject_name}"', f'"{subject_code}"', f'"{subject_section}"', 
-                            f'"{time_start}"', f'"{time_end}"', day1, day2, str(units), f'"{room}"', color, str(rw), str(cl_a), str(cl_b), str(rspan)]
+                            f'"{time_start}"', f'"{time_end}"', str(day1), str(day2), str(units), f'"{room}"', color, str(rw), str(cl_a), str(cl_b), str(rspan)]
                 line = " ".join(sub_data)
                 
                 with open(self.db_all_user_schedule, "a") as file:
@@ -660,10 +658,10 @@ print(db.login("asd", "asdasd"))
 #print(db.save_user_task("Testing Task", "October", "10", "2025", "11", "14", "AM", "I don't know the deadline"))
                             #teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color
 #print(db.edit_user_task("My Second Assignment", "October", "10", "2025", "11", "14", "AM", "I don't know the deadline", "task_1"))
-#print(db.save_user_schedule("Cua", "OOP", "CCS123", "CS321", "10:30 AM", "12:00 PM", "Monday", "Saturday", "3", "CC1", "#E0B0FF"))
+print(db.save_user_schedule("Cua", "OOP", "CCS123", "CS321", "10:30 AM", "12:00 PM", "Monday", "None (once a week)", "3", "CC1", "#E0B0FF"))
 #db.check_task_due_date()
 #print(db.get_db_nickname_for_dashboard())
 #print(db.get_db_email_for_dashboard())
 #print(db.get_db_subject_info_for_schedule())
-print(db.save_borrowed_books())
+#print(db.save_borrowed_books())
 db.logout_user()

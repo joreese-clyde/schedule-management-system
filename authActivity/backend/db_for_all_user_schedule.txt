@@ -1,1 +1,4 @@
 1 subject_0 "Cua" "OOP" "CS123" "CCS123" "02:30 PM" "05:00 PM" Tuesday Friday CC1 "3" #D0D6F0 15 2 5 6
+1 subject_1 "Wala" "asd" "dsa" "asd" "07:30 AM" "09:00 AM" Monday Monday asd "1" #D0D6F0 1 1 None 4
+
+

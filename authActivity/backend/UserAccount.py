@@ -254,10 +254,7 @@ class UserAccount:
             file.writelines(updated_task)
             
         return "Task Edited!"
-            
-
-            
-
+                   
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
      
     def save_user_schedule(self, teacher_name, subject_name, subject_code, subject_section, time_start, time_end, day1, day2, units, room, color):
@@ -292,7 +289,7 @@ class UserAccount:
         #Conversion for getting the value of rows, column, and rowspan
         if time_start in time_sched and time_end in time_sched and day1 in weeks and day2 in weeks:
             
-            #Convert time into row index
+            
             index_time1 = time_sched.index(time_start)  #ex. output: (index) 5
             index_time2 = time_sched.index(time_end)  #ex. output: (index) 3
             
@@ -347,7 +344,30 @@ class UserAccount:
                 return "Invalid timetable. Please check for any mistakes."
         else:
             return "Invalid timetable. Please check for any mistakes."
+        
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+    def delete_user_schedule(self, schedule_data):
+        
+        with open(self.db_all_user_schedule, "r") as file:
+            lines = file.readlines()
 
+        update_data = []
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0] and schedule_data[1] == column[1]:
+                    continue
+                else:
+                    update_data.append(row)
+        
+        with open(self.db_all_user_schedule, "w") as file:
+            file.writelines(update_data)
+            
+        return "Subject Deleted!"        
+        
+        
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    
          
     def check_task_due_date(self):
