@@ -3,18 +3,21 @@ import customtkinter as ctk
 from PIL import Image
 from utils.resource_path import resource_path # Make sure this exists in your project
 
+
 from authActivity.backend.UserAccount import UserAccount
 from authActivity.frontend.auth  import Auth
 
+
 class ShowChangePasswordPage(ctk.CTkFrame):
     def __init__(self, master, backend=None):
-        super().__init__(master, fg_color="#cf1414")
+        super().__init__(master, fg_color="#ecf4ff")
         self.current_frame = None
         self.backend = backend
 
+
         self.clear_frame()
         self.change_password()  
-    
+   
     def change_password(self, username, new_password, confirm_password):
             if username not in self.accounts:
                 return "Username not found."
@@ -26,26 +29,27 @@ class ShowChangePasswordPage(ctk.CTkFrame):
                 return "Password must be at least 6 characters."
             self.accounts[username]["password"] = new_password
             self.save_accounts()
-            return "Password successfully updated!"     
-    
+            return "Password successfully updated!"    
+   
     def show_page(self, name):
-        """Handles which page to show."""
         if name == "change_password":
             self.handle_change_password()  
 
+
     def clear_frame(self):
-        """Removes all widgets in the frame before loading new ones."""
         for widget in self.winfo_children():
             if widget.winfo_exists():
                 widget.destroy()
         self.current_frame = None
 
+
     def testing_function(self, name):
-        """For debugging button presses."""
         print(name, "button is working!")
+
 
     def change_password(self):
         self.clear_frame()
+
 
         # === MAIN CONTAINER ===
         backFrame = ctk.CTkFrame(
@@ -58,14 +62,17 @@ class ShowChangePasswordPage(ctk.CTkFrame):
         backFrame.pack(expand=True, fill="both")
         backFrame.pack_propagate(False)
 
+
         # === LEFT PANEL ===
         leftFrame = ctk.CTkFrame(backFrame, fg_color="#ECF4FF", corner_radius=0)
         leftFrame.place(relx=0.0, rely=0.5, relheight=1.0, relwidth=0.999, anchor="w")
+
 
         original_img = Image.open(resource_path("assets/images/bg1.png"))
         bg_image = ctk.CTkImage(light_image=original_img, size=(1500, 900))
         bg_label = ctk.CTkLabel(leftFrame, text="", image=bg_image)
         bg_label.place(relx=0.5, rely=0.5, anchor="center")
+
 
         def resize_bg(event):
             new_w, new_h = event.width, event.height
@@ -74,7 +81,9 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             bg_label.configure(image=new_ctk_img)
             bg_label.image = new_ctk_img
 
+
         leftFrame.bind("<Configure>", resize_bg)
+
 
         # === RIGHT PANEL ===
         rightFrame = ctk.CTkFrame(
@@ -86,13 +95,15 @@ class ShowChangePasswordPage(ctk.CTkFrame):
         )
         rightFrame.place(relx=0.71, rely=0.60, relheight=1.0, relwidth=0.40, anchor="e")
 
+
         # === LOGO ===
         logo = ctk.CTkImage(
             light_image=Image.open(resource_path("assets/images/smslogo1.png")),
-            size=(287, 110)
+            size=(280, 100),
         )
         img_label = ctk.CTkLabel(rightFrame, text="", image=logo, fg_color="transparent")
         img_label.place(relx=0.5, rely=0.11, anchor="center")
+
 
         # === TITLE ===
         tk.Label(
@@ -101,15 +112,17 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             bg="#ffffff",
             font=("Ubuntu", 24, "bold"),
             fg="#2d3748",
-        ).place(relx=0.28, rely=0.17)
+        ).place(relx=0.23, rely=0.17)
+
 
         tk.Label(
             rightFrame,
-            text="Update your account password",
+            text="Update your account password",    
             bg="#ffffff",
-            font=("Arial", 14),
+            font=("Arial", 12),
             fg="#718096",
-        ).place(relx=0.36, rely=0.22)
+        ).place(relx=0.29, rely=0.22)
+
 
         self.notif_label = ctk.CTkLabel(
             self,
@@ -121,6 +134,8 @@ class ShowChangePasswordPage(ctk.CTkFrame):
         self.notif_label.place(relx=0.515, rely=0.39, anchor="center")
 
 
+
+
         # === EMAIL ENTRY ===
         tk.Label(
             rightFrame,
@@ -129,6 +144,7 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
         ).place(relx=0.26, rely=0.33)
+
 
         self.email_entry = ctk.CTkEntry(
             rightFrame,
@@ -139,11 +155,12 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             placeholder_text_color="#a8a8a8",
             text_color="black",
             fg_color="#ffffff",
-            width=313,
+            width=280,
             height=45,
             corner_radius=30,
         )
         self.email_entry.place(relx=0.24, rely=0.36)
+
 
         # === NEW PASSWORD ENTRY ===
         tk.Label(
@@ -153,6 +170,7 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
         ).place(relx=0.26, rely=0.44)
+
 
         self.new_password_entry = ctk.CTkEntry(
             rightFrame,
@@ -164,11 +182,12 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             text_color="black",
             fg_color="#ffffff",
             show="●",
-            width=313,
+            width=280,
             height=46,
             corner_radius=30,
         )
         self.new_password_entry.place(relx=0.24, rely=0.47)
+
 
         # === CONFIRM PASSWORD ENTRY ===
         tk.Label(
@@ -178,6 +197,7 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
         ).place(relx=0.26, rely=0.55)
+
 
         self.confirm_password_entry = ctk.CTkEntry(
             rightFrame,
@@ -189,15 +209,17 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             text_color="black",
             fg_color="#ffffff",
             show="●",
-            width=313,
+            width=280,
             height=46,
             corner_radius=30,
         )
         self.confirm_password_entry.place(relx=0.24, rely=0.58)
 
+
         # === EYE ICONS ===
         self.show = ctk.CTkImage(Image.open(resource_path("assets/images/frontpage_icons/eye.png")), size=(18, 18))
         self.close = ctk.CTkImage(Image.open(resource_path("assets/images/frontpage_icons/hidden.png")), size=(18, 18))
+
 
         self.toggle_btn_new = ctk.CTkButton(
             rightFrame,
@@ -212,6 +234,7 @@ class ShowChangePasswordPage(ctk.CTkFrame):
         )
         self.toggle_btn_new.place(relx=0.647, rely=0.477)
 
+
         self.toggle_btn_confirm = ctk.CTkButton(
             rightFrame,
             image=self.close,
@@ -224,6 +247,7 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             command=lambda: self.toggle_password_visibility(self.confirm_password_entry, self.toggle_btn_confirm),
         )
         self.toggle_btn_confirm.place(relx=0.647, rely=0.587)
+
 
         # === RESET BUTTON ===
         ctk.CTkButton(
@@ -240,6 +264,7 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             corner_radius=35,
         ).place(relx=0.36, rely=0.70)
 
+
         # === BACK TO LOGIN ===
         tk.Label(
             rightFrame,
@@ -248,6 +273,7 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             fg="#718096",
             font=("Arial", 10),
         ).place(relx=0.30, rely=0.78)
+
 
         back_to_login = tk.Label(
             rightFrame,
@@ -258,24 +284,34 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             cursor="hand2",
         )
 
+
         # self.username_entry.bind("<Return>", self.handle_change_password)
         # self.password_entry.bind("<Return>", self.handle_change_password)
+
+
 
 
         # self.master.bind("<Escape>", lambda e: self.handle_change_password())
 
 
+
+
         # self.current_frame = backFrame
+
+
 
 
     # === Placeholders to prevent crashes ===
     def update_password_action(self):
         print("Update Password button clicked!")
 
+
     def switch_to_dashboard(self):
         print("Switching back to Dashboard!")
 
+
    
+
 
     # def update_password_action(self):
     #     """Validates fields and updates the password via backend."""
@@ -284,8 +320,10 @@ class ShowChangePasswordPage(ctk.CTkFrame):
     #     new_pass = self.new_password_entry.get()
     #     confirm_pass = self.confirm_password_entry.get()
 
+
     #     # Call backend
     #     result_message = self.backend.handle_change_password(username, current_pass, new_pass, confirm_pass)
+
 
     #     # === SHOW RESULT ===
     #     result_label = ctk.CTkLabel(self.current_frame, text=result_message)
@@ -295,7 +333,12 @@ class ShowChangePasswordPage(ctk.CTkFrame):
     #         result_label.configure(text_color="red")
     #     result_label.pack(pady=(10, 5))
 
+
     #     if "successfully" in result_message.lower():
     #         # Optional: return to dashboard after short delay
     #         self.after(1500, self.switch_to_dashboard)
+
+
+
+
 
