@@ -7,7 +7,7 @@ from utils.resource_path import resource_path
 
 class ShowSchedulePage(ctk.CTkFrame):
     def __init__(self, master, backend):
-        super().__init__(master, fg_color="#f0f0f0")
+        super().__init__(master, fg_color="#ecf4ff")
         self.current_frame = None
         self.backend = backend
         
