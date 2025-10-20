@@ -46,7 +46,13 @@ class ShowChangePasswordPage(ctk.CTkFrame):
     def testing_function(self, name):
         print(name, "button is working!")
 
-
+    def toggle_password_visibility(self, entry, btn):
+        if entry.cget("show") == "":
+            entry.configure(show="●")
+            btn.configure(image=self.close)
+        else:
+            entry.configure(show="")
+            btn.configure(image=self.show)
     def change_password(self):
         self.clear_frame()
 
@@ -139,7 +145,7 @@ class ShowChangePasswordPage(ctk.CTkFrame):
         # === EMAIL ENTRY ===
         tk.Label(
             rightFrame,
-            text="Enter your registered email",
+            text="Enter your username",
             bg="#ffffff",
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
@@ -151,7 +157,7 @@ class ShowChangePasswordPage(ctk.CTkFrame):
             border_width=2,
             border_color="#d1d1d1",
             font=("Arial", 14, "italic"),
-            placeholder_text="Enter your email",
+            placeholder_text="Enter username",
             placeholder_text_color="#a8a8a8",
             text_color="black",
             fg_color="#ffffff",

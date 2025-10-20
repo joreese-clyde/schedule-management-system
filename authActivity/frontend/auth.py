@@ -694,7 +694,7 @@ class Auth(tk.Frame):
         # === EMAIL ENTRY ===
         tk.Label(
             rightFrame,
-            text="Enter your registered email",
+            text="Enter your username",
             bg="#ffffff",
             font=("Ubuntu", 12, "bold"),
             fg="#4a5568",
@@ -705,7 +705,7 @@ class Auth(tk.Frame):
             border_width=2,
             border_color="#d1d1d1",
             font=("Arial", 14, "italic"),
-            placeholder_text="Enter your email",
+            placeholder_text="Enter username",
             placeholder_text_color="#a8a8a8",
             text_color="black",
             fg_color="#ffffff",
