@@ -216,7 +216,7 @@ class Bar(tk.Frame):
         elif btn_name == "Calendar":
             self.create_btn.configure(
                 image=self.topbar_btn_icons[3],
-                text="Event",
+                text="Task",
                 command=lambda: self.show_calendar_page.create_add_event(),
             )
         elif btn_name == "About Us":
