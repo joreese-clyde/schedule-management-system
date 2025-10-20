@@ -706,11 +706,40 @@ class UserAccount:
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
  
- 
- 
- 
- 
+    def get_db_task_for_calendar(self):
+        
+        with open(self.db_all_user_books, "r") as file:
+            lines = file.readlines()
             
+        book_data = []
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    book_data.append(column)
+         
+                    
+        
+        return book_data
+ 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+ 
+ 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+ 
+ 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
+ 
+           
 db = UserAccount() #create the object
 #print(db.register("John", "John@gmail.com", "Asher", "asdasd"))    #insert data
 print(db.login("asd", "asdasd"))
@@ -726,6 +755,7 @@ print(db.login("asd", "asdasd"))
 #print(db.get_db_nickname_for_dashboard())
 #print(db.get_db_email_for_dashboard())
 #print(db.get_db_subject_info_for_schedule())
-print(db.get_db_task_for_to_do())
+#print(db.get_db_task_for_to_do())
+print(db.get_db_task_for_calendar())
 #print(db.save_borrowed_books())
 db.logout_user()

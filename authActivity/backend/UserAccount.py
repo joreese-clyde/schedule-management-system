@@ -1,6 +1,6 @@
 import os
 import shlex
-from datetime import datetime
+from datetime import datetime, timedelta
 
 
 class UserAccount:
@@ -616,39 +616,78 @@ class UserAccount:
             
             
             
-    def save_borrowed_books(self):
-        pass
-        # with open(self.db_all_user_books, "r") as file:
-        #     lines = file.readlines() 
-            
-        # last_task_id_num = -1
-        # for row in lines:   #read rows
-        #     column = shlex.split(row)    #turning a single column into multiple columns by splitting it using ".split()"
-            
-        #     if column:
-        #         if self.current_user_id == column[0]:
-        #             task_str = column[1]
-        #             task_num = int(task_str.split("_")[1])
-        #             if task_num > last_task_id_num:
-        #                 last_task_id_num = task_num
-                        
-        # task_id = f"task_{last_task_id_num + 1}"
+    def save_borrowed_books(self, date, num_books_borrowed):
+
         
-        #             #       user_id        task id      title     month  day  year  hour  minutes  period     status         description        
-        # task_list = [self.current_user_id, task_id, f'"{title}"', month, day, year, hour, minutes, period, "incomplete", f'"{description}"']
+        with open(self.db_all_user_books, "r") as file:
+            lines = file.readlines() 
         
-        # line = " ".join(task_list)  #stitch all columns to turn into a string
+        get_current_total_books = 0  
+        update_book_data = []
+        for row in lines:   #read rows
+            column = shlex.split(row)    #turning a single column into multiple columns by splitting it using ".split()"
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    get_current_total_books = column[4]
+                    
+                    total_books = int(get_current_total_books) + int(num_books_borrowed)      
         
-        # with open(self.db_all_user_task, "a") as file:
-        #     file.write(line + "\n")
+                    # Add 3 days for the return date
+                    return_date = date + timedelta(days=3)
+                    
+                    # If return date is Sunday, move it to Monday
+                    if return_date.weekday() == 6:  # 6 = Sunday
+                        return_date += timedelta(days=1)
+                    
+                    
+                    status = "Not Returned"
+                    
+                    # book_data = [self.current_user_id, f'"{status}"', f'"{date}"', str(num_books_borrowed), str(total_books), f'"{return_date}"']
+                    # line = " ".join(book_data)
             
-        # return "Task Added!"  
+                    book_data = [self.current_user_id, f'"{status}"', f'"{date}"', str(num_books_borrowed), str(total_books), f'"{return_date}"']
+                    print(book_data)
+                
+                row = " ".join(book_data) + "\n"
+
+                    
+            update_book_data.append(row)
+        with open(self.db_all_user_books, "w") as file:
+            file.writelines(update_book_data)
+            
+        return "Book Added!"  
             
             
+    def update_book_status(self, return_date): 
+        
+        with open(self.db_all_user_books, "r") as file:
+            lines = file.readlines()
+            
+        update_book_data = []    
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                stored_return_date = column[5].strip('"')
+                
+                if self.current_user_id == column[0]:
+                    
+                    column[1] = "Returned"
+
+                book_data = [self.current_user_id, f'"{column[1]}"', f'"{column[2]}"', str(column[3]), str(column[4]), f'"{column[5]}"']
+                print(book_data)
+                
+                row = " ".join(book_data) + "\n"
+
+                    
+            update_book_data.append(row)
+        
+        with open(self.db_all_user_books, "w") as file:
+            file.writelines(update_book_data)
             
             
-            
-            
+        return "Book Returned!"
             
 # db = UserAccount() #create the object            
 # print(db.register("John", "John@gmail.com", "Asher", "asdasd"))    #insert data
@@ -764,7 +803,20 @@ class UserAccount:
  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
 
- 
+    def get_db_task_for_calendar(self):
+        
+        with open(self.db_all_user_books, "r") as file:
+            lines = file.readlines()
+            
+        book_data = []
+        for row in lines:
+            column = shlex.split(row)
+            
+            if column:
+                if self.current_user_id == column[0]:
+                    book_data.append(column)
+                    
+        return book_data
  
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   
  
