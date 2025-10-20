@@ -141,28 +141,45 @@ class ShowDashboardPage(ctk.CTkFrame):
 
         ctk.CTkLabel(display1, text="Number of Books", text_color="black",
                         font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 10), padx=10)
+        
+        book_user_data = self.backend.get_db_task_for_calendar()
+        
+        status = None
+        data = None
+        current_borrowed_books = None
+        total_books = None
+        return_date = None
+        
+        for column in book_user_data:
+            
+            status = column[1]
 
+            current_borrowed_books = column[3]
+            total_books = column[4]
+   
+
+            
         # Display labels
         self.book_count_label = ctk.CTkLabel(
             display1,
-            text="0",
-            text_color=("#333333", "#ffffff"),
-            font=("Ubuntu", 30, "bold")
+            text=f"Total Borrowed Books: {total_books}",
+            text_color=("#333333", "#000000"),
+            font=("Ubuntu", 14)
         )
         self.book_count_label.grid(row=1, column=0, pady=(10, 5))
 
         self.returned_label = ctk.CTkLabel(
             display1,
-            text="Returned: 0",
-            text_color=("#008000", "#80ff80"),
+            text=f"Current Borrowed Book: {current_borrowed_books}",
+            text_color=("#008000", "#000000"),
             font=("Ubuntu", 14)
         )
         self.returned_label.grid(row=2, column=0, pady=(2, 0))
 
         self.unreturned_label = ctk.CTkLabel(
             display1,
-            text="Not returned: 0",
-            text_color=("#a60000", "#ff8080"),
+            text=f"Status: {status}",
+            text_color=("#a60000", "#000000"),
             font=("Ubuntu", 14)
         )
         self.unreturned_label.grid(row=3, column=0, pady=(2, 10))
@@ -179,7 +196,7 @@ class ShowDashboardPage(ctk.CTkFrame):
         self.notif_label.grid(row=4, column=0, pady=(5, 10))
 
         # Refresh stats initially
-        self.refresh_borrowed_stats()
+        #self.refresh_borrowed_stats()
 
         # - - - - - - - - - - - - - - - - 
         #Accomplishments  | ROW 2
@@ -192,27 +209,45 @@ class ShowDashboardPage(ctk.CTkFrame):
 
         ctk.CTkLabel(display2, text=f"Accomplishments", text_color="black", font=("Ubuntu", 15, "bold"), anchor="w").grid(row=0, column=0, sticky="w", pady=(10, 10), padx=10)
     
-    def refresh_borrowed_stats(self):
-        """Refresh the book statistics labels"""
-        stats = self.backend.borrowed_method("stats")
-        if stats:
-            total_books = stats["total"]
-            returned_books = stats["returned"]
-            unreturned_books = stats["not_returned"]
-        else:
-            total_books = returned_books = unreturned_books = 0
+    # def refresh_borrowed_stats(self):
+        
+        
+    #     book_user_data = self.backend.get_db_task_for_calendar()
+        
+    #     status = None
+    #     data = None
+    #     current_borrowed_books = None
+    #     total_books = None
+    #     return_date = None
+        
+    #     for column in book_user_data:
+            
+    #         status = column[1]
 
-        if self.book_count_label:
-            self.book_count_label.configure(text=f"{total_books}")
-        if self.returned_label:
-            self.returned_label.configure(text=f"Returned: {returned_books}")
-        if self.unreturned_label:
-            self.unreturned_label.configure(text=f"Not returned: {unreturned_books}")
+    #         current_borrowed_books = column[3]
+    #         total_books = column[4]
+        
+        
+    #     """Refresh the book statistics labels"""
+    #     stats = self.backend.borrowed_method("stats")
+    #     if stats:
+    #         total_books = stats["total"]
+    #         returned_books = stats["returned"]
+    #         unreturned_books = stats["not_returned"]
+    #     else:
+    #         total_books = returned_books = unreturned_books = 0
 
-        # Update borrowed notification
-        try:
-            borrowed_info = self.backend.borrowed_method("recent")
-            if borrowed_info and self.notif_label:
-                self.notif_label.configure(text=borrowed_info)
-        except Exception as e:
-            print("Error getting recent borrowed info:", e)
+    #     if self.book_count_label:
+    #         self.book_count_label.configure(text=f"{total_books}")
+    #     if self.returned_label:
+    #         self.returned_label.configure(text=f"Returned: {returned_books}")
+    #     if self.unreturned_label:
+    #         self.unreturned_label.configure(text=f"Not returned: {unreturned_books}")
+
+
+    #     try:
+    #         borrowed_info = self.backend.borrowed_method("recent")
+    #         if borrowed_info and self.notif_label:
+    #             self.notif_label.configure(text=borrowed_info)
+    #     except Exception as e:
+    #         print("Error getting recent borrowed info:", e)
