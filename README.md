@@ -77,6 +77,8 @@ If your app uses images, fonts, or other files, include them using --add-data:
 
 ```
 pyinstaller --onefile --windowed --add-data "assets;assets" main.py
+(MAO NI ANG SECOND OPTION)
+pyinstaller --noconsole --onefile --add-data "authActivity;authActivity" --add-data "assets;assets" --add-data "utils;utils" main.py
 ```
 Always test the .exe on a computer without Python installed to ensure it works.
 
