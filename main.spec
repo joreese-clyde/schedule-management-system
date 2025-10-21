@@ -5,7 +5,7 @@ a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[('assets', 'assets')],
+    datas=[('authActivity', 'authActivity'), ('assets', 'assets'), ('utils', 'utils')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
