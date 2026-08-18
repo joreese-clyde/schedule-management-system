@@ -1,122 +1,4 @@
-1. **Clone Repository:** Git terminal setup.
-```bash
-git clone https://github.com/joreese-clyde/Schedule-Management-System.git
-cd Schedule-Management-System
-
-```
-
-
-2. **Create Virtual Environment:** Isolate dependencies.
-**Windows:**
-
-```cmd
-py -m venv vir-e
-
-```
-
-**Linux / macOS:**
-
-```bash
-python3 -m venv vir-e
-
-```
-
-
-3. **Activate Environment:** Execute within your shell.
-**Windows:**
-
-```cmd
-.\vir-e\Scripts\activate
-
-```
-
-**Linux / macOS:**
-
-```bash
-source vir-e/bin/activate
-
-```
-
-
-4. **Install Requirements:** Fetch dependencies.
-**Windows:**
-
-```cmd
-pip install -r requirements.txt
-
-```
-
-**Linux / macOS:**
-
-```bash
-pip3 install -r requirements.txt
-
-```
-
-
-5. **Run Application:** Start the GUI app.
-**Windows:**
-
-```cmd
-py run.py
-
-```
-
-**Linux / macOS:**
-
-```bash
-python3 run.py
-
-```
-
-
-6. **Package Binaries (Optional):** Build standalone .exe with PyInstaller.
-Install PyInstaller:
-
-```cmd
-pip install pyinstaller
-
-```
-
-Choose your build command:
-
-* **Standard GUI Build:**
-
-```cmd
-pyinstaller --onefile --windowed main.py
-
-```
-
-* **With Custom Icon:**
-
-```cmd
-pyinstaller --onefile --windowed --icon=myicon.ico main.py
-
-```
-
-* **Full Bundle (Assets + Utility Modules):**
-
-```cmd
-pyinstaller --noconsole --onefile --add-data "authActivity;authActivity" --add-data "assets;assets" --add-data "utils;utils" main.py
-
-```
-
-Find your output binary in:
-
-```text
-dist/main.exe
-
-```
-
-
----
-
-```markdown
 # Schedule Management System
-
-[![Python](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey.svg)]()
 
 A lightweight, Python-based GUI application designed for managing and organizing daily schedules and tasks efficiently.
 
@@ -139,74 +21,67 @@ A lightweight, Python-based GUI application designed for managing and organizing
 
 ## Setup & Installation
 
-<details>
-<summary><b>1. Clone & Navigate</b></summary>
-
 ```bash
-git clone [https://github.com/DanielCSjs/Schedule-Management-System.git](https://github.com/DanielCSjs/Schedule-Management-System.git)
+git clone https://github.com/joreese-clyde/Schedule-Management-System.git
 cd Schedule-Management-System
 
 ```
 
 * **Windows:**
+
 ```cmd
 py -m venv vir-e
 
 ```
 
-
 * **Linux / macOS:**
+
 ```bash
 python3 -m venv vir-e
 
 ```
 
-
-
 * **Windows:**
+
 ```cmd
 .\vir-e\Scripts\activate
 
 ```
 
-
 * **Linux / macOS:**
+
 ```bash
 source vir-e/bin/activate
 
 ```
 
-
-
 * **Windows:**
+
 ```cmd
 pip install -r requirements.txt
 
 ```
 
-
 * **Linux / macOS:**
+
 ```bash
 pip3 install -r requirements.txt
 
 ```
 
-
-
 * **Windows:**
+
 ```cmd
 py run.py
 
 ```
 
-
 * **Linux / macOS:**
+
 ```bash
 python3 run.py
 
 ```
-
-
 
 ---
 
@@ -245,7 +120,3 @@ dist/
 ---
 
 Happy Coding!
-
-```
-
-```
