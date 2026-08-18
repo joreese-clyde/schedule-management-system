@@ -1,6 +1,6 @@
 1. **Clone Repository:** Git terminal setup.
 ```bash
-git clone https://github.com/DanielCSjs/Schedule-Management-System.git
+git clone https://github.com/joreese-clyde/Schedule-Management-System.git
 cd Schedule-Management-System
 
 ```
@@ -110,8 +110,6 @@ dist/main.exe
 
 
 ---
-
-Here is the updated `README.md` source code with all emojis completely removed:
 
 ```markdown
 # Schedule Management System
